@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cranium — Your Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root,
+        [data-theme="light"] {
+            --bg: #F7F6F3;
+            --bg-sidebar: #EFEDE7;
+            --bg-card: #FFFFFF;
+            --bg-hover: #E8E6E0;
+            --bg-right: #F2F0EB;
+            --text-primary: #1A1A1A;
+            --text-secondary: #6B6B6B;
+            --text-tertiary: #A0A0A0;
+            --border: #E2E0DA;
+            --border-strong: #C8C5BC;
+            --accent: #2D5BE3;
+            --accent-bg: #E8F0FE;
+            --tab-active: #FFFFFF;
+            --tab-bg: #E8E6E0;
+            --tag-blue-bg: #E8F0FE;
+            --tag-blue-tx: #2D5BE3;
+            --tag-amber-bg: #FEF3C7;
+            --tag-amber-tx: #92600A;
+            --tag-sage-bg: #ECFDF5;
+            --tag-sage-tx: #166534;
+            --tag-rose-bg: #FFF1F2;
+            --tag-rose-tx: #9F1239;
+            --tag-slate-bg: #F1F5F9;
+            --tag-slate-tx: #475569;
+        }
+
+        [data-theme="dark"] {
+            --bg: #191919;
+            --bg-sidebar: #111111;
+            --bg-card: #212121;
+            --bg-hover: #282828;
+            --bg-right: #161616;
+            --text-primary: #EBEBEB;
+            --text-secondary: #909090;
+            --text-tertiary: #4A4A4A;
+            --border: #2A2A2A;
+            --border-strong: #3A3A3A;
+            --accent: #4A7AFF;
+            --accent-bg: #1A2A4A;
+            --tab-active: #212121;
+            --tab-bg: #161616;
+            --tag-blue-bg: #1A2A4A;
+            --tag-blue-tx: #6B9FFF;
+            --tag-amber-bg: #2E2000;
+            --tag-amber-tx: #F0B429;
+            --tag-sage-bg: #0D2E1A;
+            --tag-sage-tx: #4ADE80;
+            --tag-rose-bg: #2E0D12;
+            --tag-rose-tx: #FB7185;
+            --tag-slate-bg: #1E2228;
+            --tag-slate-tx: #94A3B8;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: background 180ms ease, color 180ms ease;
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ── LEFT SIDEBAR ── */
+        .sidebar {
+            width: 220px;
+            min-width: 220px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: width 250ms ease, min-width 250ms ease, background 180ms ease, border-color 180ms ease;
+            overflow: hidden;
+        }
+
+        .sidebar.collapsed {
+            width: 0;
+            min-width: 0;
+            border-right: none;
+        }
+
+        .sidebar.collapsed .sidebar-top,
+        .sidebar.collapsed .sidebar-library,
+        .sidebar.collapsed .sidebar-footer {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            width: 28px;
+            height: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: background 120ms ease;
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--bg-hover);
+        }
+
+        .sidebar-toggle .toggle-bar {
+            width: 14px;
+            height: 1.5px;
+            background: var(--text-secondary);
+            position: relative;
+        }
+
+        .sidebar-toggle .toggle-bar::before,
+        .sidebar-toggle .toggle-bar::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 1.5px;
+            background: var(--text-secondary);
+            left: 0;
+        }
+
+        .sidebar-toggle .toggle-bar::before { top: -4px; }
+        .sidebar-toggle .toggle-bar::after { top: 4px; }
+
+        .sidebar.collapsed ~ .sidebar-toggle {
+            display: flex;
+        }
+
+        .sidebar-top {
+            padding: 16px 12px 16px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            margin-bottom: 20px;
+        }
+
+        .logo-mark {
+            width: 20px;
+            height: 26px;
+            background: var(--text-primary);
+            border-radius: 2px 5px 5px 2px;
+            flex-shrink: 0;
+            position: relative;
+            transition: background 180ms ease;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 12px;
+            background: var(--bg-sidebar);
+            border-radius: 0 3px 3px 0;
+            transition: background 180ms ease;
+        }
+
+        .logo-name {
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-section {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            padding: 0 8px;
+            margin: 12px 0 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background 120ms ease, color 120ms ease;
+            user-select: none;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .nav-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 1px;
+            background: currentColor;
+            flex-shrink: 0;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 8px 0;
+            transition: background 180ms ease;
+        }
+
+        /* ── Library section in sidebar ── */
+        .sidebar-library {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0 12px;
+        }
+
+        .lib-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 8px;
+            margin-bottom: 8px;
+        }
+
+        .lib-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            flex: 1;
+        }
+
+        .lib-count {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            color: var(--text-tertiary);
+            background: var(--border);
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        .lib-search {
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .lib-search-input {
+            width: 100%;
+            padding: 6px 10px 6px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 120ms ease, background 180ms ease;
+        }
+
+        .lib-search-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .lib-search-input:focus {
+            border-color: var(--border-strong);
+        }
+
+        .lib-search-icon {
+            position: absolute;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            border: 1.5px solid var(--text-tertiary);
+            border-radius: 50%;
+        }
+
+        .lib-search-icon::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 1.5px;
+            background: var(--text-tertiary);
+            bottom: -3px;
+            right: -2px;
+            transform: rotate(45deg);
+            border-radius: 1px;
+        }
+
+        .lib-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding-bottom: 8px;
+        }
+
+        .lib-book {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 120ms ease;
+        }
+
+        .lib-book:hover {
+            background: var(--bg-hover);
+        }
+
+        .lib-book.open {
+            background: var(--bg-hover);
+        }
+
+        .lib-cover-mini {
+            width: 22px;
+            height: 32px;
+            border-radius: 2px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .lib-book-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lib-book-title {
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lib-book-author {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            color: var(--text-tertiary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+
+        .lib-open-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* ── Sidebar footer ── */
+        .sidebar-footer {
+            flex-shrink: 0;
+            padding: 8px 12px 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            transition: background 120ms ease, color 120ms ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .theme-icon {
+            width: 11px;
+            height: 11px;
+            border-radius: 2px;
+            background: var(--text-secondary);
+            flex-shrink: 0;
+            transition: all 180ms ease;
+        }
+
+        [data-theme="dark"] .theme-icon {
+            background: transparent;
+            border: 2px solid var(--text-secondary);
+            border-radius: 50%;
+        }
+
+        /* ── MIDDLE ── */
+        .middle {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .tab-bar {
+            display: flex;
+            align-items: stretch;
+            background: var(--tab-bg);
+            border-bottom: 1px solid var(--border);
+            height: 40px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            flex-shrink: 0;
+            scrollbar-width: none;
+            transition: background 180ms ease, border-color 180ms ease;
+        }
+
+        .tab-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 14px;
+            border-right: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            min-width: 100px;
+            max-width: 180px;
+            transition: background 120ms ease, color 120ms ease;
+            flex-shrink: 0;
+        }
+
+        .tab:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background: var(--tab-active);
+            color: var(--text-primary);
+            font-weight: 500;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .tab.home-tab {
+            min-width: 72px;
+        }
+
+        .tab-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .tab-close {
+            width: 14px;
+            height: 14px;
+            margin-left: auto;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--text-tertiary);
+            transition: background 120ms ease, color 120ms ease;
+        }
+
+        .tab-close:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--bg);
+            transition: background 180ms ease;
+        }
+
+        /* ── HOME VIEW ── */
+        .home-view {
+            padding: 36px 48px 64px;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .home-header {
+            margin-bottom: 32px;
+        }
+
+        .home-greeting {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .home-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .section-bar {
+            width: 3px;
+            height: 15px;
+            background: var(--text-primary);
+            border-radius: 1px;
+            flex-shrink: 0;
+            transition: background 180ms ease;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .section-count {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--text-tertiary);
+            background: var(--border);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* ── WIDGETS ROW ── */
+        .widgets-row {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+            align-items: stretch;
+        }
+
+        /* ── WIDGET BLOCKS ── */
+        .widget {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: background 180ms ease, border-color 180ms ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 120ms ease;
+            user-select: none;
+        }
+
+        .widget-header:hover {
+            background: var(--bg-hover);
+        }
+
+        .widget-icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .widget-title {
+            font-size: 12.5px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .widget-badge {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        /* ── SUMMARY WIDGET (NEW SUBSCRIPTIONS) ── */
+        .summary-widget {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            max-width: 160px;
+        }
+
+        .summary-label {
+            font-size: 8px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .summary-main {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .summary-count {
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        .summary-sub {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+        }
+
+        .summary-arrow {
+            color: var(--tag-sage-tx);
+            font-weight: 600;
+        }
+
+        .summary-text {
+            color: var(--tag-sage-tx);
+        }
+
+        /* ── SUBSCRIPTIONS DETAILS ── */
+        .subs-view {
+            padding: 36px 48px 64px;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .subs-header {
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .subs-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px;
+            letter-spacing: -0.01em;
+            flex: 1;
+        }
+
+        .subs-back {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            transition: background 120ms ease;
+        }
+
+        .subs-back:hover {
+            background: var(--bg-hover);
+        }
+
+        .subs-back-arrow {
+            width: 6px;
+            height: 6px;
+            border-left: 1.5px solid var(--text-primary);
+            border-bottom: 1.5px solid var(--text-primary);
+            transform: rotate(45deg);
+            margin-left: 3px;
+        }
+
+        .subs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .subs-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            font-weight: normal;
+        }
+
+        .subs-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .subs-table-row {
+            transition: background 120ms ease;
+        }
+
+        .subs-table-row:hover {
+            background: var(--bg-hover);
+        }
+
+        .sub-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sub-item:last-child {
+            border-bottom: none;
+        }
+
+        .subs-total-row td {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+        }
+
+        .subs-total-label {
+            color: var(--text-secondary);
+        }
+
+        .subs-total-val {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* ── TAGS ── */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            font-family: 'DM Mono', monospace;
+            transition: background 180ms ease, color 180ms ease;
+        }
+
+        .tag-blue {
+            background: var(--tag-blue-bg);
+            color: var(--tag-blue-tx);
+        }
+
+        .tag-amber {
+            background: var(--tag-amber-bg);
+            color: var(--tag-amber-tx);
+        }
+
+        .tag-sage {
+            background: var(--tag-sage-bg);
+            color: var(--tag-sage-tx);
+        }
+
+        .tag-rose {
+            background: var(--tag-rose-bg);
+            color: var(--tag-rose-tx);
+        }
+
+        .tag-slate {
+            background: var(--tag-slate-bg);
+            color: var(--tag-slate-tx);
+        }
+
+        /* ── TODO WIDGET ── */
+        .todo-container {
+            flex: 1;
+            overflow-y: auto;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Custom scrollbar for todo list */
+        .todo-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .todo-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .todo-container::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 3px;
+        }
+
+        .todo-list {
+            padding: 4px 0;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 16px;
+            border-bottom: 1px solid var(--border);
+            transition: background 120ms ease;
+            cursor: pointer;
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .geo-checkbox {
+            width: 13px;
+            height: 13px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 2px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 120ms ease, background 120ms ease;
+        }
+
+        .geo-checkbox.checked {
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        .geo-checkbox.checked::after {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: var(--bg);
+            border-radius: 1px;
+        }
+
+        .todo-text {
+            flex: 1;
+            font-size: 12.5px;
+            transition: color 120ms ease;
+        }
+
+        .todo-text.done {
+            text-decoration: line-through;
+            color: var(--text-tertiary);
+        }
+
+        .todo-tag {
+            flex-shrink: 0;
+        }
+
+        .todo-date {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--text-tertiary);
+            flex-shrink: 0;
+        }
+
+        .todo-add {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .todo-add-btn {
+            width: 13px;
+            height: 13px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 2px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: var(--text-tertiary);
+            line-height: 1;
+        }
+
+        .todo-add-input {
+            flex: 1;
+            background: none;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            outline: none;
+        }
+
+        .todo-add-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        /* ── BOOK GRID ── */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 14px;
+        }
+
+        .book-tile {
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--bg-card);
+            transition: background 120ms ease, border-color 120ms ease;
+            aspect-ratio: 2/3;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-tile:hover {
+            border-color: var(--border-strong);
+        }
+
+        .book-tile.open {
+            border-color: var(--accent);
+        }
+
+        .book-cover {
+            flex: 2;
+            overflow: hidden;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .book-info {
+            flex: 1;
+            min-height: 0;
+            padding: 8px 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            transition: border-color 180ms ease;
+        }
+
+        .book-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .book-meta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .book-author {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            color: var(--text-tertiary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        /* ── READER ── */
+        .reader-view {
+            padding: 48px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .reader-header {
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reader-chapter {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reader-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 30px;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .reader-author {
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .reader-body {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .reader-body p {
+            margin-bottom: 20px;
+        }
+
+        .reader-body p:first-child::first-letter {
+            font-family: 'DM Serif Display', serif;
+            font-size: 52px;
+            float: left;
+            line-height: 0.82;
+            margin: 6px 8px 0 0;
+            color: var(--text-primary);
+        }
+
+        /* ── READER SEARCH BAR ── */
+        .reader-search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .reader-search-bar input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .reader-search-bar input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .reader-search-bar .search-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .reader-search-bar .search-count {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--text-tertiary);
+            min-width: 48px;
+            text-align: center;
+        }
+
+        .reader-search-bar .search-btn {
+            width: 22px;
+            height: 22px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 11px;
+            transition: background 120ms ease;
+        }
+
+        .reader-search-bar .search-btn:hover {
+            background: var(--bg-hover);
+        }
+
+        /* ── TEXT HIGHLIGHTS ── */
+        .text-highlight {
+            background: rgba(245, 206, 66, 0.3);
+            border-bottom: 2px solid rgba(245, 206, 66, 0.7);
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background 120ms ease;
+            position: relative;
+        }
+
+        .text-highlight:hover {
+            background: rgba(245, 206, 66, 0.5);
+        }
+
+        .text-highlight.has-note::after {
+            content: '💬';
+            font-size: 10px;
+            position: absolute;
+            top: -12px;
+            right: -4px;
+        }
+
+        .search-match {
+            background: rgba(74, 122, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .search-match.active {
+            background: rgba(74, 122, 255, 0.6);
+            outline: 2px solid var(--accent);
+        }
+
+        /* ── ANNOTATION TOOLTIP ── */
+        .annotation-tooltip {
+            position: fixed;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px;
+            display: flex;
+            gap: 4px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: tooltipIn 120ms ease;
+        }
+
+        @keyframes tooltipIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .annotation-tooltip button {
+            padding: 4px 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            background: var(--bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 120ms ease;
+            white-space: nowrap;
+        }
+
+        .annotation-tooltip button:hover {
+            background: var(--bg-hover);
+        }
+
+        /* ── NOTE PANEL (appears when clicking a highlight) ── */
+        .note-panel {
+            position: fixed;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 12px;
+            width: 280px;
+            z-index: 1000;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            animation: tooltipIn 120ms ease;
+        }
+
+        .note-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .note-panel-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        .note-panel-close {
+            width: 18px;
+            height: 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-tertiary);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            transition: background 120ms ease;
+        }
+
+        .note-panel-close:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .note-panel-quote {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding: 8px;
+            background: var(--bg-hover);
+            border-radius: 3px;
+            border-left: 3px solid rgba(245, 206, 66, 0.7);
+            margin-bottom: 8px;
+            max-height: 60px;
+            overflow: hidden;
+        }
+
+        .note-panel textarea {
+            width: 100%;
+            min-height: 60px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: var(--text-primary);
+            outline: none;
+            resize: vertical;
+            margin-bottom: 8px;
+        }
+
+        .note-panel textarea::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .note-panel-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .note-panel-actions button {
+            padding: 4px 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 120ms ease;
+        }
+
+        .note-btn-save {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent) !important;
+        }
+
+        .note-btn-save:hover {
+            opacity: 0.85;
+        }
+
+        .note-btn-delete {
+            background: none;
+            color: var(--text-secondary);
+        }
+
+        .note-btn-delete:hover {
+            background: var(--bg-hover);
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+            height: 3px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- ── LEFT SIDEBAR ── -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">
+                    <div class="logo-mark"></div>
+                    <span class="logo-name">Cranium</span>
+                    <button class="sidebar-collapse-btn" onclick="toggleSidebar()" title="Collapse sidebar" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text-tertiary);font-size:16px;padding:2px 6px;border-radius:3px;transition:background 120ms ease;">
+                        ◂
+                    </button>
+                </div>
+
+                <div class="nav-section">Navigate</div>
+                <div class="nav-item active" onclick="showHome(this)">
+                    <div class="nav-dot"></div> Home
+                </div>
+                <div class="nav-item" onclick="showHome(this)">
+                    <div class="nav-dot"></div> Browse
+                </div>
+                <div class="nav-item" onclick="showHome(this)">
+                    <div class="nav-dot"></div> Subscriptions
+                </div>
+                <div class="nav-item" onclick="showHome(this)">
+                    <div class="nav-dot"></div> Settings
+                </div>
+
+                <div class="divider"></div>
+                <div class="lib-header" style="padding:0 8px;margin-bottom:8px">
+                    <span class="lib-title">Your Library</span>
+                    <span class="lib-count" id="lib-count">8</span>
+                </div>
+
+                <div class="lib-search">
+                    <div class="lib-search-icon"></div>
+                    <input class="lib-search-input" type="text" placeholder="Search library..."
+                        oninput="filterLibrary(this.value)" id="lib-search">
+                </div>
+            </div>
+
+            <div class="sidebar-library">
+                <div class="lib-list" id="lib-list"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <div class="theme-icon"></div>
+                    <span id="theme-label">Light mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar open toggle (visible when sidebar is collapsed) -->
+        <div class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">
+            <div class="toggle-bar"></div>
+        </div>
+
+        <!-- ── MIDDLE ── -->
+        <div class="middle">
+            <div class="tab-bar" id="tab-bar"></div>
+            <div class="main-content" id="main-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // ── DATA ──────────────────────────────────────────────────────────────────────
+        const BOOKS = [
+            {
+                id: 1, title: "The Structure of Scientific Revolutions", author: "T.S. Kuhn", subject: "Philosophy", tagClass: "tag-blue", price: 2.99,
+                content: `Chapter I: Introduction — A Role for History\n\nIf science is the constellation of facts, theories, and methods collected in current texts, then scientists are the men who, successfully or not, have striven to contribute one or another element to that particular constellation.\n\nHistory, if viewed as a repository for more than anecdote or chronology, could produce a decisive transformation in the image of science by which we are now possessed. That image has previously been drawn, even by scientists themselves, mainly from the study of finished scientific achievements.\n\nThe proliferation of competing articulations, the willingness to try anything, the expression of explicit discontent, the recourse to philosophy and to debate over fundamentals — all these are symptoms of a transition from normal to extraordinary research.`
+            },
+            {
+                id: 2, title: "Thinking, Fast and Slow", author: "D. Kahneman", subject: "Psychology", tagClass: "tag-sage", price: 3.49,
+                content: `Part One: Two Systems\n\nThe two systems of the mind operate with different rules and at different speeds. System 1 operates automatically and quickly, with little or no effort and no sense of voluntary control. System 2 allocates attention to the effortful mental activities that demand it.\n\nWhen we think of ourselves, we identify with System 2, the conscious, reasoning self that has beliefs, makes choices, and decides what to think about and what to do. Although System 2 believes itself to be where the action is, the automatic System 1 is the hero of the book.\n\nOne of the main functions of System 2 is to monitor and control thoughts and actions suggested by System 1, allowing some to be expressed directly in behavior and suppressing or modifying others.`
+            },
+            {
+                id: 3, title: "Gödel, Escher, Bach", author: "D.R. Hofstadter", subject: "Mathematics", tagClass: "tag-rose", price: 4.99,
+                content: `Introduction: A Musico-Logical Offering\n\nFrederick the Great, King of Prussia, was a man of many parts. He was a general who led his country through several devastating wars; he was also a skilled flutist and a serious devotee of music.\n\nOne of the visitors to his court was Johann Sebastian Bach. On his arrival, Bach was taken on a tour of the King's palace. The King was greatly interested in Bach's opinion of his collection of Silbermann fortepianos.\n\nThe Musical Offering, which this book is named after, is dedicated to the theme of self-reference, recursion, and strange loops — for the book itself is a kind of fugue on these ideas.`
+            },
+            {
+                id: 4, title: "The Elements of Style", author: "Strunk & White", subject: "Writing", tagClass: "tag-amber", price: 1.99,
+                content: `Rule 17: Omit Needless Words\n\nVigorous writing is concise. A sentence should contain no unnecessary words, a paragraph no unnecessary sentences, for the same reason that a drawing should have no unnecessary lines and a machine no unnecessary parts.\n\nThis requires not that the writer make all sentences short, or that he avoid all detail and treat his subjects only in outline, but that every word tell.\n\nMany expressions in common use violate this principle: "the question as to whether" should be simply "whether", "there is no doubt but that" simply "no doubt". These are all cases of wordiness — more words than necessary to convey meaning.`
+            },
+            {
+                id: 5, title: "A Brief History of Time", author: "S. Hawking", subject: "Physics", tagClass: "tag-slate", price: 3.99,
+                content: `Chapter 1: Our Picture of the Universe\n\nA well-known scientist once gave a public lecture on astronomy. He described how the earth orbits around the sun and how the sun, in turn, orbits around the center of a vast collection of stars called our galaxy.\n\nAt the end of the lecture, a little old lady at the back of the room got up and said: "What you have told us is rubbish. The world is really a flat plate supported on the back of a giant tortoise."\n\nThe scientist gave a superior smile before replying, "What is the tortoise standing on?" — "You're very clever, young man, very clever. But it's turtles all the way down!"`
+            },
+            {
+                id: 6, title: "Meditations", author: "Marcus Aurelius", subject: "Philosophy", tagClass: "tag-blue", price: 1.49,
+                content: `Book II: Written Among the Quadi on the Gran\n\nBegin each day by telling yourself: Today I shall be meeting with interference, ingratitude, insolence, disloyalty, ill-will, and selfishness — all of them due to the offenders' ignorance of what is good or evil.\n\nConcentrate every minute like a Roman on doing what's in front of you with precise and genuine seriousness, tenderly, willingly, with justice. And on freeing yourself from all other distractions.\n\nYes, you can — if you do everything as if it were the last thing you were doing in your life, and stop being aimless, stop letting your emotions override what your mind tells you.`
+            },
+            {
+                id: 7, title: "The Art of War", author: "Sun Tzu", subject: "Strategy", tagClass: "tag-sage", price: 0.99,
+                content: `Chapter I: Laying Plans\n\nThe art of war is of vital importance to the state. It is a matter of life and death, a road either to safety or to ruin. Hence it is a subject of inquiry which can on no account be neglected.\n\nThe art of war is governed by five constant factors: The Moral Law; Heaven; Earth; The Commander; Method and discipline.\n\nThe Moral Law causes the people to be in complete accord with their ruler, so that they will follow him regardless of their lives, undismayed by any danger.`
+            },
+            {
+                id: 8, title: "Principles of Mathematics", author: "B. Russell", subject: "Mathematics", tagClass: "tag-rose", price: 2.49,
+                content: `Preface\n\nThe present work has two main objects. One of these, the proof that all pure mathematics deals exclusively with concepts definable in terms of a very small number of fundamental logical concepts.\n\nThe other object, which occupies Part I, is the explanation of the fundamental concepts which mathematics accepts as indefinable. This is a preliminary to the proof of the above thesis.\n\nFor it is necessary to show that the indefinable concepts of mathematics are all of them among those required by logic, and that all its propositions are deducible from a very small number of fundamental logical principles.`
+            },
+        ];
+
+        const COVER_COLORS = [
+            { c1: "#2D5BE3", c2: "#0D1A3A" }, { c1: "#166534", c2: "#052010" },
+            { c1: "#9F1239", c2: "#2E0A14" }, { c1: "#92600A", c2: "#2A1A00" },
+            { c1: "#475569", c2: "#0F1620" }, { c1: "#2D5BE3", c2: "#0D1A3A" },
+            { c1: "#166534", c2: "#052010" }, { c1: "#9F1239", c2: "#2E0A14" },
+        ];
+
+        const TODOS = [
+            { id: 1, text: "Finish Ch. 3 of Gödel, Escher, Bach", done: false, tag: "tag-rose", tagLabel: "Math", date: "Mar 14" },
+            { id: 2, text: "Take notes on Kahneman System 2", done: true, tag: "tag-sage", tagLabel: "Psych", date: "Mar 13" },
+            { id: 3, text: "Review Meditations Book IV", done: false, tag: "tag-blue", tagLabel: "Phil", date: "Mar 15" },
+            { id: 4, text: "Summarise The Elements of Style", done: false, tag: "tag-amber", tagLabel: "Write", date: "Mar 16" },
+        ];
+
+        const SUBSCRIPTIONS = BOOKS.filter(b => [1, 2, 3, 5, 6].includes(b.id));
+
+        // ── STATE ─────────────────────────────────────────────────────────────────────
+        let openTabs = [{ id: 'home', title: 'Home', bookId: null }];
+        let activeTab = 'home';
+        let panelOpen = true;
+        let subsOpen = false;
+        let todoItems = [...TODOS];
+
+        // ── SVG COVERS ────────────────────────────────────────────────────────────────
+        function makeCover(bookId, w, h) {
+            const { c1, c2 } = COVER_COLORS[(bookId - 1) % COVER_COLORS.length];
+            const patterns = [
+                `<rect width="${w}" height="${h}" fill="${c2}"/>
+     <rect x="14" y="14" width="${w - 28}" height="${h - 28}" fill="none" stroke="${c1}" stroke-width="1.5" opacity="0.8"/>
+     <rect x="26" y="26" width="${w - 52}" height="${h - 52}" fill="none" stroke="${c1}" stroke-width="1" opacity="0.5"/>
+     <rect x="38" y="38" width="${w - 76}" height="${h - 76}" fill="${c1}" opacity="0.2"/>
+     <line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="${c1}" stroke-width="1" opacity="0.3"/>
+     <line x1="${w / 2}" y1="0" x2="${w / 2}" y2="${h}" stroke="${c1}" stroke-width="1" opacity="0.15"/>`,
+
+                `<rect width="${w}" height="${h}" fill="${c2}"/>
+     ${Array.from({ length: 5 }, (_, r) => Array.from({ length: 5 }, (_, c) => `<rect x="${16 + c * ((w - 32) / 4)}" y="${16 + r * ((h - 32) / 4)}" width="5" height="5" rx="1" fill="${c1}" opacity="${0.25 + ((r + c) % 3) * 0.2}"/>`).join('')).join('')}
+     <rect x="10" y="10" width="${w - 20}" height="${h - 20}" fill="none" stroke="${c1}" stroke-width="1.5" opacity="0.6"/>`,
+
+                `<rect width="${w}" height="${h}" fill="${c2}"/>
+     ${Array.from({ length: 10 }, (_, i) => `<line x1="${-w + i * 22}" y1="0" x2="${i * 22 + h}" y2="${h}" stroke="${c1}" stroke-width="1" opacity="0.3"/>`).join('')}
+     <rect x="16" y="${h / 2 - 14}" width="${w - 32}" height="28" fill="${c2}"/>
+     <line x1="16" y1="${h / 2 - 14}" x2="${w - 16}" y2="${h / 2 - 14}" stroke="${c1}" stroke-width="1.5"/>
+     <line x1="16" y1="${h / 2 + 14}" x2="${w - 16}" y2="${h / 2 + 14}" stroke="${c1}" stroke-width="1.5"/>`,
+
+                `<rect width="${w}" height="${h}" fill="${c2}"/>
+     <circle cx="${w / 2}" cy="${h / 2}" r="${Math.min(w, h) / 2 - 12}" fill="none" stroke="${c1}" stroke-width="1.5" opacity="0.8"/>
+     <circle cx="${w / 2}" cy="${h / 2}" r="${Math.min(w, h) / 2 - 24}" fill="${c1}" opacity="0.15"/>
+     <line x1="${w / 2}" y1="10" x2="${w / 2}" y2="${h - 10}" stroke="${c1}" stroke-width="1" opacity="0.4"/>
+     <line x1="10" y1="${h / 2}" x2="${w - 10}" y2="${h / 2}" stroke="${c1}" stroke-width="1" opacity="0.4"/>`,
+            ];
+            const svg = patterns[(bookId - 1) % patterns.length];
+            return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${svg}</svg>`)}`;
+        }
+
+        // ── RENDER SIDEBAR LIBRARY ────────────────────────────────────────────────────
+        function renderLibrary(query = '') {
+            const q = query.toLowerCase();
+            const filtered = BOOKS.filter(b => !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+            const openIds = openTabs.filter(t => t.bookId).map(t => t.bookId);
+            document.getElementById('lib-count').textContent = filtered.length;
+            document.getElementById('lib-list').innerHTML = filtered.map(b => `
+    <div class="lib-book ${openIds.includes(b.id) ? 'open' : ''}" onclick="openBook(${b.id})">
+      <div class="lib-cover-mini">
+        <img src="${makeCover(b.id, 22, 32)}" width="22" height="32" style="display:block;object-fit:cover;border-radius:2px"/>
+      </div>
+      <div class="lib-book-info">
+        <div class="lib-book-title">${b.title}</div>
+        <div class="lib-book-author">${b.author}</div>
+      </div>
+      ${openIds.includes(b.id) ? '<div class="lib-open-dot"></div>' : ''}
+    </div>
+  `).join('');
+        }
+
+        // ── RENDER HOME ───────────────────────────────────────────────────────────────
+        function renderHome() {
+            const openIds = openTabs.filter(t => t.bookId).map(t => t.bookId);
+            const totalSub = SUBSCRIPTIONS.reduce((s, b) => s + b.price, 0);
+
+            return `<div class="home-view">
+    <div class="home-header">
+      <div class="home-greeting">Good evening · ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })}</div>
+      <div class="home-title">Your Library</div>
+    </div>
+
+    <!-- Widgets row -->
+    <div class="widgets-row">
+
+      <!-- Subscriptions widget -->
+      <div class="widget summary-widget" onclick="openSubsView()">
+        <div class="summary-label">Active Subscriptions</div>
+        <div class="summary-main">
+          <div class="summary-count">${SUBSCRIPTIONS.length}</div>
+        </div>
+        <div class="summary-sub">
+          <span class="summary-arrow">↑</span>
+          <span class="summary-text">$${totalSub.toFixed(2)} total / month</span>
+        </div>
+      </div>
+
+      <!-- Todo widget -->
+      <div class="widget">
+        <div class="widget-header" style="cursor:default">
+          <div class="widget-icon" style="background:var(--tag-amber-tx)"></div>
+          <span class="widget-title">Reading To-Do</span>
+          <span class="widget-badge tag tag-amber">${todoItems.filter(t => !t.done).length} left</span>
+        </div>
+        <div class="widget-body open" style="display: flex; flex-direction: column;">
+          <div class="todo-container">
+            <div class="todo-list" id="todo-list">
+              ${renderTodoItems()}
+            </div>
+          </div>
+          <div class="todo-add">
+            <div class="todo-add-btn">+</div>
+            <input class="todo-add-input" type="text" placeholder="Add a task..." onkeydown="addTodo(event, this)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book grid -->
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <span class="section-label">Subscribed Books</span>
+      <span class="section-count">${BOOKS.length}</span>
+    </div>
+    <div class="book-grid">
+      ${BOOKS.map(b => `
+        <div class="book-tile ${openIds.includes(b.id) ? 'open' : ''}" onclick="openBook(${b.id})">
+          <div class="book-cover">
+            <img src="${makeCover(b.id, 200, 160)}" width="100%" height="100%" style="display:block;object-fit:cover"/>
+          </div>
+          <div class="book-info">
+            <div class="book-title">${b.title}</div>
+            <div class="book-meta">
+              <span class="book-author">${b.author}</span>
+              <span class="tag ${b.tagClass}">${b.subject}</span>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+        }
+
+        function renderTodoItems() {
+            return todoItems.map(t => `
+    <div class="todo-item" onclick="toggleTodo(${t.id})">
+      <div class="geo-checkbox ${t.done ? 'checked' : ''}"></div>
+      <span class="todo-text ${t.done ? 'done' : ''}">${t.text}</span>
+      <span class="tag ${t.tag} todo-tag">${t.tagLabel}</span>
+      <span class="todo-date">${t.date}</span>
+    </div>
+  `).join('');
+        }
+
+        // ── RENDER SUBSCRIPTIONS VIEW ─────────────────────────────────────────────────
+        function renderSubsView() {
+            const totalSub = SUBSCRIPTIONS.reduce((s, b) => s + b.price, 0);
+
+            return `<div class="subs-view">
+    <div class="subs-header">
+      <div class="subs-back" onclick="activateTab('home')" title="Back to Home">
+        <div class="subs-back-arrow"></div>
+      </div>
+      <div class="subs-title">Subscriptions Overview</div>
+    </div>
+
+    <table class="subs-table">
+      <thead>
+        <tr>
+          <th style="width: 50%">Book</th>
+          <th>Subject</th>
+          <th style="text-align: right">Monthly Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${SUBSCRIPTIONS.map(b => `
+          <tr class="subs-table-row" onclick="openBook(${b.id})" style="cursor: pointer;">
+            <td>
+              <div style="font-weight: 500; font-size: 14px; margin-bottom: 4px; color: var(--text-primary);">${b.title}</div>
+              <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-tertiary);">${b.author}</div>
+            </td>
+            <td>
+              <span class="tag ${b.tagClass}">${b.subject}</span>
+            </td>
+            <td style="text-align: right; font-family: 'DM Mono', monospace; font-size: 13px;">
+              $${b.price.toFixed(2)}
+            </td>
+          </tr>
+        `).join('')}
+        <tr class="subs-total-row">
+          <td colspan="2" class="subs-total-label" style="text-align: right; padding-right: 24px;">Total recurring</td>
+          <td class="subs-total-val" style="text-align: right;">$${totalSub.toFixed(2)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>`;
+        }
+
+        // ── RENDER READER ─────────────────────────────────────────────────────────────
+        function renderReader(bookId) {
+            const b = BOOKS.find(b => b.id === bookId);
+            if (!b) return '';
+            return `<div class="reader-view" data-book-id="${bookId}">
+    <div class="reader-search-bar">
+      <span style="color:var(--text-tertiary);font-size:12px">○</span>
+      <input type="text" placeholder="Search in this book..." oninput="readerSearch(this.value, ${bookId})" id="reader-search-input">
+      <div class="search-nav">
+        <span class="search-count" id="search-count"></span>
+        <button class="search-btn" onclick="readerSearchNav(-1)" title="Previous">▲</button>
+        <button class="search-btn" onclick="readerSearchNav(1)" title="Next">▼</button>
+      </div>
+    </div>
+    <div class="reader-header">
+      <div class="reader-chapter">
+        <span class="tag ${b.tagClass}">${b.subject}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary)">${b.author}</span>
+      </div>
+      <div class="reader-title">${b.title}</div>
+      <div class="reader-author">${b.author}</div>
+    </div>
+    <div class="reader-body" id="reader-body">
+      ${b.content.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+    </div>
+  </div>`;
+        }
+
+        // ── RENDER TABS ───────────────────────────────────────────────────────────────
+        function renderTabs() {
+            const colors = { home: 'var(--accent)' };
+            BOOKS.forEach(b => {
+                const map = { 'tag-blue': '#4A7AFF', 'tag-sage': '#4ADE80', 'tag-rose': '#FB7185', 'tag-amber': '#F0B429', 'tag-slate': '#94A3B8' };
+                colors[`book-${b.id}`] = map[b.tagClass] || 'var(--accent)';
+            });
+            document.getElementById('tab-bar').innerHTML = openTabs.map(t => {
+                const dot = colors[t.id] || 'var(--accent)';
+                const close = t.id !== 'home' ? `<span class="tab-close" onclick="closeTab(event,'${t.id}')">×</span>` : '';
+                return `<div class="tab ${t.id === activeTab ? 'active' : ''} ${t.id === 'home' ? 'home-tab' : ''}" onclick="activateTab('${t.id}')">
+      <div class="nav-dot" style="background:${dot};border-radius:50%"></div>
+      <span class="tab-label">${t.title}</span>
+      ${close}
+    </div>`;
+            }).join('');
+        }
+
+        // ── CONTENT ───────────────────────────────────────────────────────────────────
+        function renderContent() {
+            const tab = openTabs.find(t => t.id === activeTab);
+            const contentEl = document.getElementById('main-content');
+            
+            if (activeTab === 'subs') {
+                contentEl.innerHTML = renderSubsView();
+            } else if (tab?.bookId) {
+                contentEl.innerHTML = renderReader(tab.bookId);
+                // After rendering, restore saved highlights
+                setTimeout(() => restoreHighlights(tab.bookId), 50);
+            } else {
+                contentEl.innerHTML = renderHome();
+            }
+        }
+
+        function refresh() {
+            renderTabs();
+            renderContent();
+            renderLibrary(document.getElementById('lib-search').value);
+        }
+
+        // ── ACTIONS ───────────────────────────────────────────────────────────────────
+        function openBook(id) {
+            const b = BOOKS.find(b => b.id === id);
+            const tabId = `book-${id}`;
+            if (!openTabs.find(t => t.id === tabId)) openTabs.push({ id: tabId, title: b.title, bookId: id });
+            activeTab = tabId;
+            refresh();
+        }
+
+        function activateTab(id) { activeTab = id; refresh(); }
+
+        function closeTab(e, id) {
+            e.stopPropagation();
+            openTabs = openTabs.filter(t => t.id !== id);
+            if (activeTab === id) activeTab = openTabs[openTabs.length - 1].id;
+            refresh();
+        }
+
+        function showHome(el) {
+            activateTab('home');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+
+
+        function openSubsView() {
+            if (!openTabs.find(t => t.id === 'subs')) {
+                openTabs.push({ id: 'subs', title: 'Subscriptions', bookId: null });
+            }
+            activeTab = 'subs';
+            refresh();
+        }
+
+        function toggleTodo(id) {
+            todoItems = todoItems.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            const list = document.getElementById('todo-list');
+            if (list) list.innerHTML = renderTodoItems();
+            // update badge
+            const badge = document.querySelector('.widget-badge.tag-amber');
+            if (badge) badge.textContent = `${todoItems.filter(t => !t.done).length} left`;
+        }
+
+        function addTodo(e, input) {
+            if (e.key !== 'Enter' || !input.value.trim()) return;
+            todoItems.push({ id: Date.now(), text: input.value.trim(), done: false, tag: 'tag-slate', tagLabel: 'Read', date: 'Soon' });
+            input.value = '';
+            const list = document.getElementById('todo-list');
+            if (list) list.innerHTML = renderTodoItems();
+            const badge = document.querySelector('.widget-badge.tag-amber');
+            if (badge) badge.textContent = `${todoItems.filter(t => !t.done).length} left`;
+        }
+
+        function filterLibrary(q) { renderLibrary(q); }
+
+        // ── THEME ─────────────────────────────────────────────────────────────────────
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('folio-theme', html.dataset.theme);
+            document.getElementById('theme-label').textContent = html.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+        }
+
+        // ── ANNOTATIONS & HIGHLIGHTS ──────────────────────────────────────────────────
+        let searchMatches = [];
+        let searchMatchIndex = -1;
+
+        // localStorage key per book
+        function hlKey(bookId) { return `folio-highlights-${bookId}`; }
+
+        // Load saved annotations from localStorage
+        function loadAnnotations(bookId) {
+            try { return JSON.parse(localStorage.getItem(hlKey(bookId))) || []; }
+            catch { return []; }
+        }
+
+        // Save annotations to localStorage
+        function saveAnnotations(bookId, annotations) {
+            localStorage.setItem(hlKey(bookId), JSON.stringify(annotations));
+        }
+
+        // Restore highlights in the rendered reader body
+        function restoreHighlights(bookId) {
+            const body = document.getElementById('reader-body');
+            if (!body) return;
+            const annotations = loadAnnotations(bookId);
+            annotations.forEach((ann, i) => {
+                highlightTextInBody(body, ann.text, i, ann.note);
+            });
+        }
+
+        // Find and wrap a text string in a highlight <mark>
+        function highlightTextInBody(container, text, index, note) {
+            const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                const pos = node.textContent.indexOf(text);
+                if (pos === -1) continue;
+
+                const range = document.createRange();
+                range.setStart(node, pos);
+                range.setEnd(node, pos + text.length);
+
+                const mark = document.createElement('mark');
+                mark.className = 'text-highlight' + (note ? ' has-note' : '');
+                mark.dataset.hlIndex = index;
+                mark.onclick = function(e) { showNotePanel(e, mark); };
+                range.surroundContents(mark);
+                return true;
+            }
+            return false;
+        }
+
+        // Create a new highlight from the current text selection
+        function createHighlight() {
+            const sel = window.getSelection();
+            if (!sel.rangeCount || sel.isCollapsed) return;
+
+            const readerView = document.querySelector('.reader-view');
+            if (!readerView) return;
+            const bookId = parseInt(readerView.dataset.bookId);
+
+            const text = sel.toString().trim();
+            if (!text || text.length < 2) return;
+
+            const range = sel.getRangeAt(0);
+            const mark = document.createElement('mark');
+            mark.className = 'text-highlight';
+
+            const annotations = loadAnnotations(bookId);
+            const index = annotations.length;
+            mark.dataset.hlIndex = index;
+            mark.onclick = function(e) { showNotePanel(e, mark); };
+
+            try {
+                range.surroundContents(mark);
+            } catch {
+                // Range spans multiple elements, fallback
+                return;
+            }
+
+            annotations.push({ text, note: '' });
+            saveAnnotations(bookId, annotations);
+            sel.removeAllRanges();
+            removeTooltip();
+        }
+
+        // Show the annotation tooltip near the selection
+        function showAnnotationTooltip() {
+            removeTooltip();
+            const sel = window.getSelection();
+            if (!sel.rangeCount || sel.isCollapsed) return;
+
+            const readerBody = document.getElementById('reader-body');
+            if (!readerBody || !readerBody.contains(sel.anchorNode)) return;
+
+            const text = sel.toString().trim();
+            if (!text || text.length < 2) return;
+
+            const rect = sel.getRangeAt(0).getBoundingClientRect();
+            const tooltip = document.createElement('div');
+            tooltip.className = 'annotation-tooltip';
+            tooltip.id = 'annotation-tooltip';
+            tooltip.innerHTML = `
+                <button onclick="createHighlight()">✏️ Highlight</button>
+                <button onclick="createHighlight(); setTimeout(() => { const m = document.querySelector('.text-highlight[data-hl-index]:last-of-type'); if(m) showNotePanel({clientX: m.getBoundingClientRect().left, clientY: m.getBoundingClientRect().bottom}, m); }, 100)">📝 Add Note</button>
+            `;
+            tooltip.style.left = rect.left + (rect.width / 2) - 80 + 'px';
+            tooltip.style.top = rect.top - 40 + 'px';
+            document.body.appendChild(tooltip);
+        }
+
+        function removeTooltip() {
+            const t = document.getElementById('annotation-tooltip');
+            if (t) t.remove();
+        }
+
+        function removeNotePanel() {
+            const p = document.getElementById('note-panel');
+            if (p) p.remove();
+        }
+
+        // Show note panel when clicking on a highlight
+        function showNotePanel(e, markEl) {
+            e.stopPropagation();
+            removeNotePanel();
+            removeTooltip();
+
+            const readerView = document.querySelector('.reader-view');
+            if (!readerView) return;
+            const bookId = parseInt(readerView.dataset.bookId);
+            const index = parseInt(markEl.dataset.hlIndex);
+            const annotations = loadAnnotations(bookId);
+            const ann = annotations[index];
+            if (!ann) return;
+
+            const panel = document.createElement('div');
+            panel.className = 'note-panel';
+            panel.id = 'note-panel';
+            panel.innerHTML = `
+                <div class="note-panel-header">
+                    <span class="note-panel-title">Annotation</span>
+                    <button class="note-panel-close" onclick="removeNotePanel()">×</button>
+                </div>
+                <div class="note-panel-quote">"${ann.text.substring(0, 80)}${ann.text.length > 80 ? '...' : ''}"</div>
+                <textarea placeholder="Add your note here..." id="note-textarea">${ann.note || ''}</textarea>
+                <div class="note-panel-actions">
+                    <button class="note-btn-delete" onclick="deleteHighlight(${bookId}, ${index})">Remove</button>
+                    <button class="note-btn-save" onclick="saveNote(${bookId}, ${index})">Save</button>
+                </div>
+            `;
+            panel.style.left = Math.min(e.clientX, window.innerWidth - 300) + 'px';
+            panel.style.top = Math.min(e.clientY + 10, window.innerHeight - 250) + 'px';
+            document.body.appendChild(panel);
+            document.getElementById('note-textarea').focus();
+        }
+
+        function saveNote(bookId, index) {
+            const textarea = document.getElementById('note-textarea');
+            if (!textarea) return;
+            const annotations = loadAnnotations(bookId);
+            if (annotations[index]) {
+                annotations[index].note = textarea.value;
+                saveAnnotations(bookId, annotations);
+                // Update the mark element's class
+                const mark = document.querySelector(`.text-highlight[data-hl-index="${index}"]`);
+                if (mark) {
+                    mark.classList.toggle('has-note', !!textarea.value);
+                }
+            }
+            removeNotePanel();
+        }
+
+        function deleteHighlight(bookId, index) {
+            const annotations = loadAnnotations(bookId);
+            annotations.splice(index, 1);
+            saveAnnotations(bookId, annotations);
+            removeNotePanel();
+            // Re-render to reflect the change
+            const tab = openTabs.find(t => t.id === activeTab);
+            if (tab?.bookId) {
+                renderContent();
+            }
+        }
+
+        // ── READER SEARCH ────────────────────────────────────────────────────────────
+        function readerSearch(query, bookId) {
+            const body = document.getElementById('reader-body');
+            if (!body) return;
+
+            // Clear previous search matches
+            body.querySelectorAll('.search-match').forEach(m => {
+                const parent = m.parentNode;
+                parent.replaceChild(document.createTextNode(m.textContent), m);
+                parent.normalize();
+            });
+            searchMatches = [];
+            searchMatchIndex = -1;
+
+            const countEl = document.getElementById('search-count');
+            if (!query || query.length < 2) {
+                if (countEl) countEl.textContent = '';
+                return;
+            }
+
+            const lowerQuery = query.toLowerCase();
+            const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
+            const nodesToProcess = [];
+
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (node.parentElement.classList.contains('search-match')) continue;
+                if (node.textContent.toLowerCase().includes(lowerQuery)) {
+                    nodesToProcess.push(node);
+                }
+            }
+
+            nodesToProcess.forEach(node => {
+                const text = node.textContent;
+                const lowerText = text.toLowerCase();
+                let lastIndex = 0;
+                const fragment = document.createDocumentFragment();
+
+                let pos;
+                while ((pos = lowerText.indexOf(lowerQuery, lastIndex)) !== -1) {
+                    if (pos > lastIndex) {
+                        fragment.appendChild(document.createTextNode(text.substring(lastIndex, pos)));
+                    }
+                    const span = document.createElement('span');
+                    span.className = 'search-match';
+                    span.textContent = text.substring(pos, pos + query.length);
+                    fragment.appendChild(span);
+                    searchMatches.push(span);
+                    lastIndex = pos + query.length;
+                }
+
+                if (lastIndex < text.length) {
+                    fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+                }
+
+                node.parentNode.replaceChild(fragment, node);
+            });
+
+            if (countEl) {
+                countEl.textContent = searchMatches.length > 0 ? `1/${searchMatches.length}` : '0 found';
+            }
+            if (searchMatches.length > 0) {
+                searchMatchIndex = 0;
+                searchMatches[0].classList.add('active');
+                searchMatches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function readerSearchNav(dir) {
+            if (searchMatches.length === 0) return;
+            searchMatches[searchMatchIndex]?.classList.remove('active');
+            searchMatchIndex = (searchMatchIndex + dir + searchMatches.length) % searchMatches.length;
+            searchMatches[searchMatchIndex].classList.add('active');
+            searchMatches[searchMatchIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const countEl = document.getElementById('search-count');
+            if (countEl) countEl.textContent = `${searchMatchIndex + 1}/${searchMatches.length}`;
+        }
+
+        // Listen for text selection to show the annotation tooltip
+        document.addEventListener('mouseup', function(e) {
+            setTimeout(() => {
+                if (e.target.closest('.annotation-tooltip') || e.target.closest('.note-panel')) return;
+                showAnnotationTooltip();
+            }, 10);
+        });
+
+        // Click anywhere to dismiss tooltips
+        document.addEventListener('mousedown', function(e) {
+            if (!e.target.closest('.annotation-tooltip')) removeTooltip();
+            if (!e.target.closest('.note-panel') && !e.target.closest('.text-highlight')) removeNotePanel();
+        });
+
+        // ── INIT ──────────────────────────────────────────────────────────────────────
+        const saved = localStorage.getItem('folio-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = saved;
+        document.getElementById('theme-label').textContent = saved === 'dark' ? 'Light mode' : 'Dark mode';
+        refresh();
+    </script>
+</body>
+
+</html>
