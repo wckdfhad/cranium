@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cranium — Your Library</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
@@ -18,35 +18,7 @@
             padding: 0;
         }
 
-        :root,
-        [data-theme="light"] {
-            --bg: #F7F6F3;
-            --bg-sidebar: #EFEDE7;
-            --bg-card: #FFFFFF;
-            --bg-hover: #E8E6E0;
-            --bg-right: #F2F0EB;
-            --text-primary: #1A1A1A;
-            --text-secondary: #6B6B6B;
-            --text-tertiary: #A0A0A0;
-            --border: #E2E0DA;
-            --border-strong: #C8C5BC;
-            --accent: #2D5BE3;
-            --accent-bg: #E8F0FE;
-            --tab-active: #FFFFFF;
-            --tab-bg: #E8E6E0;
-            --tag-blue-bg: #E8F0FE;
-            --tag-blue-tx: #2D5BE3;
-            --tag-amber-bg: #FEF3C7;
-            --tag-amber-tx: #92600A;
-            --tag-sage-bg: #ECFDF5;
-            --tag-sage-tx: #166534;
-            --tag-rose-bg: #FFF1F2;
-            --tag-rose-tx: #9F1239;
-            --tag-slate-bg: #F1F5F9;
-            --tag-slate-tx: #475569;
-        }
-
-        [data-theme="dark"] {
+        :root {
             --bg: #191919;
             --bg-sidebar: #111111;
             --bg-card: #212121;
@@ -117,8 +89,8 @@
 
         .sidebar-toggle {
             position: fixed;
-            top: 12px;
-            left: 12px;
+            top: 6px;
+            left: 8px;
             width: 28px;
             height: 28px;
             background: var(--bg-card);
@@ -408,42 +380,6 @@
             border-top: 1px solid var(--border);
         }
 
-        .theme-toggle {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 8px;
-            border-radius: 4px;
-            font-size: 12.5px;
-            color: var(--text-secondary);
-            cursor: pointer;
-            background: none;
-            border: none;
-            width: 100%;
-            font-family: 'DM Sans', sans-serif;
-            transition: background 120ms ease, color 120ms ease;
-        }
-
-        .theme-toggle:hover {
-            background: var(--bg-hover);
-            color: var(--text-primary);
-        }
-
-        .theme-icon {
-            width: 11px;
-            height: 11px;
-            border-radius: 2px;
-            background: var(--text-secondary);
-            flex-shrink: 0;
-            transition: all 180ms ease;
-        }
-
-        [data-theme="dark"] .theme-icon {
-            background: transparent;
-            border: 2px solid var(--text-secondary);
-            border-radius: 50%;
-        }
-
         /* ── MIDDLE ── */
         .middle {
             flex: 1;
@@ -463,7 +399,11 @@
             overflow-y: hidden;
             flex-shrink: 0;
             scrollbar-width: none;
-            transition: background 180ms ease, border-color 180ms ease;
+            transition: background 180ms ease, border-color 180ms ease, padding-left 250ms ease;
+        }
+
+        .sidebar.collapsed ~ .middle .tab-bar {
+            padding-left: 44px;
         }
 
         .tab-bar::-webkit-scrollbar {
@@ -596,10 +536,11 @@
         /* ── WIDGETS ROW ── */
         .widgets-row {
             display: grid;
-            grid-template-columns: 160px 1fr;
+            grid-template-columns: 200px 1fr;
             gap: 16px;
             margin-bottom: 32px;
             align-items: stretch;
+            height: 200px;
         }
 
         /* ── WIDGET BLOCKS ── */
@@ -612,6 +553,7 @@
             display: flex;
             flex-direction: column;
             min-height: 0;
+            height: 100%;
         }
 
         .widget-header {
@@ -655,8 +597,6 @@
             flex-direction: column;
             justify-content: center;
             cursor: pointer;
-            aspect-ratio: 1 / 1;
-            max-width: 160px;
         }
 
         .summary-label {
@@ -968,6 +908,114 @@
         .todo-add-input::placeholder {
             color: var(--text-tertiary);
         }
+
+        .todo-tag-picker {
+            display: none;
+            gap: 5px;
+            padding: 6px 14px 8px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .todo-tag-picker.visible { display: flex; }
+        .todo-tag-opt {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.04em;
+            padding: 2px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0.45;
+            transition: opacity 0.12s;
+            user-select: none;
+        }
+        .todo-tag-opt:hover, .todo-tag-opt.selected { opacity: 1; }
+
+        /* ── CANCEL SUB MODAL ── */
+        .cancel-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+        }
+        .cancel-modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 28px 28px 24px;
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .cancel-modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+        .cancel-modal-book {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        .cancel-modal-warning {
+            font-size: 12px;
+            color: var(--tag-rose-tx);
+            background: var(--tag-rose-bg);
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.02em;
+        }
+        .cancel-modal-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        .cancel-modal-input {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        .cancel-modal-input:focus { border-color: var(--tag-rose-tx); }
+        .cancel-modal-error {
+            font-size: 11px;
+            color: var(--tag-rose-tx);
+            font-family: 'DM Mono', monospace;
+        }
+        .cancel-modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+            justify-content: flex-end;
+        }
+        .cancel-modal-actions button {
+            padding: 7px 14px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-secondary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+        .cancel-modal-actions button:hover { background: var(--bg-hover); }
+        .btn-cancel-confirm {
+            background: var(--tag-rose-bg) !important;
+            color: var(--tag-rose-tx) !important;
+            border-color: var(--tag-rose-tx) !important;
+        }
+        .btn-cancel-confirm:hover { opacity: 0.85; }
 
         /* ── BOOK GRID ── */
         .book-grid {
@@ -1359,10 +1407,743 @@
             background: var(--border-strong);
             border-radius: 2px;
         }
+
+        /* ── TODO MENU BUTTON ── */
+        .todo-menu-btn {
+            opacity: 0;
+            width: 20px;
+            height: 20px;
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            font-size: 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: opacity 120ms ease, background 120ms ease, color 120ms ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .todo-item:hover .todo-menu-btn {
+            opacity: 1;
+        }
+
+        .todo-menu-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        /* ── TODO CONTEXT MENU ── */
+        .todo-context-menu {
+            position: fixed;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            z-index: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-width: 120px;
+            overflow: hidden;
+            animation: tooltipIn 120ms ease;
+        }
+
+        .todo-context-menu button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-primary);
+            border: none;
+            border-radius: 0;
+            background: none;
+            cursor: pointer;
+            transition: background 120ms ease;
+        }
+
+        .todo-context-menu button:hover {
+            background: var(--bg-hover);
+        }
+
+        .todo-context-menu .menu-delete {
+            color: var(--tag-rose-tx);
+        }
+
+/* ── MOBILE TOP BAR ── */
+.mobile-top-bar {
+    display: none;
+}
+
+/* ── LOCK OVERLAY ── */
+.book-lock-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 4px 4px 0 0;
+    backdrop-filter: blur(2px);
+}
+.book-lock-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+.book-lock-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.9);
+    background: rgba(0,0,0,0.4);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+.book-tile .book-cover {
+    position: relative;
+}
+
+/* ── SUBSCRIBE MODAL ── */
+.subscribe-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: tooltipIn 150ms ease;
+}
+.subscribe-modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    max-width: 360px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.subscribe-modal-cover {
+    width: 60px;
+    height: 90px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+.subscribe-modal-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.subscribe-modal-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+.subscribe-modal-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-bottom: 16px;
+}
+.subscribe-modal-price {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+.subscribe-modal-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+.subscribe-modal-actions {
+    display: flex;
+    gap: 8px;
+}
+.btn-subscribe {
+    flex: 1;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 120ms ease;
+}
+.btn-subscribe:hover { opacity: 0.85; }
+.btn-modal-cancel {
+    padding: 10px 16px;
+    background: none;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 120ms ease;
+}
+.btn-modal-cancel:hover { background: var(--bg-hover); }
+
+/* ── COMING SOON VIEW ── */
+.coming-soon-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    gap: 12px;
+    color: var(--text-tertiary);
+}
+.cs-icon {
+    font-size: 32px;
+    opacity: 0.4;
+}
+.cs-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text-secondary);
+}
+.cs-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+/* ── BROWSE / DISCOVER ── */
+.browse-view {
+    padding: 40px 48px;
+    overflow-y: auto;
+    height: 100%;
+}
+.browse-header {
+    margin-bottom: 28px;
+}
+.browse-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+.browse-subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+}
+.browse-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+.browse-search {
+    width: 100%;
+    max-width: 400px;
+    padding: 9px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+.browse-search:focus { border-color: var(--accent); }
+.browse-search::placeholder { color: var(--text-tertiary); }
+.browse-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.filter-pill {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.12s;
+}
+.filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+.filter-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.browse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+.browse-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.browse-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+.browse-card-cover {
+    position: relative;
+    height: 110px;
+    overflow: hidden;
+}
+.browse-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.browse-lock-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+.browse-card-body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.browse-card-subject {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    align-self: flex-start;
+    margin-bottom: 2px;
+}
+.browse-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.browse-card-author {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+.browse-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: auto;
+}
+.browse-badge-reading {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--tag-sage-tx);
+    background: var(--tag-sage-bg);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+}
+.browse-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.browse-subscribe-btn {
+    padding: 4px 10px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.12s;
+    white-space: nowrap;
+}
+.browse-subscribe-btn:hover { opacity: 0.82; }
+.browse-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 0;
+    color: var(--text-tertiary);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+@media (max-width: 640px) {
+    .browse-view { padding: 20px 16px; }
+    .browse-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+/* ── PDF READER ── */
+.pdf-reader {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 !important;
+    position: relative;
+    overflow: hidden;
+}
+.pdf-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+.pdf-nav-group, .pdf-zoom-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.pdf-btn {
+    height: 28px;
+    min-width: 28px;
+    padding: 0 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 120ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pdf-btn:hover { background: var(--bg-hover); }
+.pdf-btn:disabled { opacity: 0.4; cursor: default; }
+.pdf-page-info {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    min-width: 60px;
+    text-align: center;
+}
+.pdf-book-title {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pdf-progress-bar {
+    flex: 1;
+    min-width: 60px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.pdf-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 300ms ease;
+    width: 0%;
+}
+.pdf-canvas-area {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.pdf-canvas-wrap {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    position: relative;
+    background: var(--bg-right);
+}
+.pdf-canvas-wrap canvas {
+    display: block;
+    max-width: 100%;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    border-radius: 2px;
+    margin: 0 auto;
+}
+.pdf-protect-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+}
+.pdf-protect-overlay.focus-lost {
+    background: var(--bg);
+    opacity: 0.97;
+    pointer-events: all;
+}
+.pdf-watermark {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 51;
+    user-select: none;
+    -webkit-user-select: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Ctext x='160' y='80' transform='rotate(-30 160 80)' font-family='monospace' font-size='13' fill='rgba(140%2C140%2C140%2C0.22)' text-anchor='middle' dominant-baseline='middle' letter-spacing='4'%3Edemo%40cranium.app%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 320px 160px;
+}
+.pdf-loading, .pdf-error {
+    padding: 48px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+@media print {
+    .pdf-reader, .pdf-canvas-wrap, canvas, .main-content { display: none !important; }
+    body::after {
+        content: 'Printing is disabled for protected content.';
+        display: block;
+        text-align: center;
+        padding: 80px 40px;
+        font-family: sans-serif;
+        color: #666;
+    }
+}
+
+/* ── SUBSCRIPTIONS CHART ── */
+.spend-chart {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+.spend-chart-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.spend-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.spend-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.spend-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 400ms ease;
+}
+.spend-bar-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    min-width: 36px;
+    text-align: right;
+}
+.subs-cta {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.subs-cta-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+.btn-browse-more {
+    padding: 8px 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 120ms ease;
+}
+.btn-browse-more:hover { opacity: 0.85; }
+.sub-cancel-btn {
+    padding: 4px 10px;
+    background: none;
+    color: var(--tag-rose-tx);
+    border: 1px solid var(--tag-rose-tx);
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 120ms ease;
+    opacity: 0.7;
+}
+.sub-cancel-btn:hover {
+    background: var(--tag-rose-bg);
+    opacity: 1;
+}
+
+/* ── MOBILE RESPONSIVE ── */
+@media (max-width: 640px) {
+    .sidebar {
+        position: fixed;
+        top: 0; left: 0;
+        height: 100%;
+        z-index: 200;
+        transform: translateX(-100%);
+        transition: transform 250ms ease, background 180ms ease;
+        width: 260px !important;
+        min-width: 260px !important;
+    }
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+        width: 260px !important;
+        min-width: 260px !important;
+    }
+    .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 199;
+    }
+    .sidebar-backdrop.visible {
+        display: block;
+    }
+    .sidebar-toggle {
+        display: flex !important;
+        top: 6px;
+        left: 8px;
+    }
+    .sidebar.collapsed ~ .middle .tab-bar {
+        padding-left: 0;
+    }
+    .tab-bar {
+        display: none;
+    }
+    .mobile-top-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 44px;
+        padding: 0 12px;
+        background: var(--tab-bg);
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+    }
+    .mobile-back-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--text-secondary);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background 120ms ease;
+    }
+    .mobile-back-btn:hover { background: var(--bg-hover); }
+    .mobile-back-arrow {
+        width: 6px; height: 6px;
+        border-left: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+        margin-left: 2px;
+    }
+    .mobile-tab-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+    }
+    .widgets-row {
+        grid-template-columns: 1fr !important;
+        height: auto !important;
+    }
+    .widget {
+        height: auto !important;
+    }
+    .todo-container {
+        max-height: 240px;
+    }
+    .summary-widget {
+        min-height: 120px;
+    }
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .home-view {
+        padding: 20px 16px 48px !important;
+    }
+    .reader-view {
+        padding: 20px 16px !important;
+    }
+    .subs-view {
+        padding: 20px 16px 48px !important;
+    }
+    .todo-menu-btn {
+        opacity: 1 !important;
+    }
+    .middle {
+        padding-left: 0 !important;
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 641px) {
+    .sidebar {
+        width: 180px;
+        min-width: 180px;
+    }
+}
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 
 <body>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebarMobile()"></div>
     <div class="app">
 
         <!-- ── LEFT SIDEBAR ── -->
@@ -1380,13 +2161,13 @@
                 <div class="nav-item active" onclick="showHome(this)">
                     <div class="nav-dot"></div> Home
                 </div>
-                <div class="nav-item" onclick="showHome(this)">
+                <div class="nav-item" onclick="showBrowse(this)">
                     <div class="nav-dot"></div> Browse
                 </div>
-                <div class="nav-item" onclick="showHome(this)">
+                <div class="nav-item" onclick="showSubscriptionsNav(this)">
                     <div class="nav-dot"></div> Subscriptions
                 </div>
-                <div class="nav-item" onclick="showHome(this)">
+                <div class="nav-item" onclick="showSettings(this)">
                     <div class="nav-dot"></div> Settings
                 </div>
 
@@ -1407,12 +2188,7 @@
                 <div class="lib-list" id="lib-list"></div>
             </div>
 
-            <div class="sidebar-footer">
-                <button class="theme-toggle" onclick="toggleTheme()">
-                    <div class="theme-icon"></div>
-                    <span id="theme-label">Light mode</span>
-                </button>
-            </div>
+            <div class="sidebar-footer"></div>
         </aside>
 
         <!-- Sidebar open toggle (visible when sidebar is collapsed) -->
@@ -1422,6 +2198,13 @@
 
         <!-- ── MIDDLE ── -->
         <div class="middle">
+            <div class="mobile-top-bar" id="mobile-top-bar">
+                <button class="mobile-back-btn" onclick="mobileGoHome()">
+                    <div class="mobile-back-arrow"></div>
+                    Home
+                </button>
+                <span class="mobile-tab-title" id="mobile-tab-title"></span>
+            </div>
             <div class="tab-bar" id="tab-bar"></div>
             <div class="main-content" id="main-content"></div>
         </div>
@@ -1431,35 +2214,35 @@
         // ── DATA ──────────────────────────────────────────────────────────────────────
         const BOOKS = [
             {
-                id: 1, title: "The Structure of Scientific Revolutions", author: "T.S. Kuhn", subject: "Philosophy", tagClass: "tag-blue", price: 2.99,
+                id: 1, title: "The Structure of Scientific Revolutions", author: "T.S. Kuhn", subject: "Philosophy", tagClass: "tag-blue", price: 2.99, subscribed: true, pdfUrl: 'assets/sample.pdf',
                 content: `Chapter I: Introduction — A Role for History\n\nIf science is the constellation of facts, theories, and methods collected in current texts, then scientists are the men who, successfully or not, have striven to contribute one or another element to that particular constellation.\n\nHistory, if viewed as a repository for more than anecdote or chronology, could produce a decisive transformation in the image of science by which we are now possessed. That image has previously been drawn, even by scientists themselves, mainly from the study of finished scientific achievements.\n\nThe proliferation of competing articulations, the willingness to try anything, the expression of explicit discontent, the recourse to philosophy and to debate over fundamentals — all these are symptoms of a transition from normal to extraordinary research.`
             },
             {
-                id: 2, title: "Thinking, Fast and Slow", author: "D. Kahneman", subject: "Psychology", tagClass: "tag-sage", price: 3.49,
+                id: 2, title: "Thinking, Fast and Slow", author: "D. Kahneman", subject: "Psychology", tagClass: "tag-sage", price: 3.49, subscribed: true, pdfUrl: 'assets/sample.pdf',
                 content: `Part One: Two Systems\n\nThe two systems of the mind operate with different rules and at different speeds. System 1 operates automatically and quickly, with little or no effort and no sense of voluntary control. System 2 allocates attention to the effortful mental activities that demand it.\n\nWhen we think of ourselves, we identify with System 2, the conscious, reasoning self that has beliefs, makes choices, and decides what to think about and what to do. Although System 2 believes itself to be where the action is, the automatic System 1 is the hero of the book.\n\nOne of the main functions of System 2 is to monitor and control thoughts and actions suggested by System 1, allowing some to be expressed directly in behavior and suppressing or modifying others.`
             },
             {
-                id: 3, title: "Gödel, Escher, Bach", author: "D.R. Hofstadter", subject: "Mathematics", tagClass: "tag-rose", price: 4.99,
+                id: 3, title: "Gödel, Escher, Bach", author: "D.R. Hofstadter", subject: "Mathematics", tagClass: "tag-rose", price: 4.99, subscribed: true, pdfUrl: 'assets/sample.pdf',
                 content: `Introduction: A Musico-Logical Offering\n\nFrederick the Great, King of Prussia, was a man of many parts. He was a general who led his country through several devastating wars; he was also a skilled flutist and a serious devotee of music.\n\nOne of the visitors to his court was Johann Sebastian Bach. On his arrival, Bach was taken on a tour of the King's palace. The King was greatly interested in Bach's opinion of his collection of Silbermann fortepianos.\n\nThe Musical Offering, which this book is named after, is dedicated to the theme of self-reference, recursion, and strange loops — for the book itself is a kind of fugue on these ideas.`
             },
             {
-                id: 4, title: "The Elements of Style", author: "Strunk & White", subject: "Writing", tagClass: "tag-amber", price: 1.99,
+                id: 4, title: "The Elements of Style", author: "Strunk & White", subject: "Writing", tagClass: "tag-amber", price: 1.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
                 content: `Rule 17: Omit Needless Words\n\nVigorous writing is concise. A sentence should contain no unnecessary words, a paragraph no unnecessary sentences, for the same reason that a drawing should have no unnecessary lines and a machine no unnecessary parts.\n\nThis requires not that the writer make all sentences short, or that he avoid all detail and treat his subjects only in outline, but that every word tell.\n\nMany expressions in common use violate this principle: "the question as to whether" should be simply "whether", "there is no doubt but that" simply "no doubt". These are all cases of wordiness — more words than necessary to convey meaning.`
             },
             {
-                id: 5, title: "A Brief History of Time", author: "S. Hawking", subject: "Physics", tagClass: "tag-slate", price: 3.99,
+                id: 5, title: "A Brief History of Time", author: "S. Hawking", subject: "Physics", tagClass: "tag-slate", price: 3.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
                 content: `Chapter 1: Our Picture of the Universe\n\nA well-known scientist once gave a public lecture on astronomy. He described how the earth orbits around the sun and how the sun, in turn, orbits around the center of a vast collection of stars called our galaxy.\n\nAt the end of the lecture, a little old lady at the back of the room got up and said: "What you have told us is rubbish. The world is really a flat plate supported on the back of a giant tortoise."\n\nThe scientist gave a superior smile before replying, "What is the tortoise standing on?" — "You're very clever, young man, very clever. But it's turtles all the way down!"`
             },
             {
-                id: 6, title: "Meditations", author: "Marcus Aurelius", subject: "Philosophy", tagClass: "tag-blue", price: 1.49,
+                id: 6, title: "Meditations", author: "Marcus Aurelius", subject: "Philosophy", tagClass: "tag-blue", price: 1.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
                 content: `Book II: Written Among the Quadi on the Gran\n\nBegin each day by telling yourself: Today I shall be meeting with interference, ingratitude, insolence, disloyalty, ill-will, and selfishness — all of them due to the offenders' ignorance of what is good or evil.\n\nConcentrate every minute like a Roman on doing what's in front of you with precise and genuine seriousness, tenderly, willingly, with justice. And on freeing yourself from all other distractions.\n\nYes, you can — if you do everything as if it were the last thing you were doing in your life, and stop being aimless, stop letting your emotions override what your mind tells you.`
             },
             {
-                id: 7, title: "The Art of War", author: "Sun Tzu", subject: "Strategy", tagClass: "tag-sage", price: 0.99,
+                id: 7, title: "The Art of War", author: "Sun Tzu", subject: "Strategy", tagClass: "tag-sage", price: 0.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
                 content: `Chapter I: Laying Plans\n\nThe art of war is of vital importance to the state. It is a matter of life and death, a road either to safety or to ruin. Hence it is a subject of inquiry which can on no account be neglected.\n\nThe art of war is governed by five constant factors: The Moral Law; Heaven; Earth; The Commander; Method and discipline.\n\nThe Moral Law causes the people to be in complete accord with their ruler, so that they will follow him regardless of their lives, undismayed by any danger.`
             },
             {
-                id: 8, title: "Principles of Mathematics", author: "B. Russell", subject: "Mathematics", tagClass: "tag-rose", price: 2.49,
+                id: 8, title: "Principles of Mathematics", author: "B. Russell", subject: "Mathematics", tagClass: "tag-rose", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
                 content: `Preface\n\nThe present work has two main objects. One of these, the proof that all pure mathematics deals exclusively with concepts definable in terms of a very small number of fundamental logical concepts.\n\nThe other object, which occupies Part I, is the explanation of the fundamental concepts which mathematics accepts as indefinable. This is a preliminary to the proof of the above thesis.\n\nFor it is necessary to show that the indefinable concepts of mathematics are all of them among those required by logic, and that all its propositions are deducible from a very small number of fundamental logical principles.`
             },
         ];
@@ -1478,9 +2261,22 @@
             { id: 4, text: "Summarise The Elements of Style", done: false, tag: "tag-amber", tagLabel: "Write", date: "Mar 16" },
         ];
 
-        const SUBSCRIPTIONS = BOOKS.filter(b => [1, 2, 3, 5, 6].includes(b.id));
+        let SUBSCRIPTIONS_IDS = [1, 2, 3];
+        let browseFilter = 'all';
+        let browseQuery = '';
+
+        const TODO_TAGS = [
+            { tag: 'tag-slate', label: 'Read' },
+            { tag: 'tag-blue',  label: 'Phil' },
+            { tag: 'tag-sage',  label: 'Psych' },
+            { tag: 'tag-rose',  label: 'Math' },
+            { tag: 'tag-amber', label: 'Write' },
+        ];
+        let pendingTodoTag = { tag: 'tag-slate', label: 'Read' };
+        function getSubscriptions() { return BOOKS.filter(b => SUBSCRIPTIONS_IDS.includes(b.id)); }
 
         // ── STATE ─────────────────────────────────────────────────────────────────────
+        const _specialTabHtml = {};
         let openTabs = [{ id: 'home', title: 'Home', bookId: null }];
         let activeTab = 'home';
         let panelOpen = true;
@@ -1524,6 +2320,10 @@
             const filtered = BOOKS.filter(b => !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
             const openIds = openTabs.filter(t => t.bookId).map(t => t.bookId);
             document.getElementById('lib-count').textContent = filtered.length;
+            if (filtered.length === 0) {
+                document.getElementById('lib-list').innerHTML = `<div style="padding:12px 8px;font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);text-align:center">No books found</div>`;
+                return;
+            }
             document.getElementById('lib-list').innerHTML = filtered.map(b => `
     <div class="lib-book ${openIds.includes(b.id) ? 'open' : ''}" onclick="openBook(${b.id})">
       <div class="lib-cover-mini">
@@ -1541,7 +2341,7 @@
         // ── RENDER HOME ───────────────────────────────────────────────────────────────
         function renderHome() {
             const openIds = openTabs.filter(t => t.bookId).map(t => t.bookId);
-            const totalSub = SUBSCRIPTIONS.reduce((s, b) => s + b.price, 0);
+            const totalSub = getSubscriptions().reduce((s, b) => s + b.price, 0);
 
             return `<div class="home-view">
     <div class="home-header">
@@ -1556,7 +2356,7 @@
       <div class="widget summary-widget" onclick="openSubsView()">
         <div class="summary-label">Active Subscriptions</div>
         <div class="summary-main">
-          <div class="summary-count">${SUBSCRIPTIONS.length}</div>
+          <div class="summary-count">${getSubscriptions().length}</div>
         </div>
         <div class="summary-sub">
           <span class="summary-arrow">↑</span>
@@ -1571,7 +2371,7 @@
           <span class="widget-title">Reading To-Do</span>
           <span class="widget-badge tag tag-amber">${todoItems.filter(t => !t.done).length} left</span>
         </div>
-        <div class="widget-body open" style="display: flex; flex-direction: column;">
+        <div class="widget-body open" style="display: flex; flex-direction: column; flex: 1; min-height: 0;">
           <div class="todo-container">
             <div class="todo-list" id="todo-list">
               ${renderTodoItems()}
@@ -1579,8 +2379,12 @@
           </div>
           <div class="todo-add">
             <div class="todo-add-btn">+</div>
-            <input class="todo-add-input" type="text" placeholder="Add a task..." onkeydown="addTodo(event, this)">
+            <input class="todo-add-input" type="text" placeholder="Add a task…"
+                   onkeydown="addTodo(event, this)"
+                   onfocus="showTodoTagPicker()"
+                   onblur="hideTodoTagPickerDelayed()">
           </div>
+          <div class="todo-tag-picker" id="todo-tag-picker"></div>
         </div>
       </div>
     </div>
@@ -1596,6 +2400,7 @@
         <div class="book-tile ${openIds.includes(b.id) ? 'open' : ''}" onclick="openBook(${b.id})">
           <div class="book-cover">
             <img src="${makeCover(b.id, 200, 160)}" width="100%" height="100%" style="display:block;object-fit:cover"/>
+            ${!b.subscribed ? `<div class="book-lock-overlay"><div class="book-lock-icon">🔒</div><span class="book-lock-price">$${b.price}/mo</span></div>` : ''}
           </div>
           <div class="book-info">
             <div class="book-title">${b.title}</div>
@@ -1611,57 +2416,96 @@
         }
 
         function renderTodoItems() {
+            if (todoItems.length === 0) {
+                return `<div style="padding:16px;text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--text-tertiary)">No tasks yet. Add one below.</div>`;
+            }
             return todoItems.map(t => `
-    <div class="todo-item" onclick="toggleTodo(${t.id})">
-      <div class="geo-checkbox ${t.done ? 'checked' : ''}"></div>
+    <div class="todo-item" data-id="${t.id}">
+      <div class="geo-checkbox ${t.done ? 'checked' : ''}" onclick="toggleTodo(${t.id})"></div>
       <span class="todo-text ${t.done ? 'done' : ''}">${t.text}</span>
-      <span class="tag ${t.tag} todo-tag">${t.tagLabel}</span>
+      <span class="tag ${t.tag} todo-tag" title="Click to change tag" onclick="showTodoTagPickerFor(event, ${t.id})" style="cursor:pointer">${t.tagLabel}</span>
       <span class="todo-date">${t.date}</span>
+      <button class="todo-menu-btn" onclick="showTodoMenu(event, ${t.id})">⋮</button>
     </div>
   `).join('');
         }
 
         // ── RENDER SUBSCRIPTIONS VIEW ─────────────────────────────────────────────────
         function renderSubsView() {
-            const totalSub = SUBSCRIPTIONS.reduce((s, b) => s + b.price, 0);
+            const subs = getSubscriptions();
+            const totalSub = subs.reduce((s, b) => s + b.price, 0);
+
+            // Group spend by tag
+            const spendByTag = {};
+            subs.forEach(b => {
+                spendByTag[b.tagClass] = (spendByTag[b.tagClass] || 0) + b.price;
+            });
+            const tagLabels = { 'tag-blue': 'Philosophy', 'tag-sage': 'Strategy', 'tag-rose': 'Mathematics', 'tag-amber': 'Writing', 'tag-slate': 'Physics' };
 
             return `<div class="subs-view">
     <div class="subs-header">
       <div class="subs-back" onclick="activateTab('home')" title="Back to Home">
         <div class="subs-back-arrow"></div>
       </div>
-      <div class="subs-title">Subscriptions Overview</div>
+      <div class="subs-title">Subscriptions</div>
     </div>
 
+    ${subs.length === 0 ? `
+      <div class="coming-soon-view" style="height:40vh">
+        <div class="cs-icon">○</div>
+        <div class="cs-title">No active subscriptions</div>
+        <div class="cs-sub">Browse the catalog to find notes you love.</div>
+      </div>
+    ` : `
     <table class="subs-table">
       <thead>
         <tr>
-          <th style="width: 50%">Book</th>
+          <th style="width:50%">Book</th>
           <th>Subject</th>
-          <th style="text-align: right">Monthly Price</th>
+          <th style="text-align:right">Monthly</th>
+          <th style="width:80px"></th>
         </tr>
       </thead>
       <tbody>
-        ${SUBSCRIPTIONS.map(b => `
-          <tr class="subs-table-row" onclick="openBook(${b.id})" style="cursor: pointer;">
+        ${subs.map(b => `
+          <tr class="subs-table-row" onclick="openBook(${b.id})" style="cursor:pointer">
             <td>
-              <div style="font-weight: 500; font-size: 14px; margin-bottom: 4px; color: var(--text-primary);">${b.title}</div>
-              <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-tertiary);">${b.author}</div>
+              <div style="font-weight:500;font-size:14px;margin-bottom:4px;color:var(--text-primary)">${b.title}</div>
+              <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-tertiary)">${b.author}</div>
             </td>
-            <td>
-              <span class="tag ${b.tagClass}">${b.subject}</span>
-            </td>
-            <td style="text-align: right; font-family: 'DM Mono', monospace; font-size: 13px;">
-              $${b.price.toFixed(2)}
+            <td><span class="tag ${b.tagClass}">${b.subject}</span></td>
+            <td style="text-align:right;font-family:'DM Mono',monospace;font-size:13px">$${b.price.toFixed(2)}</td>
+            <td style="text-align:right" onclick="event.stopPropagation()">
+              <button class="sub-cancel-btn" onclick="cancelSubscription(${b.id})">Cancel</button>
             </td>
           </tr>
         `).join('')}
         <tr class="subs-total-row">
-          <td colspan="2" class="subs-total-label" style="text-align: right; padding-right: 24px;">Total recurring</td>
-          <td class="subs-total-val" style="text-align: right;">$${totalSub.toFixed(2)}</td>
+          <td colspan="2" class="subs-total-label" style="text-align:right;padding-right:24px">Total recurring</td>
+          <td class="subs-total-val" style="text-align:right">$${totalSub.toFixed(2)}</td>
+          <td></td>
         </tr>
       </tbody>
     </table>
+
+    <div class="spend-chart">
+      <div class="spend-chart-title">Spend by subject</div>
+      ${Object.entries(spendByTag).map(([tag, amount]) => `
+        <div class="spend-bar-row">
+          <span class="tag ${tag}" style="min-width:80px;text-align:center">${tagLabels[tag] || tag}</span>
+          <div class="spend-bar-track">
+            <div class="spend-bar-fill" style="width:${totalSub > 0 ? (amount/totalSub*100).toFixed(1) : 0}%"></div>
+          </div>
+          <span class="spend-bar-val">$${amount.toFixed(2)}</span>
+        </div>
+      `).join('')}
+    </div>
+    `}
+
+    <div class="subs-cta">
+      <span class="subs-cta-text">Discover more note collections</span>
+      <button class="btn-browse-more" onclick="showBrowse(document.querySelector('.nav-item:nth-child(2)'))">Browse Catalog →</button>
+    </div>
   </div>`;
         }
 
@@ -1669,26 +2513,26 @@
         function renderReader(bookId) {
             const b = BOOKS.find(b => b.id === bookId);
             if (!b) return '';
-            return `<div class="reader-view" data-book-id="${bookId}">
-    <div class="reader-search-bar">
-      <span style="color:var(--text-tertiary);font-size:12px">○</span>
-      <input type="text" placeholder="Search in this book..." oninput="readerSearch(this.value, ${bookId})" id="reader-search-input">
-      <div class="search-nav">
-        <span class="search-count" id="search-count"></span>
-        <button class="search-btn" onclick="readerSearchNav(-1)" title="Previous">▲</button>
-        <button class="search-btn" onclick="readerSearchNav(1)" title="Next">▼</button>
+            return `<div class="reader-view pdf-reader" data-book-id="${bookId}">
+    <div class="pdf-toolbar">
+      <div class="pdf-nav-group">
+        <button class="pdf-btn" onclick="pdfPrevPage()" id="pdf-prev">‹ Prev</button>
+        <span class="pdf-page-info" id="pdf-page-info">— / —</span>
+        <button class="pdf-btn" onclick="pdfNextPage()" id="pdf-next">Next ›</button>
       </div>
-    </div>
-    <div class="reader-header">
-      <div class="reader-chapter">
-        <span class="tag ${b.tagClass}">${b.subject}</span>
-        <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary)">${b.author}</span>
+      <div class="pdf-zoom-group">
+        <button class="pdf-btn" onclick="pdfZoom(-0.2)">A−</button>
+        <button class="pdf-btn" onclick="pdfZoom(0.2)">A+</button>
       </div>
-      <div class="reader-title">${b.title}</div>
-      <div class="reader-author">${b.author}</div>
+      <span class="pdf-book-title">${b.title}</span>
+      <div class="pdf-progress-bar"><div class="pdf-progress-fill" id="pdf-progress"></div></div>
     </div>
-    <div class="reader-body" id="reader-body">
-      ${b.content.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+    <div class="pdf-canvas-area">
+      <div class="pdf-canvas-wrap" id="pdf-canvas-container">
+        <div class="pdf-loading">Loading document…</div>
+      </div>
+      <div class="pdf-protect-overlay" id="pdf-protect-overlay"></div>
+      <div class="pdf-watermark"></div>
     </div>
   </div>`;
         }
@@ -1715,39 +2559,60 @@
         function renderContent() {
             const tab = openTabs.find(t => t.id === activeTab);
             const contentEl = document.getElementById('main-content');
-            
+
             if (activeTab === 'subs') {
                 contentEl.innerHTML = renderSubsView();
+            } else if (activeTab === 'browse') {
+                contentEl.innerHTML = renderBrowseView();
+                setTimeout(() => renderBrowseGrid(), 0);
+            } else if (_specialTabHtml[activeTab]) {
+                contentEl.innerHTML = _specialTabHtml[activeTab];
             } else if (tab?.bookId) {
-                contentEl.innerHTML = renderReader(tab.bookId);
-                // After rendering, restore saved highlights
-                setTimeout(() => restoreHighlights(tab.bookId), 50);
+                const book = BOOKS.find(b => b.id === tab.bookId);
+                if (book && !book.subscribed) {
+                    contentEl.innerHTML = renderHome();
+                    showSubscribeModal(tab.bookId);
+                } else {
+                    contentEl.innerHTML = renderReader(tab.bookId);
+                    setTimeout(() => loadPDF(tab.bookId), 50);
+                }
             } else {
                 contentEl.innerHTML = renderHome();
             }
+            updateMobileTopBar();
         }
 
         function refresh() {
             renderTabs();
             renderContent();
             renderLibrary(document.getElementById('lib-search').value);
+            updateMobileTopBar();
         }
 
         // ── ACTIONS ───────────────────────────────────────────────────────────────────
         function openBook(id) {
             const b = BOOKS.find(b => b.id === id);
+            if (!b) return;
+            if (!b.subscribed) {
+                showSubscribeModal(id);
+                return;
+            }
             const tabId = `book-${id}`;
-            if (!openTabs.find(t => t.id === tabId)) openTabs.push({ id: tabId, title: b.title, bookId: id });
+            if (!openTabs.find(t => t.id === tabId)) {
+                openTabs.push({ id: tabId, title: b.title, bookId: id });
+            }
             activeTab = tabId;
+            saveState();
             refresh();
         }
 
-        function activateTab(id) { activeTab = id; refresh(); }
+        function activateTab(id) { activeTab = id; saveState(); refresh(); }
 
         function closeTab(e, id) {
             e.stopPropagation();
             openTabs = openTabs.filter(t => t.id !== id);
             if (activeTab === id) activeTab = openTabs[openTabs.length - 1].id;
+            saveState();
             refresh();
         }
 
@@ -1756,6 +2621,8 @@
             document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
             el.classList.add('active');
         }
+
+        // toggleSidebar is now defined in the mobile nav section below
 
 
 
@@ -1769,32 +2636,144 @@
 
         function toggleTodo(id) {
             todoItems = todoItems.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            saveState();
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
-            // update badge
             const badge = document.querySelector('.widget-badge.tag-amber');
             if (badge) badge.textContent = `${todoItems.filter(t => !t.done).length} left`;
         }
 
         function addTodo(e, input) {
             if (e.key !== 'Enter' || !input.value.trim()) return;
-            todoItems.push({ id: Date.now(), text: input.value.trim(), done: false, tag: 'tag-slate', tagLabel: 'Read', date: 'Soon' });
+            const now = new Date();
+            const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+            todoItems.push({ id: Date.now(), text: input.value.trim(), done: false, tag: pendingTodoTag.tag, tagLabel: pendingTodoTag.label, date });
             input.value = '';
+            pendingTodoTag = { tag: 'tag-slate', label: 'Read' };
+            const picker = document.getElementById('todo-tag-picker');
+            if (picker) { _renderTagPickerInner(picker, null); picker.classList.remove('visible'); }
+            saveState();
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
             const badge = document.querySelector('.widget-badge.tag-amber');
             if (badge) badge.textContent = `${todoItems.filter(t => !t.done).length} left`;
         }
 
+        // ── TODO TAG PICKER ───────────────────────────────────────────────────────────
+        function _renderTagPickerInner(picker, targetId) {
+            picker.innerHTML = TODO_TAGS.map(opt => {
+                const isSel = targetId == null
+                    ? pendingTodoTag.tag === opt.tag
+                    : (todoItems.find(t => t.id === targetId)?.tag === opt.tag);
+                return `<span class="tag ${opt.tag} todo-tag-opt ${isSel ? 'selected' : ''}"
+                    onmousedown="event.preventDefault(); ${targetId == null ? `selectPendingTag('${opt.tag}','${opt.label}')` : `applyTodoTag(${targetId},'${opt.tag}','${opt.label}')`}">${opt.label}</span>`;
+            }).join('');
+        }
+
+        function showTodoTagPicker() {
+            const picker = document.getElementById('todo-tag-picker');
+            if (!picker) return;
+            _renderTagPickerInner(picker, null);
+            picker.classList.add('visible');
+        }
+
+        function hideTodoTagPickerDelayed() {
+            setTimeout(() => {
+                const picker = document.getElementById('todo-tag-picker');
+                if (picker) picker.classList.remove('visible');
+            }, 180);
+        }
+
+        function selectPendingTag(tag, label) {
+            pendingTodoTag = { tag, label };
+            const picker = document.getElementById('todo-tag-picker');
+            if (picker) _renderTagPickerInner(picker, null);
+        }
+
+        // Floating tag picker for existing items (click the tag pill)
+        function showTodoTagPickerFor(e, todoId) {
+            e.stopPropagation();
+            document.getElementById('todo-floating-picker')?.remove();
+            const fp = document.createElement('div');
+            fp.id = 'todo-floating-picker';
+            fp.style.cssText = `position:fixed;z-index:400;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:8px;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(0,0,0,0.3)`;
+            const rect = e.target.getBoundingClientRect();
+            fp.style.top = (rect.bottom + 4) + 'px';
+            fp.style.left = Math.min(rect.left, window.innerWidth - 180) + 'px';
+            _renderTagPickerInner(fp, todoId);
+            document.body.appendChild(fp);
+            setTimeout(() => document.addEventListener('click', () => fp.remove(), { once: true }), 0);
+        }
+
+        function applyTodoTag(todoId, tag, label) {
+            todoItems = todoItems.map(t => t.id === todoId ? { ...t, tag, label: label, tagLabel: label } : t);
+            document.getElementById('todo-floating-picker')?.remove();
+            saveState();
+            const list = document.getElementById('todo-list');
+            if (list) list.innerHTML = renderTodoItems();
+        }
+
         function filterLibrary(q) { renderLibrary(q); }
 
-        // ── THEME ─────────────────────────────────────────────────────────────────────
-        function toggleTheme() {
-            const html = document.documentElement;
-            html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('folio-theme', html.dataset.theme);
-            document.getElementById('theme-label').textContent = html.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+        // ── TODO CONTEXT MENU ─────────────────────────────────────────────────────────
+        function showTodoMenu(e, id) {
+            e.stopPropagation();
+            removeTodoMenu();
+            const menu = document.createElement('div');
+            menu.className = 'todo-context-menu';
+            menu.id = 'todo-context-menu';
+            menu.innerHTML = `
+                <button onclick="startEditTodo(${id})">✏ Edit</button>
+                <button class="menu-delete" onclick="deleteTodo(${id})">✕ Delete</button>
+            `;
+            menu.style.left = Math.min(e.clientX, window.innerWidth - 140) + 'px';
+            menu.style.top = e.clientY + 4 + 'px';
+            document.body.appendChild(menu);
         }
+
+        function removeTodoMenu() {
+            document.getElementById('todo-context-menu')?.remove();
+        }
+
+        function deleteTodo(id) {
+            todoItems = todoItems.filter(t => t.id !== id);
+            removeTodoMenu();
+            saveState();
+            const list = document.getElementById('todo-list');
+            if (list) list.innerHTML = renderTodoItems();
+            const badge = document.querySelector('.widget-badge.tag-amber');
+            if (badge) badge.textContent = `${todoItems.filter(t => !t.done).length} left`;
+        }
+
+        function startEditTodo(id) {
+            removeTodoMenu();
+            const t = todoItems.find(t => t.id === id);
+            if (!t) return;
+            const itemEl = document.querySelector(`.todo-item[data-id="${id}"] .todo-text`);
+            if (!itemEl) return;
+            const input = document.createElement('input');
+            input.value = t.text;
+            input.style.cssText = 'flex:1;background:none;border:none;outline:none;font-family:inherit;font-size:inherit;color:inherit;min-width:0;';
+            itemEl.replaceWith(input);
+            input.focus();
+            input.select();
+            function commitEdit(e) {
+                if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== 'Escape') return;
+                input.removeEventListener('blur', commitEdit);
+                input.removeEventListener('keydown', commitEdit);
+                if (e.key !== 'Escape' && input.value.trim()) {
+                    todoItems = todoItems.map(t2 => t2.id === id ? { ...t2, text: input.value.trim() } : t2);
+                    saveState();
+                }
+                const list = document.getElementById('todo-list');
+                if (list) list.innerHTML = renderTodoItems();
+            }
+            input.addEventListener('blur', commitEdit);
+            input.addEventListener('keydown', commitEdit);
+        }
+
+        // ── THEME (dark only) ─────────────────────────────────────────────────────────
+        document.documentElement.dataset.theme = 'dark';
 
         // ── ANNOTATIONS & HIGHLIGHTS ──────────────────────────────────────────────────
         let searchMatches = [];
@@ -2068,12 +3047,385 @@
         document.addEventListener('mousedown', function(e) {
             if (!e.target.closest('.annotation-tooltip')) removeTooltip();
             if (!e.target.closest('.note-panel') && !e.target.closest('.text-highlight')) removeNotePanel();
+            if (!e.target.closest('.todo-context-menu') && !e.target.closest('.todo-menu-btn')) removeTodoMenu();
         });
 
+        // ── PDF READER ────────────────────────────────────────────────────────────────
+        let pdfDoc = null;
+        let pdfCurrentPage = 1;
+        let pdfScale = 1.4;
+        let pdfActiveBookId = null;
+
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        async function loadPDF(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book || !book.pdfUrl) return;
+            pdfActiveBookId = bookId;
+            pdfCurrentPage = 1;
+            const container = document.getElementById('pdf-canvas-container');
+            if (!container) return;
+            container.innerHTML = '<div class="pdf-loading">Loading document…</div>';
+            try {
+                pdfDoc = await pdfjsLib.getDocument(book.pdfUrl).promise;
+                updatePDFPageInfo();
+                await renderPDFPage(1);
+            } catch(e) {
+                container.innerHTML = `<div class="pdf-error">Could not load document.<br><small>${e.message}</small></div>`;
+            }
+        }
+
+        async function renderPDFPage(pageNum) {
+            if (!pdfDoc) return;
+            const page = await pdfDoc.getPage(pageNum);
+            const container = document.getElementById('pdf-canvas-container');
+            if (!container) return;
+            const containerWidth = container.clientWidth - 32;
+            const unscaledViewport = page.getViewport({ scale: 1 });
+            const autoScale = Math.min(pdfScale, containerWidth / unscaledViewport.width);
+            const viewport = page.getViewport({ scale: autoScale });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            container.innerHTML = '';
+            container.appendChild(canvas);
+            pdfCurrentPage = pageNum;
+            updatePDFPageInfo();
+        }
+
+        function updatePDFPageInfo() {
+            const info = document.getElementById('pdf-page-info');
+            if (info && pdfDoc) info.textContent = `${pdfCurrentPage} / ${pdfDoc.numPages}`;
+            const fill = document.getElementById('pdf-progress');
+            if (fill && pdfDoc) fill.style.width = `${(pdfCurrentPage / pdfDoc.numPages * 100).toFixed(1)}%`;
+        }
+
+        function pdfPrevPage() {
+            if (pdfCurrentPage > 1) renderPDFPage(pdfCurrentPage - 1);
+        }
+        function pdfNextPage() {
+            if (pdfDoc && pdfCurrentPage < pdfDoc.numPages) renderPDFPage(pdfCurrentPage + 1);
+        }
+        function pdfZoom(delta) {
+            pdfScale = Math.min(3.5, Math.max(0.5, pdfScale + delta));
+            if (pdfDoc) renderPDFPage(pdfCurrentPage);
+        }
+
+        // ── MOBILE NAV ────────────────────────────────────────────────────────────────
+        function openSidebarMobile() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            sidebar.classList.add('mobile-open');
+            sidebar.classList.remove('collapsed');
+            if (backdrop) backdrop.classList.add('visible');
+        }
+
+        function closeSidebarMobile() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            sidebar.classList.remove('mobile-open');
+            if (backdrop) backdrop.classList.remove('visible');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const isMobile = window.innerWidth <= 640;
+            if (isMobile) {
+                if (sidebar.classList.contains('mobile-open')) closeSidebarMobile();
+                else openSidebarMobile();
+            } else {
+                sidebar.classList.toggle('collapsed');
+            }
+        }
+
+        function mobileGoHome() {
+            activateTab('home');
+        }
+
+        function updateMobileTopBar() {
+            const bar = document.getElementById('mobile-top-bar');
+            const titleEl = document.getElementById('mobile-tab-title');
+            if (!bar || !titleEl) return;
+            const tab = openTabs.find(t => t.id === activeTab);
+            const isHome = activeTab === 'home';
+            bar.style.display = window.innerWidth <= 640 && !isHome ? 'flex' : 'none';
+            if (tab) titleEl.textContent = tab.title;
+        }
+
+        // Touch swipe for sidebar
+        let _touchStartX = 0;
+        document.addEventListener('touchstart', e => {
+            _touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - _touchStartX;
+            if (_touchStartX < 40 && dx > 60) openSidebarMobile();
+            else if (dx < -60) closeSidebarMobile();
+        }, { passive: true });
+
+        // ── NAVIGATION FUNCTIONS ──────────────────────────────────────────────────────
+        function setNavActive(el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        function activateSpecialTab(tabId, title, html) {
+            if (!openTabs.find(t => t.id === tabId)) {
+                openTabs.push({ id: tabId, title, bookId: null });
+            }
+            activeTab = tabId;
+            _specialTabHtml[tabId] = html;
+            refresh();
+        }
+
+        function showBrowse(el) {
+            setNavActive(el);
+            browseFilter = 'all';
+            browseQuery = '';
+            if (!openTabs.find(t => t.id === 'browse')) {
+                openTabs.push({ id: 'browse', title: 'Discover', bookId: null });
+            }
+            activeTab = 'browse';
+            refresh();
+        }
+
+        function renderBrowseView() {
+            const subjects = [...new Set(BOOKS.map(b => b.subject))].sort();
+            const pills = ['All', ...subjects].map(s => {
+                const key = s === 'All' ? 'all' : s;
+                return `<button class="filter-pill ${browseFilter === key ? 'active' : ''}" onclick="setBrowseFilter(this,'${key}')">${s}</button>`;
+            }).join('');
+            return `
+            <div class="browse-view" id="browse-view">
+                <div class="browse-header">
+                    <div class="browse-title">Discover</div>
+                    <div class="browse-subtitle">Browse the full Cranium library · ${BOOKS.length} titles</div>
+                </div>
+                <div class="browse-controls">
+                    <input class="browse-search" id="browse-search" type="text"
+                           placeholder="Search titles, authors…"
+                           value="${browseQuery.replace(/"/g,'&quot;')}"
+                           oninput="browseQuery=this.value;renderBrowseGrid()">
+                    <div class="browse-filters">${pills}</div>
+                </div>
+                <div class="browse-grid" id="browse-grid"></div>
+            </div>`;
+        }
+
+        function renderBrowseGrid() {
+            const grid = document.getElementById('browse-grid');
+            if (!grid) return;
+            const q = browseQuery.toLowerCase();
+            const filtered = BOOKS.filter(b => {
+                const matchFilter = browseFilter === 'all' || b.subject === browseFilter;
+                const matchQuery = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.subject.toLowerCase().includes(q);
+                return matchFilter && matchQuery;
+            });
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="browse-empty">No results found.</div>';
+                return;
+            }
+            grid.innerHTML = filtered.map(b => `
+                <div class="browse-card" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
+                    <div class="browse-card-cover">
+                        <img src="${makeCover(b.id, 300, 110)}" width="300" height="110" alt="">
+                        ${!b.subscribed ? `<div class="browse-lock-overlay">🔒</div>` : ''}
+                    </div>
+                    <div class="browse-card-body">
+                        <span class="browse-card-subject ${b.tagClass}">${b.subject}</span>
+                        <div class="browse-card-title">${b.title}</div>
+                        <div class="browse-card-author">${b.author}</div>
+                        <div class="browse-card-footer">
+                            ${b.subscribed
+                                ? `<span class="browse-badge-reading">✓ Reading</span>`
+                                : `<span class="browse-price">$${b.price.toFixed(2)}/mo</span>
+                                   <button class="browse-subscribe-btn" onclick="event.stopPropagation();showSubscribeModal(${b.id})">Subscribe</button>`
+                            }
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function setBrowseFilter(el, filter) {
+            browseFilter = filter;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            renderBrowseGrid();
+        }
+
+        function showSubscriptionsNav(el) {
+            setNavActive(el);
+            openSubsView();
+        }
+
+        function showSettings(el) {
+            setNavActive(el);
+            activateSpecialTab('settings', 'Settings', renderComingSoon('Settings'));
+        }
+
+        function renderComingSoon(name) {
+            return `<div class="coming-soon-view">
+    <div class="cs-icon">◻</div>
+    <div class="cs-title">${name}</div>
+    <div class="cs-sub">Coming in the next phase.</div>
+  </div>`;
+        }
+
+        // ── LOCK / SUBSCRIBE MODAL ────────────────────────────────────────────────────
+        function showSubscribeModal(bookId) {
+            const b = BOOKS.find(b => b.id === bookId);
+            if (!b) return;
+            const existing = document.getElementById('subscribe-modal-backdrop');
+            if (existing) existing.remove();
+            const backdrop = document.createElement('div');
+            backdrop.className = 'subscribe-modal-backdrop';
+            backdrop.id = 'subscribe-modal-backdrop';
+            backdrop.innerHTML = `
+    <div class="subscribe-modal" onclick="event.stopPropagation()">
+      <div class="subscribe-modal-cover">
+        <img src="${makeCover(b.id, 60, 90)}" width="60" height="90"/>
+      </div>
+      <div class="subscribe-modal-title">${b.title}</div>
+      <div class="subscribe-modal-author">${b.author}</div>
+      <div class="subscribe-modal-price">$${b.price.toFixed(2)}</div>
+      <div class="subscribe-modal-period">per month · cancel anytime</div>
+      <div class="subscribe-modal-actions">
+        <button class="btn-modal-cancel" onclick="document.getElementById('subscribe-modal-backdrop').remove()">Not now</button>
+        <button class="btn-subscribe" onclick="mockSubscribe(${bookId})">Subscribe</button>
+      </div>
+    </div>`;
+            backdrop.onclick = () => backdrop.remove();
+            document.body.appendChild(backdrop);
+        }
+
+        function mockSubscribe(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (book) {
+                book.subscribed = true;
+                if (!SUBSCRIPTIONS_IDS.includes(bookId)) SUBSCRIPTIONS_IDS.push(bookId);
+            }
+            document.getElementById('subscribe-modal-backdrop')?.remove();
+            saveState();
+            if (document.getElementById('browse-grid')) renderBrowseGrid();
+            openBook(bookId);
+        }
+
+        // ── SUBSCRIPTIONS MANAGEMENT ──────────────────────────────────────────────────
+        function cancelSubscription(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) return;
+            document.getElementById('cancel-sub-modal')?.remove();
+            const backdrop = document.createElement('div');
+            backdrop.className = 'cancel-modal-backdrop';
+            backdrop.id = 'cancel-sub-modal';
+            backdrop.onclick = () => backdrop.remove();
+            backdrop.innerHTML = `
+                <div class="cancel-modal" onclick="event.stopPropagation()">
+                    <div class="cancel-modal-title">Cancel Subscription</div>
+                    <div class="cancel-modal-book">"${book.title}"</div>
+                    <div class="cancel-modal-warning">You'll lose access at the end of this billing period.</div>
+                    <label class="cancel-modal-label">Enter your password to confirm</label>
+                    <input class="cancel-modal-input" id="cancel-sub-password" type="password" placeholder="Password…"
+                           onkeydown="if(event.key==='Enter') confirmCancelSub(${bookId})">
+                    <div class="cancel-modal-error" id="cancel-sub-error" style="display:none">Incorrect password. Try "cranium123".</div>
+                    <div class="cancel-modal-actions">
+                        <button onclick="document.getElementById('cancel-sub-modal').remove()">Keep Subscription</button>
+                        <button class="btn-cancel-confirm" onclick="confirmCancelSub(${bookId})">Cancel Subscription</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(backdrop);
+            setTimeout(() => backdrop.querySelector('.cancel-modal-input')?.focus(), 50);
+        }
+
+        function confirmCancelSub(bookId) {
+            const pw = document.getElementById('cancel-sub-password')?.value || '';
+            if (pw !== 'cranium123') {
+                const err = document.getElementById('cancel-sub-error');
+                if (err) err.style.display = 'block';
+                return;
+            }
+            document.getElementById('cancel-sub-modal')?.remove();
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) return;
+            book.subscribed = false;
+            SUBSCRIPTIONS_IDS = SUBSCRIPTIONS_IDS.filter(id => id !== bookId);
+            const tabId = `book-${bookId}`;
+            openTabs = openTabs.filter(t => t.id !== tabId);
+            if (activeTab === tabId) activeTab = 'subs';
+            saveState();
+            refresh();
+        }
+
+        // ── PROTECTION LAYER ─────────────────────────────────────────────────────────
+        document.addEventListener('contextmenu', e => {
+            if (e.target.closest('.pdf-reader, .pdf-canvas-wrap')) e.preventDefault();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (!document.querySelector('.pdf-reader')) return;
+            const ctrl = e.ctrlKey || e.metaKey;
+            if ((ctrl && ['s','p','u','a'].includes(e.key.toLowerCase())) ||
+                e.key === 'F12' || e.key === 'PrintScreen') {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('dragstart', e => {
+            if (e.target.closest('.pdf-reader')) e.preventDefault();
+        });
+
+        window.addEventListener('blur', () => {
+            const overlay = document.getElementById('pdf-protect-overlay');
+            if (overlay) overlay.classList.add('focus-lost');
+        });
+
+        window.addEventListener('focus', () => {
+            const overlay = document.getElementById('pdf-protect-overlay');
+            if (overlay) overlay.classList.remove('focus-lost');
+        });
+
+        // ── PERSISTENCE ───────────────────────────────────────────────────────────────
+        function saveState() {
+            try {
+                localStorage.setItem('cranium-subs', JSON.stringify(SUBSCRIPTIONS_IDS));
+                localStorage.setItem('cranium-todos', JSON.stringify(todoItems));
+                localStorage.setItem('cranium-tabs', JSON.stringify({ openTabs, activeTab }));
+            } catch(e) {}
+        }
+
+        function loadState() {
+            try {
+                const subs = localStorage.getItem('cranium-subs');
+                if (subs) {
+                    SUBSCRIPTIONS_IDS = JSON.parse(subs);
+                    BOOKS.forEach(b => { b.subscribed = SUBSCRIPTIONS_IDS.includes(b.id); });
+                }
+                const todos = localStorage.getItem('cranium-todos');
+                if (todos) todoItems = JSON.parse(todos);
+                const tabs = localStorage.getItem('cranium-tabs');
+                if (tabs) {
+                    const { openTabs: ot, activeTab: at } = JSON.parse(tabs);
+                    // Only restore tabs that still make sense (book tabs for subscribed books)
+                    openTabs = ot.filter(t =>
+                        t.id === 'home' ||
+                        t.id === 'subs' ||
+                        t.id === 'browse' ||
+                        t.id === 'settings' ||
+                        (t.bookId && BOOKS.find(b => b.id === t.bookId && b.subscribed))
+                    );
+                    if (!openTabs.find(t => t.id === 'home')) openTabs.unshift({ id: 'home', title: 'Home', bookId: null });
+                    activeTab = openTabs.find(t => t.id === at) ? at : 'home';
+                }
+            } catch(e) {}
+        }
+
         // ── INIT ──────────────────────────────────────────────────────────────────────
-        const saved = localStorage.getItem('folio-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = saved;
-        document.getElementById('theme-label').textContent = saved === 'dark' ? 'Light mode' : 'Dark mode';
+        loadState();
         refresh();
     </script>
 </body>
