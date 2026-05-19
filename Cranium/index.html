@@ -2435,6 +2435,9 @@
             { id: 4, text: "Summarise The Elements of Style", done: false, tag: "tag-amber", tagLabel: "Write", date: "Mar 16" },
         ];
 
+        const API_BASE = 'http://localhost:3000';
+        let currentUser = null;
+
         let SUBSCRIPTIONS_IDS = [1, 2, 3];
         let browseFilter = 'all';
         let browseQuery = '';
@@ -2820,24 +2823,28 @@
             refresh();
         }
 
-        function toggleTodo(id) {
+        async function toggleTodo(id) {
             todoItems = todoItems.map(t => t.id === id ? { ...t, done: !t.done } : t);
             saveState();
+            const item = todoItems.find(t => t.id === id);
+            try { await fetch(`${API_BASE}/api/todos/${id}`, { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ checked: item?.done }) }); } catch(e) {}
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
             const badge = document.querySelector('.widget-badge.tag-amber');
             if (badge) badge.textContent = `${todoItems.filter(t => !t.done).length} left`;
         }
 
-        function addTodo(e, input) {
+        async function addTodo(e, input) {
             if (e.key !== 'Enter' || !input.value.trim()) return;
             const now = new Date();
             const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-            todoItems.push({ id: Date.now(), text: input.value.trim(), done: false, tag: pendingTodoTag.tag, tagLabel: pendingTodoTag.label, date });
+            const text = input.value.trim();
+            todoItems.push({ id: Date.now(), text, done: false, tag: pendingTodoTag.tag, tagLabel: pendingTodoTag.label, date });
             input.value = '';
             pendingTodoTag = { tag: 'tag-slate', label: 'Read' };
             const picker = document.getElementById('todo-tag-picker');
             if (picker) { _renderTagPickerInner(picker, null); picker.classList.remove('visible'); }
+            try { await fetch(`${API_BASE}/api/todos`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }); } catch(e) {}
             saveState();
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
@@ -2921,10 +2928,11 @@
             document.getElementById('todo-context-menu')?.remove();
         }
 
-        function deleteTodo(id) {
+        async function deleteTodo(id) {
             todoItems = todoItems.filter(t => t.id !== id);
             removeTodoMenu();
             saveState();
+            try { await fetch(`${API_BASE}/api/todos/${id}`, { method: 'DELETE', credentials: 'include' }); } catch(e) {}
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
             const badge = document.querySelector('.widget-badge.tag-amber');
@@ -3657,7 +3665,7 @@
             document.getElementById('settings-profile-row').style.display = 'flex';
         }
 
-        function saveSettingsName() {
+        async function saveSettingsName() {
             const input = document.getElementById('settings-name-input');
             if (!input) return;
             const newName = input.value.trim() || 'Reader';
@@ -3666,6 +3674,7 @@
             user.name = newName;
             user.avatar = newName.charAt(0).toUpperCase();
             localStorage.setItem('cranium-user', JSON.stringify(user));
+            try { await fetch(`${API_BASE}/api/me`, { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: newName }) }); } catch(e) {}
             renderUserChip();
             document.getElementById('main-content').innerHTML = renderSettingsView();
         }
@@ -3883,20 +3892,33 @@
             setTimeout(() => backdrop.querySelector('textarea')?.focus(), 50);
         }
 
-        function submitCreatorApplication() {
+        async function submitCreatorApplication() {
             const raw = localStorage.getItem('cranium-user');
             const user = raw ? JSON.parse(raw) : {};
             user.creatorApplied = true;
             localStorage.setItem('cranium-user', JSON.stringify(user));
+            try { await fetch(`${API_BASE}/api/creator/apply`, { method: 'POST', credentials: 'include' }); } catch(e) {}
             document.getElementById('creator-apply-modal')?.remove();
             document.getElementById('main-content').innerHTML = renderSettingsView();
         }
 
-        function simulateCreatorApproval() {
+        async function simulateCreatorApproval() {
             const raw = localStorage.getItem('cranium-user');
             const user = raw ? JSON.parse(raw) : {};
-            user.creator = true;
-            user.creatorId = 'creator-me-' + Date.now();
+            try {
+                const res = await fetch(`${API_BASE}/api/creator/approve`, { method: 'POST', credentials: 'include' });
+                if (res.ok) {
+                    const data = await res.json();
+                    user.creator = true;
+                    user.creatorId = data.creatorId;
+                } else {
+                    user.creator = true;
+                    user.creatorId = 'creator-me-' + Date.now();
+                }
+            } catch(e) {
+                user.creator = true;
+                user.creatorId = 'creator-me-' + Date.now();
+            }
             localStorage.setItem('cranium-user', JSON.stringify(user));
             updateCreatorNav();
             document.getElementById('main-content').innerHTML = renderSettingsView();
@@ -4263,7 +4285,7 @@
             document.body.appendChild(backdrop);
         }
 
-        function mockSubscribe(bookId) {
+        async function mockSubscribe(bookId) {
             const book = getAllBooks().find(b => b.id === bookId);
             if (book) {
                 book.subscribed = true;
@@ -4271,6 +4293,8 @@
             }
             document.getElementById('subscribe-modal-backdrop')?.remove();
             saveState();
+            const isNote = book?.isCreatorNote;
+            try { await fetch(`${API_BASE}/api/subscriptions`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isNote ? { creatorNoteId: bookId } : { bookId }) }); } catch(e) {}
             if (document.getElementById('browse-grid')) renderBrowseGrid();
             openBook(bookId);
         }
@@ -4302,7 +4326,7 @@
             setTimeout(() => backdrop.querySelector('.cancel-modal-input')?.focus(), 50);
         }
 
-        function confirmCancelSub(bookId) {
+        async function confirmCancelSub(bookId) {
             const pw = document.getElementById('cancel-sub-password')?.value || '';
             if (pw !== 'cranium123') {
                 const err = document.getElementById('cancel-sub-error');
@@ -4318,6 +4342,14 @@
             openTabs = openTabs.filter(t => t.id !== tabId);
             if (activeTab === tabId) activeTab = 'subs';
             saveState();
+            try {
+                const subs = await fetch(`${API_BASE}/api/subscriptions`, { credentials: 'include' });
+                if (subs.ok) {
+                    const list = await subs.json();
+                    const sub = list.find(s => s.bookId === bookId || s.creatorNoteId === bookId);
+                    if (sub) await fetch(`${API_BASE}/api/subscriptions/${sub.id}`, { method: 'DELETE', credentials: 'include' });
+                }
+            } catch(e) {}
             refresh();
         }
 
@@ -4403,7 +4435,7 @@
             if (!footer) return;
             const raw = localStorage.getItem('cranium-user');
             if (!raw) {
-                footer.innerHTML = `<div style="padding:4px 8px"><a href="auth.html" style="font-size:12px;font-family:'DM Mono',monospace;color:var(--text-tertiary);text-decoration:none;transition:color 0.12s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-tertiary)'">Sign in →</a></div>`;
+                footer.innerHTML = `<div style="padding:4px 8px"><a href="${API_BASE}/auth/google" style="font-size:12px;font-family:'DM Mono',monospace;color:var(--text-tertiary);text-decoration:none;transition:color 0.12s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-tertiary)'">Sign in with Google →</a></div>`;
                 return;
             }
             const user = JSON.parse(raw);
@@ -4419,16 +4451,67 @@
             updateCreatorNav();
         }
 
-        function signOut() {
+        async function signOut() {
             if (!confirm('Sign out of Cranium?')) return;
+            try { await fetch(`${API_BASE}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch(e) {}
             localStorage.removeItem('cranium-user');
-            window.location.href = 'auth.html';
+            window.location.href = `${API_BASE}/auth/google`;
+        }
+
+        // ── API SYNC ──────────────────────────────────────────────────────────────────
+        async function syncFromAPI() {
+            try {
+                const userRes = await fetch(`${API_BASE}/api/me`, { credentials: 'include' });
+                if (!userRes.ok) {
+                    localStorage.removeItem('cranium-user');
+                    return false;
+                }
+                const user = await userRes.json();
+                currentUser = user;
+                localStorage.setItem('cranium-user', JSON.stringify({
+                    name: user.name, email: user.email,
+                    avatar: user.name.charAt(0).toUpperCase(),
+                    creator: user.creator, creatorApplied: user.creatorApplied, creatorId: user.creatorId,
+                }));
+
+                const [subsRes, todosRes] = await Promise.all([
+                    fetch(`${API_BASE}/api/subscriptions`, { credentials: 'include' }),
+                    fetch(`${API_BASE}/api/todos`, { credentials: 'include' }),
+                ]);
+                if (subsRes.ok) {
+                    const subs = await subsRes.json();
+                    SUBSCRIPTIONS_IDS = subs.map(s => s.bookId || s.creatorNoteId).filter(Boolean);
+                    getAllBooks().forEach(b => { b.subscribed = SUBSCRIPTIONS_IDS.includes(b.id); });
+                    localStorage.setItem('cranium-subs', JSON.stringify(SUBSCRIPTIONS_IDS));
+                }
+                if (todosRes.ok) {
+                    const todos = await todosRes.json();
+                    todoItems = todos.map(t => ({ id: t.id, text: t.text, done: t.checked, bookId: t.bookId }));
+                    localStorage.setItem('cranium-todos', JSON.stringify(todoItems));
+                }
+                if (user.creator) {
+                    const notesRes = await fetch(`${API_BASE}/api/creator/notes`, { credentials: 'include' });
+                    if (notesRes.ok) {
+                        const notes = await notesRes.json();
+                        notes.forEach(n => {
+                            if (!CREATOR_NOTES.find(c => c.id === n.id)) {
+                                CREATOR_NOTES.push({ ...n, subscribed: SUBSCRIPTIONS_IDS.includes(n.id), isCreatorNote: true });
+                            }
+                        });
+                    }
+                }
+                return true;
+            } catch(e) {
+                return false;
+            }
         }
 
         // ── INIT ──────────────────────────────────────────────────────────────────────
         loadState();
         renderUserChip();
         refresh();
+        // Sync fresh data from API in background, then re-render
+        syncFromAPI().then(ok => { if (ok) { renderUserChip(); refresh(); } });
     </script>
 </body>
 
