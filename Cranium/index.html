@@ -2115,7 +2115,7 @@
         align-items: center;
         gap: 10px;
         height: 44px;
-        padding: 0 12px;
+        padding: 0 12px 0 48px;
         background: var(--tab-bg);
         border-bottom: 1px solid var(--border);
         flex-shrink: 0;
@@ -2167,13 +2167,25 @@
         grid-template-columns: repeat(2, 1fr) !important;
     }
     .home-view {
-        padding: 20px 16px 48px !important;
+        padding: 52px 16px 48px !important;
     }
     .reader-view {
-        padding: 20px 16px !important;
+        padding: 52px 16px 20px !important;
     }
     .subs-view {
-        padding: 20px 16px 48px !important;
+        padding: 52px 16px 48px !important;
+    }
+    .settings-view {
+        padding: 52px 16px 48px !important;
+    }
+    .browse-view {
+        padding: 52px 16px 48px !important;
+    }
+    .creator-view {
+        padding: 52px 16px 48px !important;
+    }
+    .creator-profile-view {
+        padding: 52px 16px 48px !important;
     }
     .todo-menu-btn {
         opacity: 1 !important;
@@ -2234,6 +2246,63 @@
     .settings-view { padding: 20px 16px 48px; }
     .settings-zoom-slider { width: 100px; }
 }
+
+/* ── CREATOR HUB ── */
+.creator-view { padding: 36px 48px 64px; width: 100%; max-width: 860px; margin: 0 auto; overflow-y: auto; height: 100%; }
+.creator-page-title { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--text-primary); margin-bottom: 6px; }
+.creator-page-sub { font-size: 12px; color: var(--text-secondary); margin-bottom: 28px; font-family: 'DM Mono', monospace; }
+.creator-tabs { display: flex; gap: 2px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+.creator-tab-btn { padding: 8px 18px; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--text-secondary); font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.15s; margin-bottom: -1px; }
+.creator-tab-btn.active { color: var(--text-primary); border-bottom-color: var(--accent); }
+.creator-tab-btn:hover:not(.active) { color: var(--text-primary); }
+.creator-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+.creator-stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.creator-stat-value { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text-primary); margin-bottom: 2px; }
+.creator-stat-label { font-size: 11px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.creator-earnings-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.creator-earnings-title { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+.creator-earnings-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.creator-earnings-row:last-child { margin-bottom: 0; }
+.creator-earnings-name { font-size: 12px; color: var(--text-secondary); min-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.creator-earnings-bar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.creator-earnings-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+.creator-earnings-val { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-primary); min-width: 56px; text-align: right; }
+.creator-earnings-subs { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-tertiary); min-width: 48px; text-align: right; }
+.creator-notes-list { display: flex; flex-direction: column; gap: 10px; }
+.creator-note-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; display: flex; align-items: center; gap: 20px; }
+.creator-note-card-info { flex: 1; min-width: 0; }
+.creator-note-card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.creator-note-card-meta { font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; }
+.creator-note-card-stats { font-size: 11px; color: var(--tag-sage-tx); font-family: 'DM Mono', monospace; margin-top: 4px; }
+.creator-notice-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--tag-amber-bg); color: var(--tag-amber-tx); font-size: 10px; font-family: 'DM Mono', monospace; padding: 3px 8px; border-radius: 4px; margin-top: 6px; }
+.creator-form { display: flex; flex-direction: column; gap: 20px; max-width: 560px; }
+.creator-form-row { display: flex; flex-direction: column; gap: 6px; }
+.creator-form-label { font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; letter-spacing: 0.04em; }
+.creator-form-input { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 9px 14px; color: var(--text-primary); font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.15s; width: 100%; }
+.creator-form-input:focus { border-color: var(--accent); }
+.creator-form-textarea { resize: vertical; min-height: 80px; }
+.creator-form-subject-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.creator-subject-pill { padding: 5px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-family: 'DM Mono', monospace; font-size: 10px; cursor: pointer; transition: all 0.12s; }
+.creator-subject-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.creator-form-preview { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.creator-form-preview-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 10px; }
+.creator-note-badge { position: absolute; top: 6px; right: 6px; background: rgba(17,17,17,0.85); color: var(--accent); font-family: 'DM Mono', monospace; font-size: 9px; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.06em; }
+.browse-card-author.creator-link { color: var(--accent); cursor: pointer; transition: opacity 0.12s; }
+.browse-card-author.creator-link:hover { opacity: 0.75; }
+.creator-profile-view { padding: 36px 48px 64px; width: 100%; max-width: 760px; margin: 0 auto; overflow-y: auto; height: 100%; }
+.creator-profile-header { display: flex; align-items: center; gap: 20px; margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.creator-profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-bg); border: 1px solid rgba(74,122,255,0.3); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--accent); flex-shrink: 0; }
+.creator-profile-name { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-primary); margin-bottom: 4px; }
+.creator-profile-joined { font-size: 11px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+.creator-profile-bio { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+.creator-profile-subjects { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.creator-toast { position: fixed; bottom: 24px; right: 24px; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 8px; padding: 12px 18px; font-size: 13px; color: var(--text-primary); font-family: 'DM Mono', monospace; z-index: 400; box-shadow: 0 8px 24px rgba(0,0,0,0.4); animation: creatorSlideUp 0.2s ease; }
+@keyframes creatorSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) {
+    .creator-view { padding: 20px 16px 48px; }
+    .creator-stats-row { grid-template-columns: 1fr 1fr; }
+    .creator-profile-view { padding: 20px 16px 48px; }
+}
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -2265,6 +2334,9 @@
                 </div>
                 <div class="nav-item" onclick="showSettings(this)">
                     <div class="nav-dot"></div> Settings
+                </div>
+                <div class="nav-item" id="creator-nav-item" style="display:none" onclick="showCreatorHub(this)">
+                    <div class="nav-dot"></div> Creator Hub
                 </div>
 
                 <div class="divider"></div>
@@ -2343,6 +2415,12 @@
             },
         ];
 
+        const MOCK_CREATOR_NOTES = [
+            { id: 101, title: "Introduction to Stoic Ethics", author: "Aisha M.", subject: "Philosophy", tagClass: "tag-blue", price: 1.99, subscribed: false, pdfUrl: 'assets/sample.pdf', content: 'Stoic ethics begins with the premise that virtue is the only true good. External things — wealth, health, reputation — are "preferred indifferents": worth pursuing, but never at the cost of virtue. The Stoics divided virtue into four cardinal forms: wisdom, justice, courage, and temperance. Zeno of Citium first articulated this framework, later developed by Cleanthes and Chrysippus.', isCreatorNote: true, creatorId: 'creator-aisha', publishedAt: '2026-03-15', unpublishNoticeAt: null },
+            { id: 102, title: "Bayesian Thinking: A Primer", author: "Ravi K.", subject: "Mathematics", tagClass: "tag-rose", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf', content: 'Bayesian inference treats probability as a degree of belief rather than a long-run frequency. The key insight is Bayes\'s theorem: P(H|E) = P(E|H) · P(H) / P(E). You start with a prior belief P(H), observe evidence E, and update to a posterior P(H|E). This framework allows you to reason systematically under uncertainty and revise beliefs as new data arrives.', isCreatorNote: true, creatorId: 'creator-ravi', publishedAt: '2026-04-02', unpublishNoticeAt: null },
+        ];
+        let CREATOR_NOTES = [...MOCK_CREATOR_NOTES];
+
         const COVER_COLORS = [
             { c1: "#2D5BE3", c2: "#0D1A3A" }, { c1: "#166534", c2: "#052010" },
             { c1: "#9F1239", c2: "#2E0A14" }, { c1: "#92600A", c2: "#2A1A00" },
@@ -2360,6 +2438,10 @@
         let SUBSCRIPTIONS_IDS = [1, 2, 3];
         let browseFilter = 'all';
         let browseQuery = '';
+        let creatorTab = 'overview';
+        let creatorProfileId = null;
+        let newNoteSubject = '';
+        let nextCreatorNoteId = 200;
 
         const TODO_TAGS = [
             { tag: 'tag-slate', label: 'Read' },
@@ -2369,7 +2451,8 @@
             { tag: 'tag-amber', label: 'Write' },
         ];
         let pendingTodoTag = { tag: 'tag-slate', label: 'Read' };
-        function getSubscriptions() { return BOOKS.filter(b => SUBSCRIPTIONS_IDS.includes(b.id)); }
+        function getAllBooks() { return [...BOOKS, ...CREATOR_NOTES]; }
+        function getSubscriptions() { return getAllBooks().filter(b => SUBSCRIPTIONS_IDS.includes(b.id)); }
 
         // ── STATE ─────────────────────────────────────────────────────────────────────
         const _specialTabHtml = {};
@@ -2607,7 +2690,7 @@
 
         // ── RENDER READER ─────────────────────────────────────────────────────────────
         function renderReader(bookId) {
-            const b = BOOKS.find(b => b.id === bookId);
+            const b = getAllBooks().find(b => b.id === bookId);
             if (!b) return '';
             return `<div class="reader-view pdf-reader" data-book-id="${bookId}">
     <div class="pdf-toolbar">
@@ -2663,10 +2746,14 @@
             } else if (activeTab === 'browse') {
                 contentEl.innerHTML = renderBrowseView();
                 setTimeout(() => renderBrowseGrid(), 0);
+            } else if (activeTab === 'creator') {
+                contentEl.innerHTML = renderCreatorView();
+            } else if (activeTab === 'creator-profile') {
+                contentEl.innerHTML = renderCreatorProfile(creatorProfileId);
             } else if (_specialTabHtml[activeTab]) {
                 contentEl.innerHTML = _specialTabHtml[activeTab];
             } else if (tab?.bookId) {
-                const book = BOOKS.find(b => b.id === tab.bookId);
+                const book = getAllBooks().find(b => b.id === tab.bookId);
                 if (book && !book.subscribed) {
                     contentEl.innerHTML = renderHome();
                     showSubscribeModal(tab.bookId);
@@ -2685,11 +2772,12 @@
             renderContent();
             renderLibrary(document.getElementById('lib-search').value);
             updateMobileTopBar();
+            updateCreatorNav();
         }
 
         // ── ACTIONS ───────────────────────────────────────────────────────────────────
         function openBook(id) {
-            const b = BOOKS.find(b => b.id === id);
+            const b = getAllBooks().find(b => b.id === id);
             if (!b) return;
             if (!b.subscribed) {
                 showSubscribeModal(id);
@@ -3160,21 +3248,58 @@
         }
 
         async function loadPDF(bookId) {
-            const book = BOOKS.find(b => b.id === bookId);
-            if (!book || !book.pdfUrl) return;
+            const book = getAllBooks().find(b => b.id === bookId);
+            if (!book) return;
             const prefs = JSON.parse(localStorage.getItem('cranium-prefs') || '{}');
             pdfScale = prefs.defaultZoom ?? 1.4;
             pdfActiveBookId = bookId;
             pdfCurrentPage = 1;
             const container = document.getElementById('pdf-canvas-container');
             if (!container) return;
-            container.innerHTML = '<div class="pdf-loading">Loading document…</div>';
-            try {
-                pdfDoc = await pdfjsLib.getDocument(book.pdfUrl).promise;
-                updatePDFPageInfo();
-                await renderPDFPage(1);
-            } catch(e) {
-                container.innerHTML = `<div class="pdf-error">Could not load document.<br><small>${e.message}</small></div>`;
+
+            // Resolve PDF source — may be a path, a data URL, or an IDB reference
+            const showTextFallback = () => {
+                if (book.content) {
+                    container.innerHTML = `
+                        <div style="max-width:680px;margin:0 auto;padding:32px 40px 80px;font-family:'DM Sans',sans-serif;color:var(--text-primary);line-height:1.8;font-size:15px">
+                            <div style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;color:var(--text-primary)">${book.title}</div>
+                            <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-tertiary);margin-bottom:32px;letter-spacing:0.06em">${book.author} · ${book.subject}</div>
+                            <div style="white-space:pre-wrap;color:var(--text-secondary)">${book.content}</div>
+                        </div>`;
+                    document.getElementById('pdf-page-info').textContent = 'Preview';
+                } else {
+                    container.innerHTML = `<div class="pdf-error">No document available.</div>`;
+                }
+            };
+
+            const loadSource = async (src) => {
+                container.innerHTML = '<div class="pdf-loading">Loading document…</div>';
+                try {
+                    pdfDoc = await pdfjsLib.getDocument(src).promise;
+                    updatePDFPageInfo();
+                    await renderPDFPage(1);
+                } catch(e) {
+                    showTextFallback();
+                }
+            };
+
+            if (!book.pdfUrl) {
+                showTextFallback();
+            } else if (book.pdfUrl.startsWith('idb:')) {
+                container.innerHTML = '<div class="pdf-loading">Loading document…</div>';
+                const noteId = book.id;
+                try {
+                    const buf = await getPDFFromIDB(noteId);
+                    if (buf) {
+                        await loadSource({ data: buf });
+                    } else {
+                        showTextFallback();
+                    }
+                } catch(e) {
+                    showTextFallback();
+                }
+            } else {
+                await loadSource(book.pdfUrl);
             }
         }
 
@@ -3295,7 +3420,7 @@
         }
 
         function renderBrowseView() {
-            const subjects = [...new Set(BOOKS.map(b => b.subject))].sort();
+            const subjects = [...new Set(getAllBooks().map(b => b.subject))].sort();
             const pills = ['All', ...subjects].map(s => {
                 const key = s === 'All' ? 'all' : s;
                 return `<button class="filter-pill ${browseFilter === key ? 'active' : ''}" onclick="setBrowseFilter(this,'${key}')">${s}</button>`;
@@ -3304,7 +3429,7 @@
             <div class="browse-view" id="browse-view">
                 <div class="browse-header">
                     <div class="browse-title">Discover</div>
-                    <div class="browse-subtitle">Browse the full Cranium library · ${BOOKS.length} titles</div>
+                    <div class="browse-subtitle">Browse the full Cranium library · ${getAllBooks().length} titles</div>
                 </div>
                 <div class="browse-controls">
                     <input class="browse-search" id="browse-search" type="text"
@@ -3321,7 +3446,7 @@
             const grid = document.getElementById('browse-grid');
             if (!grid) return;
             const q = browseQuery.toLowerCase();
-            const filtered = BOOKS.filter(b => {
+            const filtered = getAllBooks().filter(b => {
                 const matchFilter = browseFilter === 'all' || b.subject === browseFilter;
                 const matchQuery = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.subject.toLowerCase().includes(q);
                 return matchFilter && matchQuery;
@@ -3331,15 +3456,17 @@
                 return;
             }
             grid.innerHTML = filtered.map(b => `
-                <div class="browse-card" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
+                <div class="browse-card" style="position:relative" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
                     <div class="browse-card-cover">
                         <img src="${makeCover(b.id, 300, 110)}" width="300" height="110" alt="">
                         ${!b.subscribed ? `<div class="browse-lock-overlay">🔒</div>` : ''}
+                        ${b.isCreatorNote ? `<div class="creator-note-badge">✦ Creator</div>` : ''}
                     </div>
                     <div class="browse-card-body">
                         <span class="browse-card-subject ${b.tagClass}">${b.subject}</span>
                         <div class="browse-card-title">${b.title}</div>
-                        <div class="browse-card-author">${b.author}</div>
+                        <div class="browse-card-author ${b.isCreatorNote ? 'creator-link' : ''}"
+                             ${b.isCreatorNote ? `onclick="event.stopPropagation();showCreatorProfile('${b.creatorId}')"` : ''}>${b.author}</div>
                         <div class="browse-card-footer">
                             ${b.subscribed
                                 ? `<span class="browse-badge-reading">✓ Reading</span>`
@@ -3514,15 +3641,7 @@
     </div>
 
     <div class="settings-section">
-        <div class="settings-section-label">Creator Hub</div>
-        <div class="creator-hub-card">
-            <div class="creator-hub-icon">✦</div>
-            <div class="creator-hub-body">
-                <div class="creator-hub-badge">Phase 6 · Coming soon</div>
-                <div class="creator-hub-title">Become a creator</div>
-                <div class="creator-hub-copy">Publish your own note sets and earn from every subscriber. Creator tools launching soon.</div>
-            </div>
-        </div>
+        ${renderCreatorHubSettingsSection(user)}
     </div>
 </div>`;
         }
@@ -3629,15 +3748,497 @@
                 if (err) err.style.display = 'block';
                 return;
             }
-            ['cranium-user', 'cranium-subs', 'cranium-todos', 'cranium-tabs', 'cranium-prefs'].forEach(k => {
+            ['cranium-user', 'cranium-subs', 'cranium-todos', 'cranium-tabs', 'cranium-prefs', 'cranium-creator-notes'].forEach(k => {
                 localStorage.removeItem(k);
             });
+            clearAllPDFsFromIDB();
             window.location.href = 'landing.html';
+        }
+
+        // ── CREATOR HUB ───────────────────────────────────────────────────────────────
+        function renderCreatorHubSettingsSection(user) {
+            if (user.creator) {
+                return `
+        <div class="settings-section-label">Creator Hub</div>
+        <div class="creator-hub-card" style="opacity:1;pointer-events:auto;cursor:pointer" onclick="showCreatorHubFromSettings()">
+            <div class="creator-hub-icon">✦</div>
+            <div class="creator-hub-body">
+                <div class="creator-hub-badge">Creator</div>
+                <div class="creator-hub-title">Open Creator Hub</div>
+                <div class="creator-hub-copy">Manage your published note sets, track earnings, and publish new content.</div>
+            </div>
+        </div>`;
+            }
+            if (user.creatorApplied) {
+                return `
+        <div class="settings-section-label">Creator Hub</div>
+        <div class="creator-hub-card" style="opacity:1;pointer-events:auto">
+            <div class="creator-hub-icon">✦</div>
+            <div class="creator-hub-body">
+                <div class="creator-hub-badge">Pending review</div>
+                <div class="creator-hub-title">Application submitted</div>
+                <div class="creator-hub-copy">We'll review your application and get back to you within a few days.</div>
+                <div style="margin-top:10px">
+                    <button class="settings-btn" style="color:var(--accent);background:transparent;border:none;padding:0;cursor:pointer;font-size:12px;font-family:'DM Mono',monospace" onclick="simulateCreatorApproval()">Simulate approval (demo) →</button>
+                </div>
+            </div>
+        </div>`;
+            }
+            return `
+        <div class="settings-section-label">Creator Hub</div>
+        <div class="creator-hub-card" style="opacity:1;pointer-events:auto">
+            <div class="creator-hub-icon">✦</div>
+            <div class="creator-hub-body">
+                <div class="creator-hub-badge">Become a creator</div>
+                <div class="creator-hub-title">Publish your notes</div>
+                <div class="creator-hub-copy">Earn from every subscriber. Apply to join the Cranium creator program.</div>
+                <div style="margin-top:12px">
+                    <button class="settings-btn accent" onclick="applyCreator()">Apply →</button>
+                </div>
+            </div>
+        </div>`;
+        }
+
+        function updateCreatorNav() {
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            const el = document.getElementById('creator-nav-item');
+            if (el) el.style.display = user.creator ? '' : 'none';
+        }
+
+        function showCreatorHub(el) {
+            if (el) setNavActive(el);
+            if (!openTabs.find(t => t.id === 'creator')) {
+                openTabs.push({ id: 'creator', title: 'Creator Hub', bookId: null });
+            }
+            activeTab = 'creator';
+            saveState();
+            refresh();
+        }
+
+        function showCreatorHubFromSettings() {
+            showCreatorHub(document.getElementById('creator-nav-item'));
+        }
+
+        function showCreatorProfile(creatorId) {
+            creatorProfileId = creatorId;
+            if (!openTabs.find(t => t.id === 'creator-profile')) {
+                openTabs.push({ id: 'creator-profile', title: 'Creator Profile', bookId: null });
+            }
+            activeTab = 'creator-profile';
+            saveState();
+            refresh();
+        }
+
+        function switchCreatorTab(tab) {
+            creatorTab = tab;
+            const el = document.getElementById('main-content');
+            if (el) el.innerHTML = renderCreatorView();
+        }
+
+        function getCreatorNotes(creatorId) {
+            return CREATOR_NOTES.filter(n => n.creatorId === creatorId);
+        }
+
+        function getMyCreatorNotes() {
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            if (!user.creatorId) return [];
+            return CREATOR_NOTES.filter(n => n.creatorId === user.creatorId);
+        }
+
+        function saveCreatorNotes() {
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            if (!user.creatorId) return;
+            const myNotes = CREATOR_NOTES.filter(n => n.creatorId === user.creatorId);
+            localStorage.setItem('cranium-creator-notes', JSON.stringify(myNotes));
+        }
+
+        function applyCreator() {
+            const SUBJECTS = ['Philosophy', 'Psychology', 'Mathematics', 'History', 'Literature', 'Science', 'Economics', 'Technology'];
+            document.getElementById('creator-apply-modal')?.remove();
+            const backdrop = document.createElement('div');
+            backdrop.className = 'settings-modal-backdrop';
+            backdrop.id = 'creator-apply-modal';
+            backdrop.onclick = () => backdrop.remove();
+            backdrop.innerHTML = `
+    <div class="cancel-modal" onclick="event.stopPropagation()" style="max-width:420px">
+        <div class="cancel-modal-title">Apply to become a creator</div>
+        <div class="cancel-modal-book" style="font-size:13px;color:var(--text-secondary)">Tell us about yourself and the subjects you'll cover.</div>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+            <textarea id="creator-apply-bio" placeholder="Brief bio (what you study, teach, or research)…"
+                style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text-primary);font-size:13px;font-family:'DM Sans',sans-serif;resize:vertical;min-height:80px;width:100%;outline:none"></textarea>
+            <div style="font-size:11px;color:var(--text-secondary);font-family:'DM Mono',monospace;letter-spacing:0.04em">Subjects you'll cover</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px" id="creator-apply-subjects">
+                ${SUBJECTS.map(s => `<button class="creator-subject-pill" onclick="this.classList.toggle('active')">${s}</button>`).join('')}
+            </div>
+        </div>
+        <div class="cancel-modal-actions" style="margin-top:20px">
+            <button onclick="document.getElementById('creator-apply-modal').remove()">Cancel</button>
+            <button class="btn-cancel-confirm" style="background:var(--accent)" onclick="submitCreatorApplication()">Submit application</button>
+        </div>
+    </div>`;
+            document.body.appendChild(backdrop);
+            setTimeout(() => backdrop.querySelector('textarea')?.focus(), 50);
+        }
+
+        function submitCreatorApplication() {
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            user.creatorApplied = true;
+            localStorage.setItem('cranium-user', JSON.stringify(user));
+            document.getElementById('creator-apply-modal')?.remove();
+            document.getElementById('main-content').innerHTML = renderSettingsView();
+        }
+
+        function simulateCreatorApproval() {
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            user.creator = true;
+            user.creatorId = 'creator-me-' + Date.now();
+            localStorage.setItem('cranium-user', JSON.stringify(user));
+            updateCreatorNav();
+            document.getElementById('main-content').innerHTML = renderSettingsView();
+            showCreatorToast('✦ Creator access granted! Check Creator Hub in the sidebar.');
+        }
+
+        function showCreatorToast(msg) {
+            document.querySelector('.creator-toast')?.remove();
+            const t = document.createElement('div');
+            t.className = 'creator-toast';
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 3500);
+        }
+
+        function unpublishNote(noteId) {
+            const note = CREATOR_NOTES.find(n => n.id === noteId);
+            if (!note) return;
+            const removeDate = formatUnpublishRemoveDate(new Date().toISOString().slice(0, 10));
+            document.getElementById('unpublish-modal')?.remove();
+            const backdrop = document.createElement('div');
+            backdrop.className = 'settings-modal-backdrop';
+            backdrop.id = 'unpublish-modal';
+            backdrop.onclick = () => backdrop.remove();
+            backdrop.innerHTML = `
+    <div class="cancel-modal" onclick="event.stopPropagation()" style="max-width:380px">
+        <div class="cancel-modal-title">Give unpublish notice</div>
+        <div class="cancel-modal-book">"${note.title}"</div>
+        <div class="cancel-modal-warning">Subscribers will be notified and lose access on ${removeDate} (14 days from today).</div>
+        <div class="cancel-modal-actions">
+            <button onclick="document.getElementById('unpublish-modal').remove()">Keep published</button>
+            <button class="btn-cancel-confirm" onclick="confirmUnpublishNote(${noteId})">Give notice</button>
+        </div>
+    </div>`;
+            document.body.appendChild(backdrop);
+        }
+
+        function confirmUnpublishNote(noteId) {
+            const note = CREATOR_NOTES.find(n => n.id === noteId);
+            if (!note) return;
+            note.unpublishNoticeAt = new Date().toISOString().slice(0, 10);
+            saveCreatorNotes();
+            document.getElementById('unpublish-modal')?.remove();
+            switchCreatorTab('mynotes');
+        }
+
+        function formatUnpublishRemoveDate(dateStr) {
+            const d = new Date(dateStr);
+            d.setDate(d.getDate() + 14);
+            return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        }
+
+        // ── INDEXEDDB PDF STORAGE ─────────────────────────────────────────────────
+        function openCreatorDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open('cranium-pdfs', 1);
+                req.onupgradeneeded = e => e.target.result.createObjectStore('pdfs');
+                req.onsuccess = e => resolve(e.target.result);
+                req.onerror = e => reject(e.target.error);
+            });
+        }
+
+        async function savePDFToIDB(noteId, arrayBuffer) {
+            const db = await openCreatorDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('pdfs', 'readwrite');
+                tx.objectStore('pdfs').put(arrayBuffer, `note-${noteId}`);
+                tx.oncomplete = () => resolve();
+                tx.onerror = e => reject(e.target.error);
+            });
+        }
+
+        async function getPDFFromIDB(noteId) {
+            const db = await openCreatorDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('pdfs', 'readonly');
+                const req = tx.objectStore('pdfs').get(`note-${noteId}`);
+                req.onsuccess = e => resolve(e.target.result || null);
+                req.onerror = e => reject(e.target.error);
+            });
+        }
+
+        async function deletePDFFromIDB(noteId) {
+            try {
+                const db = await openCreatorDB();
+                const tx = db.transaction('pdfs', 'readwrite');
+                tx.objectStore('pdfs').delete(`note-${noteId}`);
+            } catch(e) {}
+        }
+
+        async function clearAllPDFsFromIDB() {
+            try {
+                const db = await openCreatorDB();
+                const tx = db.transaction('pdfs', 'readwrite');
+                tx.objectStore('pdfs').clear();
+            } catch(e) {}
+        }
+
+        function submitCreatorNote() {
+            const title = document.getElementById('new-note-title')?.value.trim();
+            const price = parseFloat(document.getElementById('new-note-price')?.value) || 0;
+            const desc = document.getElementById('new-note-desc')?.value.trim();
+            if (!title) { showCreatorToast('Please enter a title.'); return; }
+            if (!newNoteSubject) { showCreatorToast('Please select a subject.'); return; }
+            if (price < 0.99 || price > 9.99) { showCreatorToast('Price must be between ₹0.99 and ₹9.99.'); return; }
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            const tagMap = { 'Philosophy':'tag-blue','Psychology':'tag-sage','Mathematics':'tag-rose','History':'tag-amber','Literature':'tag-blue','Science':'tag-sage','Economics':'tag-amber','Technology':'tag-rose' };
+
+            const fileInput = document.getElementById('new-note-pdf');
+            const file = fileInput?.files?.[0];
+            const noteId = nextCreatorNoteId++;
+
+            const doPublish = (hasPdf) => {
+                const note = {
+                    id: noteId,
+                    title, author: user.name || 'You', subject: newNoteSubject,
+                    tagClass: tagMap[newNoteSubject] || 'tag-blue',
+                    price, subscribed: false,
+                    pdfUrl: hasPdf ? `idb:note-${noteId}` : null,
+                    content: desc || 'No description provided.',
+                    isCreatorNote: true,
+                    creatorId: user.creatorId,
+                    publishedAt: new Date().toISOString().slice(0, 10),
+                    unpublishNoticeAt: null
+                };
+                CREATOR_NOTES.push(note);
+                saveCreatorNotes();
+                newNoteSubject = '';
+                creatorTab = 'mynotes';
+                document.getElementById('main-content').innerHTML = renderCreatorView();
+                showCreatorToast('✦ Note set published!');
+            };
+
+            if (file) {
+                file.arrayBuffer().then(buf => {
+                    savePDFToIDB(noteId, buf)
+                        .then(() => doPublish(true))
+                        .catch(() => doPublish(false));
+                }).catch(() => doPublish(false));
+            } else {
+                doPublish(false);
+            }
+        }
+
+        function updatePublishPreview() {
+            const title = document.getElementById('new-note-title')?.value || 'Your title';
+            const price = parseFloat(document.getElementById('new-note-price')?.value) || 0;
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            const tagMap = { 'Philosophy':'tag-blue','Psychology':'tag-sage','Mathematics':'tag-rose','History':'tag-amber','Literature':'tag-blue','Science':'tag-sage','Economics':'tag-amber','Technology':'tag-rose' };
+            const tagClass = tagMap[newNoteSubject] || 'tag-blue';
+            const previewEl = document.getElementById('publish-preview-card');
+            if (!previewEl) return;
+            previewEl.innerHTML = `
+                <span class="browse-card-subject ${tagClass}">${newNoteSubject || 'Subject'}</span>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin:6px 0 2px">${title}</div>
+                <div style="font-size:11px;color:var(--text-secondary);font-family:'DM Mono',monospace">${user.name || 'You'}</div>
+                <div style="margin-top:8px;font-size:11px;color:var(--text-tertiary);font-family:'DM Mono',monospace">$${price.toFixed(2)}/mo</div>`;
+        }
+
+        function selectNewNoteSubject(el, subject) {
+            newNoteSubject = subject;
+            document.querySelectorAll('.creator-subject-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            updatePublishPreview();
+        }
+
+        function renderCreatorView() {
+            const raw = localStorage.getItem('cranium-user');
+            const user = raw ? JSON.parse(raw) : {};
+            const myNotes = getMyCreatorNotes();
+            const SUBJECTS = ['Philosophy', 'Psychology', 'Mathematics', 'History', 'Literature', 'Science', 'Economics', 'Technology'];
+
+            const tabs = [
+                { id: 'overview', label: 'Overview' },
+                { id: 'mynotes', label: 'My Notes' },
+                { id: 'publish', label: 'Publish' },
+            ].map(t => `<button class="creator-tab-btn ${creatorTab === t.id ? 'active' : ''}" onclick="switchCreatorTab('${t.id}')">${t.label}</button>`).join('');
+
+            let body = '';
+
+            if (creatorTab === 'overview') {
+                const mockEarnings = [
+                    { title: 'Intro to Stoic Ethics', subs: 47, monthly: 89.10, isMe: false },
+                    { title: 'Bayesian Thinking', subs: 21, monthly: 53.40, isMe: false },
+                    ...myNotes.map(n => ({ title: n.title, subs: 12, monthly: +(n.price * 12).toFixed(2), isMe: true }))
+                ];
+                const allNotes = [...MOCK_CREATOR_NOTES, ...myNotes];
+                const totalMonthly = myNotes.reduce((s, n) => s + n.price * 12, 0);
+                const totalSubs = myNotes.length * 12;
+                const maxMonthly = Math.max(...mockEarnings.map(e => e.monthly), 1);
+
+                const bars = mockEarnings.map(e => `
+                    <div class="creator-earnings-row">
+                        <div class="creator-earnings-title">${e.title}</div>
+                        <div class="creator-earnings-bar-track"><div class="creator-earnings-bar-fill" style="width:${Math.round(e.monthly/maxMonthly*100)}%"></div></div>
+                        <div class="creator-earnings-val">$${e.monthly.toFixed(2)}</div>
+                        <div class="creator-earnings-subs">${e.subs} subs</div>
+                    </div>`).join('');
+
+                body = `
+                    <div class="creator-stats-row">
+                        <div class="creator-stat-card">
+                            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">Monthly earnings</div>
+                            <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary)">$${totalMonthly.toFixed(2)}</div>
+                        </div>
+                        <div class="creator-stat-card">
+                            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">Total subscribers</div>
+                            <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary)">${totalSubs}</div>
+                        </div>
+                        <div class="creator-stat-card">
+                            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">Notes live</div>
+                            <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary)">${myNotes.length}</div>
+                        </div>
+                    </div>
+                    <div class="creator-earnings-section">
+                        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:14px">Earnings by note (platform-wide)</div>
+                        ${bars}
+                    </div>`;
+            } else if (creatorTab === 'mynotes') {
+                if (myNotes.length === 0) {
+                    body = `<div style="text-align:center;padding:48px 0;color:var(--text-tertiary);font-family:'DM Mono',monospace;font-size:13px">No notes published yet.<br><br><button class="settings-btn accent" onclick="switchCreatorTab('publish')">Publish your first note →</button></div>`;
+                } else {
+                    body = `<div class="creator-notes-list">` + myNotes.map(n => {
+                        const noticeHtml = n.unpublishNoticeAt
+                            ? `<div class="creator-notice-chip">⚠ Removal on ${formatUnpublishRemoveDate(n.unpublishNoticeAt)}</div>`
+                            : '';
+                        const actionBtn = n.unpublishNoticeAt
+                            ? `<button class="settings-btn" disabled style="opacity:0.5">Notice given</button>`
+                            : `<button class="settings-btn" style="color:#e05c5c;border-color:#e05c5c" onclick="unpublishNote(${n.id})">Unpublish →</button>`;
+                        return `
+                        <div class="creator-note-card">
+                            <div class="creator-note-card-info">
+                                <div class="creator-note-card-title">${n.title}</div>
+                                <div class="creator-note-card-meta">${n.subject} · $${n.price.toFixed(2)}/mo · Published ${n.publishedAt}</div>
+                                <div class="creator-note-card-stats">12 subscribers · $${(n.price * 12).toFixed(2)}/mo</div>
+                                ${noticeHtml}
+                            </div>
+                            ${actionBtn}
+                        </div>`;
+                    }).join('') + `</div>`;
+                }
+            } else if (creatorTab === 'publish') {
+                body = `
+                    <div class="creator-form">
+                        <div class="creator-form-row">
+                            <label class="creator-form-label">Title</label>
+                            <input class="creator-form-input" id="new-note-title" type="text" placeholder="e.g. Introduction to Stoic Ethics" oninput="updatePublishPreview()">
+                        </div>
+                        <div class="creator-form-row">
+                            <label class="creator-form-label">Subject</label>
+                            <div class="creator-form-subject-pills">
+                                ${SUBJECTS.map(s => `<button class="creator-subject-pill ${newNoteSubject===s?'active':''}" onclick="selectNewNoteSubject(this,'${s}')">${s}</button>`).join('')}
+                            </div>
+                        </div>
+                        <div class="creator-form-row">
+                            <label class="creator-form-label">Monthly price ($)</label>
+                            <input class="creator-form-input" id="new-note-price" type="number" min="0.99" max="9.99" step="0.50" placeholder="1.99" style="max-width:120px" oninput="updatePublishPreview()">
+                        </div>
+                        <div class="creator-form-row">
+                            <label class="creator-form-label">Description</label>
+                            <textarea class="creator-form-input creator-form-textarea" id="new-note-desc" placeholder="What will subscribers learn?"></textarea>
+                        </div>
+                        <div class="creator-form-row">
+                            <label class="creator-form-label">PDF file (mock)</label>
+                            <input id="new-note-pdf" class="creator-form-input" type="file" accept=".pdf" style="padding:6px 14px;font-size:12px">
+                        </div>
+                        <div class="creator-form-preview">
+                            <div class="creator-form-preview-label">Live preview</div>
+                            <div id="publish-preview-card" style="padding:8px 0">
+                                <span style="font-size:11px;color:var(--text-tertiary);font-family:'DM Mono',monospace">Fill in the form to see a preview</span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="settings-btn accent" onclick="submitCreatorNote()">Publish note set →</button>
+                        </div>
+                    </div>`;
+            }
+
+            return `<div class="creator-view">
+                <div class="creator-page-title" style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary);margin-bottom:6px">Creator Hub</div>
+                <div style="font-size:12px;color:var(--text-tertiary);font-family:'DM Mono',monospace;margin-bottom:24px">${user.name || 'Creator'} · ${user.creatorId || ''}</div>
+                <div class="creator-tabs">${tabs}</div>
+                ${body}
+            </div>`;
+        }
+
+        function renderCreatorProfile(creatorId) {
+            const notes = getCreatorNotes(creatorId);
+            if (!notes.length) return `<div class="creator-profile-view"><button class="settings-btn" onclick="activateTab('browse')">← Back to Browse</button><div style="padding:48px 0;text-align:center;color:var(--text-tertiary);font-family:'DM Mono',monospace">Creator not found.</div></div>`;
+
+            const bios = {
+                'creator-aisha': 'PhD candidate in Ancient Philosophy at King\'s College London. Specialises in Hellenistic ethics and the Stoic tradition. Has taught introductory philosophy seminars for three years.',
+                'creator-ravi': 'Statistician and ML researcher. Passionate about making probabilistic thinking accessible to everyone — from students to policymakers.'
+            };
+            const bio = bios[creatorId] || 'A Cranium creator sharing curated, in-depth note sets.';
+            const author = notes[0].author;
+            const initial = author.charAt(0).toUpperCase();
+            const joined = notes.reduce((min, n) => n.publishedAt < min ? n.publishedAt : min, notes[0].publishedAt);
+            const subjects = [...new Set(notes.map(n => n.subject))];
+            const tagMap = { 'Philosophy':'tag-blue','Psychology':'tag-sage','Mathematics':'tag-rose','History':'tag-amber','Literature':'tag-blue','Science':'tag-sage','Economics':'tag-amber','Technology':'tag-rose' };
+
+            const grid = notes.map(b => `
+                <div class="browse-card" style="position:relative" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
+                    <div class="browse-card-cover">
+                        <img src="${makeCover(b.id, 300, 110)}" width="300" height="110" alt="">
+                        ${!b.subscribed ? `<div class="browse-lock-overlay">🔒</div>` : ''}
+                        <div class="creator-note-badge">✦ Creator</div>
+                    </div>
+                    <div class="browse-card-body">
+                        <span class="browse-card-subject ${b.tagClass}">${b.subject}</span>
+                        <div class="browse-card-title">${b.title}</div>
+                        <div class="browse-card-footer">
+                            ${b.subscribed
+                                ? `<span class="browse-badge-reading">✓ Reading</span>`
+                                : `<span class="browse-price">$${b.price.toFixed(2)}/mo</span>
+                                   <button class="browse-subscribe-btn" onclick="event.stopPropagation();showSubscribeModal(${b.id})">Subscribe</button>`
+                            }
+                        </div>
+                    </div>
+                </div>`).join('');
+
+            return `<div class="creator-profile-view">
+                <button class="settings-btn" style="margin-bottom:24px" onclick="activateTab('browse')">← Back to Browse</button>
+                <div class="creator-profile-header">
+                    <div class="creator-profile-avatar">${initial}</div>
+                    <div>
+                        <div class="creator-profile-name">${author}</div>
+                        <div class="creator-profile-joined">Creator since ${new Date(joined).toLocaleDateString('en-US', {month:'long', year:'numeric'})}</div>
+                        <div class="creator-profile-bio">${bio}</div>
+                        <div class="creator-profile-subjects">${subjects.map(s => `<span class="browse-card-subject ${tagMap[s]||'tag-blue'}">${s}</span>`).join('')}</div>
+                    </div>
+                </div>
+                <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:16px">Published notes</div>
+                <div class="browse-grid">${grid}</div>
+            </div>`;
         }
 
         // ── LOCK / SUBSCRIBE MODAL ────────────────────────────────────────────────────
         function showSubscribeModal(bookId) {
-            const b = BOOKS.find(b => b.id === bookId);
+            const b = getAllBooks().find(b => b.id === bookId);
             if (!b) return;
             const existing = document.getElementById('subscribe-modal-backdrop');
             if (existing) existing.remove();
@@ -3663,7 +4264,7 @@
         }
 
         function mockSubscribe(bookId) {
-            const book = BOOKS.find(b => b.id === bookId);
+            const book = getAllBooks().find(b => b.id === bookId);
             if (book) {
                 book.subscribed = true;
                 if (!SUBSCRIPTIONS_IDS.includes(bookId)) SUBSCRIPTIONS_IDS.push(bookId);
@@ -3676,7 +4277,7 @@
 
         // ── SUBSCRIPTIONS MANAGEMENT ──────────────────────────────────────────────────
         function cancelSubscription(bookId) {
-            const book = BOOKS.find(b => b.id === bookId);
+            const book = getAllBooks().find(b => b.id === bookId);
             if (!book) return;
             document.getElementById('cancel-sub-modal')?.remove();
             const backdrop = document.createElement('div');
@@ -3709,7 +4310,7 @@
                 return;
             }
             document.getElementById('cancel-sub-modal')?.remove();
-            const book = BOOKS.find(b => b.id === bookId);
+            const book = getAllBooks().find(b => b.id === bookId);
             if (!book) return;
             book.subscribed = false;
             SUBSCRIPTIONS_IDS = SUBSCRIPTIONS_IDS.filter(id => id !== bookId);
@@ -3754,6 +4355,7 @@
                 localStorage.setItem('cranium-subs', JSON.stringify(SUBSCRIPTIONS_IDS));
                 localStorage.setItem('cranium-todos', JSON.stringify(todoItems));
                 localStorage.setItem('cranium-tabs', JSON.stringify({ openTabs, activeTab }));
+                saveCreatorNotes();
             } catch(e) {}
         }
 
@@ -3766,19 +4368,31 @@
                 }
                 const todos = localStorage.getItem('cranium-todos');
                 if (todos) todoItems = JSON.parse(todos);
+                const creatorNotes = localStorage.getItem('cranium-creator-notes');
+                if (creatorNotes) {
+                    JSON.parse(creatorNotes).forEach(n => {
+                        const existing = CREATOR_NOTES.find(c => c.id === n.id);
+                        if (!existing) CREATOR_NOTES.push(n);
+                        else existing.unpublishNoticeAt = n.unpublishNoticeAt;
+                    });
+                    nextCreatorNoteId = Math.max(...CREATOR_NOTES.map(n => n.id), 199) + 1;
+                }
+                CREATOR_NOTES.forEach(n => { n.subscribed = SUBSCRIPTIONS_IDS.includes(n.id); });
                 const tabs = localStorage.getItem('cranium-tabs');
                 if (tabs) {
                     const { openTabs: ot, activeTab: at } = JSON.parse(tabs);
-                    // Only restore tabs that still make sense (book tabs for subscribed books)
                     openTabs = ot.filter(t =>
                         t.id === 'home' ||
                         t.id === 'subs' ||
                         t.id === 'browse' ||
                         t.id === 'settings' ||
-                        (t.bookId && BOOKS.find(b => b.id === t.bookId && b.subscribed))
+                        t.id === 'creator' ||
+                        t.id === 'creator-profile' ||
+                        (t.bookId && getAllBooks().find(b => b.id === t.bookId && b.subscribed))
                     );
                     if (!openTabs.find(t => t.id === 'home')) openTabs.unshift({ id: 'home', title: 'Home', bookId: null });
-                    activeTab = openTabs.find(t => t.id === at) ? at : 'home';
+                    if (at === 'creator-profile' && !creatorProfileId) activeTab = 'browse';
+                    else activeTab = openTabs.find(t => t.id === at) ? at : 'home';
                 }
             } catch(e) {}
         }
@@ -3802,6 +4416,7 @@
                     </div>
                     <button class="signout-btn" title="Sign out" onclick="signOut()">↩</button>
                 </div>`;
+            updateCreatorNav();
         }
 
         function signOut() {

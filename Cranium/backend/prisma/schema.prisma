@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  name           String
+  avatarUrl      String?
+  googleId       String   @unique
+  creator        Boolean  @default(false)
+  creatorApplied Boolean  @default(false)
+  creatorId      String?  @unique
+  refreshToken   String?  // hashed refresh token for rotation
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  subscriptions Subscription[]
+  todos         Todo[]
+  creatorNotes  CreatorNote[]
+}
+
+model Book {
+  id     Int    @id
+  title  String
+  author String
+  subject String
+  price  Float
+  pdfKey String // Cloudflare R2 object key e.g. "books/1.pdf"
+  tagClass String @default("tag-blue")
+  content String @default("") // short text preview
+
+  subscriptions Subscription[]
+}
+
+model CreatorNote {
+  id                Int       @id @default(autoincrement())
+  title             String
+  author            String
+  subject           String
+  tagClass          String    @default("tag-blue")
+  price             Float
+  pdfKey            String?   // R2 object key; null if no PDF uploaded
+  content           String    // description / text preview
+  creatorUserId     String
+  creator           User      @relation(fields: [creatorUserId], references: [id])
+  creatorId         String    // stable public creator ID e.g. "creator-abc-123"
+  publishedAt       DateTime  @default(now())
+  unpublishNoticeAt DateTime?
+
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookId          Int?
+  book            Book?    @relation(fields: [bookId], references: [id])
+  creatorNoteId   Int?
+  creatorNote     CreatorNote? @relation(fields: [creatorNoteId], references: [id])
+  razorpayOrderId String?
+  razorpayPaymentId String?
+  status          String   @default("active") // active | cancelled
+  createdAt       DateTime @default(now())
+}
+
+model Todo {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  text      String
+  checked   Boolean  @default(false)
+  bookId    Int?
+  createdAt DateTime @default(now())
+}
