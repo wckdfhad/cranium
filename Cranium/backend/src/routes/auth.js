@@ -53,7 +53,7 @@ export default async function authRoutes(fastify) {
             reply
                 .setCookie('access_token', accessToken, COOKIE_OPTS(60 * 15))
                 .setCookie('refresh_token', refreshToken, COOKIE_OPTS(60 * 60 * 24 * 7))
-                .redirect(`${base}/index.html`);
+                .redirect(`${base}/app.html`);
         } catch (err) {
             fastify.log.error(err);
             const base = process.env.FRONTEND_URL || 'http://localhost:5500';

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cranium — Sign in</title>
+    <title>Sign in — Cranium</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
     <style>
@@ -243,7 +243,7 @@
     <!-- ── LEFT PANEL ── -->
     <div class="auth-left">
         <div class="auth-left-glow"></div>
-        <a href="landing.html" class="auth-logo">Cranium<span>.</span></a>
+        <a href="index.html" class="auth-logo">Cranium<span>.</span></a>
 
         <div class="auth-left-content">
             <div class="auth-left-eyebrow">Academic notes, curated</div>
@@ -329,7 +329,7 @@
         try {
             const res = await fetch(`${API_BASE}/api/me`, { credentials: 'include' });
             if (res.ok) {
-                window.location.href = 'index.html';
+                window.location.href = 'app.html';
             } else {
                 localStorage.removeItem('cranium-user');
             }
