@@ -2,10 +2,19 @@ import Razorpay from 'razorpay';
 import crypto from 'crypto';
 import { authenticate } from '../middleware/authenticate.js';
 
-const razorpay = new Razorpay({
-    key_id: process.env.RAZORPAY_KEY_ID,
-    key_secret: process.env.RAZORPAY_KEY_SECRET,
-});
+let _razorpay = null;
+function getRazorpay() {
+    if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+        throw new Error('Razorpay is not configured');
+    }
+    if (!_razorpay) {
+        _razorpay = new Razorpay({
+            key_id: process.env.RAZORPAY_KEY_ID,
+            key_secret: process.env.RAZORPAY_KEY_SECRET,
+        });
+    }
+    return _razorpay;
+}
 
 // Convert price (₹) to paise (smallest INR unit)
 const toPaise = (price) => Math.round(price * 100);
@@ -34,7 +43,7 @@ export default async function paymentsRoutes(fastify) {
             label = note.title;
         }
 
-        const order = await razorpay.orders.create({
+        const order = await getRazorpay().orders.create({
             amount: toPaise(price),
             currency: 'INR',
             receipt: `cranium-${Date.now()}`,

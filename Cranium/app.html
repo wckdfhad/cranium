@@ -1276,7 +1276,7 @@
         }
 
         .text-highlight.has-note::after {
-            content: '💬';
+            content: 'ðŸ’¬';
             font-size: 10px;
             position: absolute;
             top: -12px;
@@ -2318,7 +2318,7 @@
                     <div class="logo-mark"></div>
                     <span class="logo-name">Cranium</span>
                     <button class="sidebar-collapse-btn" onclick="toggleSidebar()" title="Collapse sidebar" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text-tertiary);font-size:16px;padding:2px 6px;border-radius:3px;transition:background 120ms ease;">
-                        ◂
+                        â—‚
                     </button>
                 </div>
 
@@ -2390,7 +2390,7 @@
                 content: `Part One: Two Systems\n\nThe two systems of the mind operate with different rules and at different speeds. System 1 operates automatically and quickly, with little or no effort and no sense of voluntary control. System 2 allocates attention to the effortful mental activities that demand it.\n\nWhen we think of ourselves, we identify with System 2, the conscious, reasoning self that has beliefs, makes choices, and decides what to think about and what to do. Although System 2 believes itself to be where the action is, the automatic System 1 is the hero of the book.\n\nOne of the main functions of System 2 is to monitor and control thoughts and actions suggested by System 1, allowing some to be expressed directly in behavior and suppressing or modifying others.`
             },
             {
-                id: 3, title: "Gödel, Escher, Bach", author: "D.R. Hofstadter", subject: "Mathematics", tagClass: "tag-rose", price: 4.99, subscribed: true, pdfUrl: 'assets/sample.pdf',
+                id: 3, title: "GÃ¶del, Escher, Bach", author: "D.R. Hofstadter", subject: "Mathematics", tagClass: "tag-rose", price: 4.99, subscribed: true, pdfUrl: 'assets/sample.pdf',
                 content: `Introduction: A Musico-Logical Offering\n\nFrederick the Great, King of Prussia, was a man of many parts. He was a general who led his country through several devastating wars; he was also a skilled flutist and a serious devotee of music.\n\nOne of the visitors to his court was Johann Sebastian Bach. On his arrival, Bach was taken on a tour of the King's palace. The King was greatly interested in Bach's opinion of his collection of Silbermann fortepianos.\n\nThe Musical Offering, which this book is named after, is dedicated to the theme of self-reference, recursion, and strange loops — for the book itself is a kind of fugue on these ideas.`
             },
             {
@@ -2417,7 +2417,7 @@
 
         const MOCK_CREATOR_NOTES = [
             { id: 101, title: "Introduction to Stoic Ethics", author: "Aisha M.", subject: "Philosophy", tagClass: "tag-blue", price: 1.99, subscribed: false, pdfUrl: 'assets/sample.pdf', content: 'Stoic ethics begins with the premise that virtue is the only true good. External things — wealth, health, reputation — are "preferred indifferents": worth pursuing, but never at the cost of virtue. The Stoics divided virtue into four cardinal forms: wisdom, justice, courage, and temperance. Zeno of Citium first articulated this framework, later developed by Cleanthes and Chrysippus.', isCreatorNote: true, creatorId: 'creator-aisha', publishedAt: '2026-03-15', unpublishNoticeAt: null },
-            { id: 102, title: "Bayesian Thinking: A Primer", author: "Ravi K.", subject: "Mathematics", tagClass: "tag-rose", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf', content: 'Bayesian inference treats probability as a degree of belief rather than a long-run frequency. The key insight is Bayes\'s theorem: P(H|E) = P(E|H) · P(H) / P(E). You start with a prior belief P(H), observe evidence E, and update to a posterior P(H|E). This framework allows you to reason systematically under uncertainty and revise beliefs as new data arrives.', isCreatorNote: true, creatorId: 'creator-ravi', publishedAt: '2026-04-02', unpublishNoticeAt: null },
+            { id: 102, title: "Bayesian Thinking: A Primer", author: "Ravi K.", subject: "Mathematics", tagClass: "tag-rose", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf', content: 'Bayesian inference treats probability as a degree of belief rather than a long-run frequency. The key insight is Bayes\'s theorem: P(H|E) = P(E|H) Â· P(H) / P(E). You start with a prior belief P(H), observe evidence E, and update to a posterior P(H|E). This framework allows you to reason systematically under uncertainty and revise beliefs as new data arrives.', isCreatorNote: true, creatorId: 'creator-ravi', publishedAt: '2026-04-02', unpublishNoticeAt: null },
         ];
         let CREATOR_NOTES = [...MOCK_CREATOR_NOTES];
 
@@ -2429,7 +2429,7 @@
         ];
 
         const TODOS = [
-            { id: 1, text: "Finish Ch. 3 of Gödel, Escher, Bach", done: false, tag: "tag-rose", tagLabel: "Math", date: "Mar 14" },
+            { id: 1, text: "Finish Ch. 3 of GÃ¶del, Escher, Bach", done: false, tag: "tag-rose", tagLabel: "Math", date: "Mar 14" },
             { id: 2, text: "Take notes on Kahneman System 2", done: true, tag: "tag-sage", tagLabel: "Psych", date: "Mar 13" },
             { id: 3, text: "Review Meditations Book IV", done: false, tag: "tag-blue", tagLabel: "Phil", date: "Mar 15" },
             { id: 4, text: "Summarise The Elements of Style", done: false, tag: "tag-amber", tagLabel: "Write", date: "Mar 16" },
@@ -2437,6 +2437,22 @@
 
         const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:3000' : '';
         let currentUser = null;
+
+        async function fetchWithAuth(url, options = {}) {
+            options.credentials = 'include';
+            let res = await fetch(url, options);
+            if (res.status !== 401) return res;
+
+            // Access token expired — try to refresh silently
+            const refreshed = await fetch(`${API_BASE}/auth/refresh`, { method: 'POST', credentials: 'include' });
+            if (!refreshed.ok) {
+                window.location.href = '/login';
+                return res;
+            }
+
+            // Retry original request with new token
+            return fetch(url, options);
+        }
 
         let SUBSCRIPTIONS_IDS = [1, 2, 3];
         let browseFilter = 'all';
@@ -2527,7 +2543,7 @@
 
             return `<div class="home-view">
     <div class="home-header">
-      <div class="home-greeting">Good evening · ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })}</div>
+      <div class="home-greeting">Good evening Â· ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' })}</div>
       <div class="home-title">Your Library</div>
     </div>
 
@@ -2541,7 +2557,7 @@
           <div class="summary-count">${getSubscriptions().length}</div>
         </div>
         <div class="summary-sub">
-          <span class="summary-arrow">↑</span>
+          <span class="summary-arrow">â†‘</span>
           <span class="summary-text">$${totalSub.toFixed(2)} total / month</span>
         </div>
       </div>
@@ -2561,7 +2577,7 @@
           </div>
           <div class="todo-add">
             <div class="todo-add-btn">+</div>
-            <input class="todo-add-input" type="text" placeholder="Add a task…"
+            <input class="todo-add-input" type="text" placeholder="Add a taskâ€¦"
                    onkeydown="addTodo(event, this)"
                    onfocus="showTodoTagPicker()"
                    onblur="hideTodoTagPickerDelayed()">
@@ -2582,7 +2598,7 @@
         <div class="book-tile ${openIds.includes(b.id) ? 'open' : ''}" onclick="openBook(${b.id})">
           <div class="book-cover">
             <img src="${makeCover(b.id, 200, 160)}" width="100%" height="100%" style="display:block;object-fit:cover"/>
-            ${!b.subscribed ? `<div class="book-lock-overlay"><div class="book-lock-icon">🔒</div><span class="book-lock-price">$${b.price}/mo</span></div>` : ''}
+            ${!b.subscribed ? `<div class="book-lock-overlay"><div class="book-lock-icon">ðŸ”’</div><span class="book-lock-price">$${b.price}/mo</span></div>` : ''}
           </div>
           <div class="book-info">
             <div class="book-title">${b.title}</div>
@@ -2607,7 +2623,7 @@
       <span class="todo-text ${t.done ? 'done' : ''}">${t.text}</span>
       <span class="tag ${t.tag} todo-tag" title="Click to change tag" onclick="showTodoTagPickerFor(event, ${t.id})" style="cursor:pointer">${t.tagLabel}</span>
       <span class="todo-date">${t.date}</span>
-      <button class="todo-menu-btn" onclick="showTodoMenu(event, ${t.id})">⋮</button>
+      <button class="todo-menu-btn" onclick="showTodoMenu(event, ${t.id})">â‹®</button>
     </div>
   `).join('');
         }
@@ -2634,7 +2650,7 @@
 
     ${subs.length === 0 ? `
       <div class="coming-soon-view" style="height:40vh">
-        <div class="cs-icon">○</div>
+        <div class="cs-icon">â—‹</div>
         <div class="cs-title">No active subscriptions</div>
         <div class="cs-sub">Browse the catalog to find notes you love.</div>
       </div>
@@ -2686,7 +2702,7 @@
 
     <div class="subs-cta">
       <span class="subs-cta-text">Discover more note collections</span>
-      <button class="btn-browse-more" onclick="showBrowse(document.querySelector('.nav-item:nth-child(2)'))">Browse Catalog →</button>
+      <button class="btn-browse-more" onclick="showBrowse(document.querySelector('.nav-item:nth-child(2)'))">Browse Catalog â†’</button>
     </div>
   </div>`;
         }
@@ -2698,12 +2714,12 @@
             return `<div class="reader-view pdf-reader" data-book-id="${bookId}">
     <div class="pdf-toolbar">
       <div class="pdf-nav-group">
-        <button class="pdf-btn" onclick="pdfPrevPage()" id="pdf-prev">‹ Prev</button>
+        <button class="pdf-btn" onclick="pdfPrevPage()" id="pdf-prev">â€¹ Prev</button>
         <span class="pdf-page-info" id="pdf-page-info">— / —</span>
-        <button class="pdf-btn" onclick="pdfNextPage()" id="pdf-next">Next ›</button>
+        <button class="pdf-btn" onclick="pdfNextPage()" id="pdf-next">Next â€º</button>
       </div>
       <div class="pdf-zoom-group">
-        <button class="pdf-btn" onclick="pdfZoom(-0.2)">A−</button>
+        <button class="pdf-btn" onclick="pdfZoom(-0.2)">Aâˆ’</button>
         <button class="pdf-btn" onclick="pdfZoom(0.2)">A+</button>
       </div>
       <span class="pdf-book-title">${b.title}</span>
@@ -2711,7 +2727,7 @@
     </div>
     <div class="pdf-canvas-area">
       <div class="pdf-canvas-wrap" id="pdf-canvas-container">
-        <div class="pdf-loading">Loading document…</div>
+        <div class="pdf-loading">Loading documentâ€¦</div>
       </div>
       <div class="pdf-protect-overlay" id="pdf-protect-overlay"></div>
       <div class="pdf-watermark"></div>
@@ -2728,7 +2744,7 @@
             });
             document.getElementById('tab-bar').innerHTML = openTabs.map(t => {
                 const dot = colors[t.id] || 'var(--accent)';
-                const close = t.id !== 'home' ? `<span class="tab-close" onclick="closeTab(event,'${t.id}')">×</span>` : '';
+                const close = t.id !== 'home' ? `<span class="tab-close" onclick="closeTab(event,'${t.id}')">Ã—</span>` : '';
                 return `<div class="tab ${t.id === activeTab ? 'active' : ''} ${t.id === 'home' ? 'home-tab' : ''}" onclick="activateTab('${t.id}')">
       <div class="nav-dot" style="background:${dot};border-radius:50%"></div>
       <span class="tab-label">${t.title}</span>
@@ -2827,7 +2843,7 @@
             todoItems = todoItems.map(t => t.id === id ? { ...t, done: !t.done } : t);
             saveState();
             const item = todoItems.find(t => t.id === id);
-            try { await fetch(`${API_BASE}/api/todos/${id}`, { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ checked: item?.done }) }); } catch(e) {}
+            try { await fetchWithAuth(`${API_BASE}/api/todos/${id}`, { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ checked: item?.done }) }); } catch(e) {}
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
             const badge = document.querySelector('.widget-badge.tag-amber');
@@ -2844,7 +2860,7 @@
             pendingTodoTag = { tag: 'tag-slate', label: 'Read' };
             const picker = document.getElementById('todo-tag-picker');
             if (picker) { _renderTagPickerInner(picker, null); picker.classList.remove('visible'); }
-            try { await fetch(`${API_BASE}/api/todos`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }); } catch(e) {}
+            try { await fetchWithAuth(`${API_BASE}/api/todos`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }); } catch(e) {}
             saveState();
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
@@ -2916,8 +2932,8 @@
             menu.className = 'todo-context-menu';
             menu.id = 'todo-context-menu';
             menu.innerHTML = `
-                <button onclick="startEditTodo(${id})">✏ Edit</button>
-                <button class="menu-delete" onclick="deleteTodo(${id})">✕ Delete</button>
+                <button onclick="startEditTodo(${id})">âœ Edit</button>
+                <button class="menu-delete" onclick="deleteTodo(${id})">âœ• Delete</button>
             `;
             menu.style.left = Math.min(e.clientX, window.innerWidth - 140) + 'px';
             menu.style.top = e.clientY + 4 + 'px';
@@ -2932,7 +2948,7 @@
             todoItems = todoItems.filter(t => t.id !== id);
             removeTodoMenu();
             saveState();
-            try { await fetch(`${API_BASE}/api/todos/${id}`, { method: 'DELETE', credentials: 'include' }); } catch(e) {}
+            try { await fetchWithAuth(`${API_BASE}/api/todos/${id}`, { method: 'DELETE', credentials: 'include' }); } catch(e) {}
             const list = document.getElementById('todo-list');
             if (list) list.innerHTML = renderTodoItems();
             const badge = document.querySelector('.widget-badge.tag-amber');
@@ -3070,8 +3086,8 @@
             tooltip.className = 'annotation-tooltip';
             tooltip.id = 'annotation-tooltip';
             tooltip.innerHTML = `
-                <button onclick="createHighlight()">✏️ Highlight</button>
-                <button onclick="createHighlight(); setTimeout(() => { const m = document.querySelector('.text-highlight[data-hl-index]:last-of-type'); if(m) showNotePanel({clientX: m.getBoundingClientRect().left, clientY: m.getBoundingClientRect().bottom}, m); }, 100)">📝 Add Note</button>
+                <button onclick="createHighlight()">âœï¸ Highlight</button>
+                <button onclick="createHighlight(); setTimeout(() => { const m = document.querySelector('.text-highlight[data-hl-index]:last-of-type'); if(m) showNotePanel({clientX: m.getBoundingClientRect().left, clientY: m.getBoundingClientRect().bottom}, m); }, 100)">ðŸ“ Add Note</button>
             `;
             tooltip.style.left = rect.left + (rect.width / 2) - 80 + 'px';
             tooltip.style.top = rect.top - 40 + 'px';
@@ -3108,7 +3124,7 @@
             panel.innerHTML = `
                 <div class="note-panel-header">
                     <span class="note-panel-title">Annotation</span>
-                    <button class="note-panel-close" onclick="removeNotePanel()">×</button>
+                    <button class="note-panel-close" onclick="removeNotePanel()">Ã—</button>
                 </div>
                 <div class="note-panel-quote">"${ann.text.substring(0, 80)}${ann.text.length > 80 ? '...' : ''}"</div>
                 <textarea placeholder="Add your note here..." id="note-textarea">${ann.note || ''}</textarea>
@@ -3271,7 +3287,7 @@
                     container.innerHTML = `
                         <div style="max-width:680px;margin:0 auto;padding:32px 40px 80px;font-family:'DM Sans',sans-serif;color:var(--text-primary);line-height:1.8;font-size:15px">
                             <div style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;color:var(--text-primary)">${book.title}</div>
-                            <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-tertiary);margin-bottom:32px;letter-spacing:0.06em">${book.author} · ${book.subject}</div>
+                            <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-tertiary);margin-bottom:32px;letter-spacing:0.06em">${book.author} Â· ${book.subject}</div>
                             <div style="white-space:pre-wrap;color:var(--text-secondary)">${book.content}</div>
                         </div>`;
                     document.getElementById('pdf-page-info').textContent = 'Preview';
@@ -3281,7 +3297,7 @@
             };
 
             const loadSource = async (src) => {
-                container.innerHTML = '<div class="pdf-loading">Loading document…</div>';
+                container.innerHTML = '<div class="pdf-loading">Loading documentâ€¦</div>';
                 try {
                     pdfDoc = await pdfjsLib.getDocument(src).promise;
                     updatePDFPageInfo();
@@ -3294,7 +3310,7 @@
             if (!book.pdfUrl) {
                 showTextFallback();
             } else if (book.pdfUrl.startsWith('idb:')) {
-                container.innerHTML = '<div class="pdf-loading">Loading document…</div>';
+                container.innerHTML = '<div class="pdf-loading">Loading documentâ€¦</div>';
                 const noteId = book.id;
                 try {
                     const buf = await getPDFFromIDB(noteId);
@@ -3437,11 +3453,11 @@
             <div class="browse-view" id="browse-view">
                 <div class="browse-header">
                     <div class="browse-title">Discover</div>
-                    <div class="browse-subtitle">Browse the full Cranium library · ${getAllBooks().length} titles</div>
+                    <div class="browse-subtitle">Browse the full Cranium library Â· ${getAllBooks().length} titles</div>
                 </div>
                 <div class="browse-controls">
                     <input class="browse-search" id="browse-search" type="text"
-                           placeholder="Search titles, authors…"
+                           placeholder="Search titles, authorsâ€¦"
                            value="${browseQuery.replace(/"/g,'&quot;')}"
                            oninput="browseQuery=this.value;renderBrowseGrid()">
                     <div class="browse-filters">${pills}</div>
@@ -3467,8 +3483,8 @@
                 <div class="browse-card" style="position:relative" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
                     <div class="browse-card-cover">
                         <img src="${makeCover(b.id, 300, 110)}" width="300" height="110" alt="">
-                        ${!b.subscribed ? `<div class="browse-lock-overlay">🔒</div>` : ''}
-                        ${b.isCreatorNote ? `<div class="creator-note-badge">✦ Creator</div>` : ''}
+                        ${!b.subscribed ? `<div class="browse-lock-overlay">ðŸ”’</div>` : ''}
+                        ${b.isCreatorNote ? `<div class="creator-note-badge">âœ¦ Creator</div>` : ''}
                     </div>
                     <div class="browse-card-body">
                         <span class="browse-card-subject ${b.tagClass}">${b.subject}</span>
@@ -3477,7 +3493,7 @@
                              ${b.isCreatorNote ? `onclick="event.stopPropagation();showCreatorProfile('${b.creatorId}')"` : ''}>${b.author}</div>
                         <div class="browse-card-footer">
                             ${b.subscribed
-                                ? `<span class="browse-badge-reading">✓ Reading</span>`
+                                ? `<span class="browse-badge-reading">âœ“ Reading</span>`
                                 : `<span class="browse-price">$${b.price.toFixed(2)}/mo</span>
                                    <button class="browse-subscribe-btn" onclick="event.stopPropagation();showSubscribeModal(${b.id})">Subscribe</button>`
                             }
@@ -3510,7 +3526,7 @@
 
         function renderComingSoon(name) {
             return `<div class="coming-soon-view">
-    <div class="cs-icon">◻</div>
+    <div class="cs-icon">â—»</div>
     <div class="cs-title">${name}</div>
     <div class="cs-sub">Coming in the next phase.</div>
   </div>`;
@@ -3565,7 +3581,7 @@
                            type="range" min="0.8" max="2.0" step="0.1"
                            value="${zoom}"
                            oninput="saveSettingsZoom(parseFloat(this.value))">
-                    <span class="settings-zoom-label" id="settings-zoom-label">${zoom.toFixed(1)}×</span>
+                    <span class="settings-zoom-label" id="settings-zoom-label">${zoom.toFixed(1)}Ã—</span>
                 </div>
             </div>
             <div class="settings-row">
@@ -3674,7 +3690,7 @@
             user.name = newName;
             user.avatar = newName.charAt(0).toUpperCase();
             localStorage.setItem('cranium-user', JSON.stringify(user));
-            try { await fetch(`${API_BASE}/api/me`, { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: newName }) }); } catch(e) {}
+            try { await fetchWithAuth(`${API_BASE}/api/me`, { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: newName }) }); } catch(e) {}
             renderUserChip();
             document.getElementById('main-content').innerHTML = renderSettingsView();
         }
@@ -3684,7 +3700,7 @@
             prefs.defaultZoom = val;
             localStorage.setItem('cranium-prefs', JSON.stringify(prefs));
             const label = document.getElementById('settings-zoom-label');
-            if (label) label.textContent = val.toFixed(1) + '×';
+            if (label) label.textContent = val.toFixed(1) + 'Ã—';
             pdfScale = val;
         }
 
@@ -3708,7 +3724,7 @@
             const btn = document.getElementById('settings-pw-btn');
             const successMsg = document.getElementById('settings-pw-success');
             if (!btn) return;
-            btn.textContent = 'Updating…';
+            btn.textContent = 'Updatingâ€¦';
             btn.disabled = true;
             setTimeout(() => {
                 if (!btn) return;
@@ -3770,7 +3786,7 @@
                 return `
         <div class="settings-section-label">Creator Hub</div>
         <div class="creator-hub-card" style="opacity:1;pointer-events:auto;cursor:pointer" onclick="showCreatorHubFromSettings()">
-            <div class="creator-hub-icon">✦</div>
+            <div class="creator-hub-icon">âœ¦</div>
             <div class="creator-hub-body">
                 <div class="creator-hub-badge">Creator</div>
                 <div class="creator-hub-title">Open Creator Hub</div>
@@ -3782,13 +3798,13 @@
                 return `
         <div class="settings-section-label">Creator Hub</div>
         <div class="creator-hub-card" style="opacity:1;pointer-events:auto">
-            <div class="creator-hub-icon">✦</div>
+            <div class="creator-hub-icon">âœ¦</div>
             <div class="creator-hub-body">
                 <div class="creator-hub-badge">Pending review</div>
                 <div class="creator-hub-title">Application submitted</div>
                 <div class="creator-hub-copy">We'll review your application and get back to you within a few days.</div>
                 <div style="margin-top:10px">
-                    <button class="settings-btn" style="color:var(--accent);background:transparent;border:none;padding:0;cursor:pointer;font-size:12px;font-family:'DM Mono',monospace" onclick="simulateCreatorApproval()">Simulate approval (demo) →</button>
+                    <button class="settings-btn" style="color:var(--accent);background:transparent;border:none;padding:0;cursor:pointer;font-size:12px;font-family:'DM Mono',monospace" onclick="simulateCreatorApproval()">Simulate approval (demo) â†’</button>
                 </div>
             </div>
         </div>`;
@@ -3796,13 +3812,13 @@
             return `
         <div class="settings-section-label">Creator Hub</div>
         <div class="creator-hub-card" style="opacity:1;pointer-events:auto">
-            <div class="creator-hub-icon">✦</div>
+            <div class="creator-hub-icon">âœ¦</div>
             <div class="creator-hub-body">
                 <div class="creator-hub-badge">Become a creator</div>
                 <div class="creator-hub-title">Publish your notes</div>
                 <div class="creator-hub-copy">Earn from every subscriber. Apply to join the Cranium creator program.</div>
                 <div style="margin-top:12px">
-                    <button class="settings-btn accent" onclick="applyCreator()">Apply →</button>
+                    <button class="settings-btn accent" onclick="applyCreator()">Apply â†’</button>
                 </div>
             </div>
         </div>`;
@@ -3876,7 +3892,7 @@
         <div class="cancel-modal-title">Apply to become a creator</div>
         <div class="cancel-modal-book" style="font-size:13px;color:var(--text-secondary)">Tell us about yourself and the subjects you'll cover.</div>
         <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
-            <textarea id="creator-apply-bio" placeholder="Brief bio (what you study, teach, or research)…"
+            <textarea id="creator-apply-bio" placeholder="Brief bio (what you study, teach, or research)â€¦"
                 style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text-primary);font-size:13px;font-family:'DM Sans',sans-serif;resize:vertical;min-height:80px;width:100%;outline:none"></textarea>
             <div style="font-size:11px;color:var(--text-secondary);font-family:'DM Mono',monospace;letter-spacing:0.04em">Subjects you'll cover</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px" id="creator-apply-subjects">
@@ -3897,7 +3913,7 @@
             const user = raw ? JSON.parse(raw) : {};
             user.creatorApplied = true;
             localStorage.setItem('cranium-user', JSON.stringify(user));
-            try { await fetch(`${API_BASE}/api/creator/apply`, { method: 'POST', credentials: 'include' }); } catch(e) {}
+            try { await fetchWithAuth(`${API_BASE}/api/creator/apply`, { method: 'POST', credentials: 'include' }); } catch(e) {}
             document.getElementById('creator-apply-modal')?.remove();
             document.getElementById('main-content').innerHTML = renderSettingsView();
         }
@@ -3906,7 +3922,7 @@
             const raw = localStorage.getItem('cranium-user');
             const user = raw ? JSON.parse(raw) : {};
             try {
-                const res = await fetch(`${API_BASE}/api/creator/approve`, { method: 'POST', credentials: 'include' });
+                const res = await fetchWithAuth(`${API_BASE}/api/creator/approve`, { method: 'POST', credentials: 'include' });
                 if (res.ok) {
                     const data = await res.json();
                     user.creator = true;
@@ -3922,7 +3938,7 @@
             localStorage.setItem('cranium-user', JSON.stringify(user));
             updateCreatorNav();
             document.getElementById('main-content').innerHTML = renderSettingsView();
-            showCreatorToast('✦ Creator access granted! Check Creator Hub in the sidebar.');
+            showCreatorToast('âœ¦ Creator access granted! Check Creator Hub in the sidebar.');
         }
 
         function showCreatorToast(msg) {
@@ -4023,7 +4039,7 @@
             const desc = document.getElementById('new-note-desc')?.value.trim();
             if (!title) { showCreatorToast('Please enter a title.'); return; }
             if (!newNoteSubject) { showCreatorToast('Please select a subject.'); return; }
-            if (price < 0.99 || price > 9.99) { showCreatorToast('Price must be between ₹0.99 and ₹9.99.'); return; }
+            if (price < 0.99 || price > 9.99) { showCreatorToast('Price must be between â‚¹0.99 and â‚¹9.99.'); return; }
             const raw = localStorage.getItem('cranium-user');
             const user = raw ? JSON.parse(raw) : {};
             const tagMap = { 'Philosophy':'tag-blue','Psychology':'tag-sage','Mathematics':'tag-rose','History':'tag-amber','Literature':'tag-blue','Science':'tag-sage','Economics':'tag-amber','Technology':'tag-rose' };
@@ -4050,7 +4066,7 @@
                 newNoteSubject = '';
                 creatorTab = 'mynotes';
                 document.getElementById('main-content').innerHTML = renderCreatorView();
-                showCreatorToast('✦ Note set published!');
+                showCreatorToast('âœ¦ Note set published!');
             };
 
             if (file) {
@@ -4141,21 +4157,21 @@
                     </div>`;
             } else if (creatorTab === 'mynotes') {
                 if (myNotes.length === 0) {
-                    body = `<div style="text-align:center;padding:48px 0;color:var(--text-tertiary);font-family:'DM Mono',monospace;font-size:13px">No notes published yet.<br><br><button class="settings-btn accent" onclick="switchCreatorTab('publish')">Publish your first note →</button></div>`;
+                    body = `<div style="text-align:center;padding:48px 0;color:var(--text-tertiary);font-family:'DM Mono',monospace;font-size:13px">No notes published yet.<br><br><button class="settings-btn accent" onclick="switchCreatorTab('publish')">Publish your first note â†’</button></div>`;
                 } else {
                     body = `<div class="creator-notes-list">` + myNotes.map(n => {
                         const noticeHtml = n.unpublishNoticeAt
-                            ? `<div class="creator-notice-chip">⚠ Removal on ${formatUnpublishRemoveDate(n.unpublishNoticeAt)}</div>`
+                            ? `<div class="creator-notice-chip">âš  Removal on ${formatUnpublishRemoveDate(n.unpublishNoticeAt)}</div>`
                             : '';
                         const actionBtn = n.unpublishNoticeAt
                             ? `<button class="settings-btn" disabled style="opacity:0.5">Notice given</button>`
-                            : `<button class="settings-btn" style="color:#e05c5c;border-color:#e05c5c" onclick="unpublishNote(${n.id})">Unpublish →</button>`;
+                            : `<button class="settings-btn" style="color:#e05c5c;border-color:#e05c5c" onclick="unpublishNote(${n.id})">Unpublish â†’</button>`;
                         return `
                         <div class="creator-note-card">
                             <div class="creator-note-card-info">
                                 <div class="creator-note-card-title">${n.title}</div>
-                                <div class="creator-note-card-meta">${n.subject} · $${n.price.toFixed(2)}/mo · Published ${n.publishedAt}</div>
-                                <div class="creator-note-card-stats">12 subscribers · $${(n.price * 12).toFixed(2)}/mo</div>
+                                <div class="creator-note-card-meta">${n.subject} Â· $${n.price.toFixed(2)}/mo Â· Published ${n.publishedAt}</div>
+                                <div class="creator-note-card-stats">12 subscribers Â· $${(n.price * 12).toFixed(2)}/mo</div>
                                 ${noticeHtml}
                             </div>
                             ${actionBtn}
@@ -4194,14 +4210,14 @@
                             </div>
                         </div>
                         <div>
-                            <button class="settings-btn accent" onclick="submitCreatorNote()">Publish note set →</button>
+                            <button class="settings-btn accent" onclick="submitCreatorNote()">Publish note set â†’</button>
                         </div>
                     </div>`;
             }
 
             return `<div class="creator-view">
                 <div class="creator-page-title" style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary);margin-bottom:6px">Creator Hub</div>
-                <div style="font-size:12px;color:var(--text-tertiary);font-family:'DM Mono',monospace;margin-bottom:24px">${user.name || 'Creator'} · ${user.creatorId || ''}</div>
+                <div style="font-size:12px;color:var(--text-tertiary);font-family:'DM Mono',monospace;margin-bottom:24px">${user.name || 'Creator'} Â· ${user.creatorId || ''}</div>
                 <div class="creator-tabs">${tabs}</div>
                 ${body}
             </div>`;
@@ -4209,7 +4225,7 @@
 
         function renderCreatorProfile(creatorId) {
             const notes = getCreatorNotes(creatorId);
-            if (!notes.length) return `<div class="creator-profile-view"><button class="settings-btn" onclick="activateTab('browse')">← Back to Browse</button><div style="padding:48px 0;text-align:center;color:var(--text-tertiary);font-family:'DM Mono',monospace">Creator not found.</div></div>`;
+            if (!notes.length) return `<div class="creator-profile-view"><button class="settings-btn" onclick="activateTab('browse')">â† Back to Browse</button><div style="padding:48px 0;text-align:center;color:var(--text-tertiary);font-family:'DM Mono',monospace">Creator not found.</div></div>`;
 
             const bios = {
                 'creator-aisha': 'PhD candidate in Ancient Philosophy at King\'s College London. Specialises in Hellenistic ethics and the Stoic tradition. Has taught introductory philosophy seminars for three years.',
@@ -4226,15 +4242,15 @@
                 <div class="browse-card" style="position:relative" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
                     <div class="browse-card-cover">
                         <img src="${makeCover(b.id, 300, 110)}" width="300" height="110" alt="">
-                        ${!b.subscribed ? `<div class="browse-lock-overlay">🔒</div>` : ''}
-                        <div class="creator-note-badge">✦ Creator</div>
+                        ${!b.subscribed ? `<div class="browse-lock-overlay">ðŸ”’</div>` : ''}
+                        <div class="creator-note-badge">âœ¦ Creator</div>
                     </div>
                     <div class="browse-card-body">
                         <span class="browse-card-subject ${b.tagClass}">${b.subject}</span>
                         <div class="browse-card-title">${b.title}</div>
                         <div class="browse-card-footer">
                             ${b.subscribed
-                                ? `<span class="browse-badge-reading">✓ Reading</span>`
+                                ? `<span class="browse-badge-reading">âœ“ Reading</span>`
                                 : `<span class="browse-price">$${b.price.toFixed(2)}/mo</span>
                                    <button class="browse-subscribe-btn" onclick="event.stopPropagation();showSubscribeModal(${b.id})">Subscribe</button>`
                             }
@@ -4243,7 +4259,7 @@
                 </div>`).join('');
 
             return `<div class="creator-profile-view">
-                <button class="settings-btn" style="margin-bottom:24px" onclick="activateTab('browse')">← Back to Browse</button>
+                <button class="settings-btn" style="margin-bottom:24px" onclick="activateTab('browse')">â† Back to Browse</button>
                 <div class="creator-profile-header">
                     <div class="creator-profile-avatar">${initial}</div>
                     <div>
@@ -4275,7 +4291,7 @@
       <div class="subscribe-modal-title">${b.title}</div>
       <div class="subscribe-modal-author">${b.author}</div>
       <div class="subscribe-modal-price">$${b.price.toFixed(2)}</div>
-      <div class="subscribe-modal-period">per month · cancel anytime</div>
+      <div class="subscribe-modal-period">per month Â· cancel anytime</div>
       <div class="subscribe-modal-actions">
         <button class="btn-modal-cancel" onclick="document.getElementById('subscribe-modal-backdrop').remove()">Not now</button>
         <button class="btn-subscribe" onclick="mockSubscribe(${bookId})">Subscribe</button>
@@ -4294,7 +4310,7 @@
             document.getElementById('subscribe-modal-backdrop')?.remove();
             saveState();
             const isNote = book?.isCreatorNote;
-            try { await fetch(`${API_BASE}/api/subscriptions`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isNote ? { creatorNoteId: bookId } : { bookId }) }); } catch(e) {}
+            try { await fetchWithAuth(`${API_BASE}/api/subscriptions`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isNote ? { creatorNoteId: bookId } : { bookId }) }); } catch(e) {}
             if (document.getElementById('browse-grid')) renderBrowseGrid();
             openBook(bookId);
         }
@@ -4314,7 +4330,7 @@
                     <div class="cancel-modal-book">"${book.title}"</div>
                     <div class="cancel-modal-warning">You'll lose access at the end of this billing period.</div>
                     <label class="cancel-modal-label">Enter your password to confirm</label>
-                    <input class="cancel-modal-input" id="cancel-sub-password" type="password" placeholder="Password…"
+                    <input class="cancel-modal-input" id="cancel-sub-password" type="password" placeholder="Passwordâ€¦"
                            onkeydown="if(event.key==='Enter') confirmCancelSub(${bookId})">
                     <div class="cancel-modal-error" id="cancel-sub-error" style="display:none">Incorrect password. Try "cranium123".</div>
                     <div class="cancel-modal-actions">
@@ -4343,11 +4359,11 @@
             if (activeTab === tabId) activeTab = 'subs';
             saveState();
             try {
-                const subs = await fetch(`${API_BASE}/api/subscriptions`, { credentials: 'include' });
+                const subs = await fetchWithAuth(`${API_BASE}/api/subscriptions`, { credentials: 'include' });
                 if (subs.ok) {
                     const list = await subs.json();
                     const sub = list.find(s => s.bookId === bookId || s.creatorNoteId === bookId);
-                    if (sub) await fetch(`${API_BASE}/api/subscriptions/${sub.id}`, { method: 'DELETE', credentials: 'include' });
+                    if (sub) await fetchWithAuth(`${API_BASE}/api/subscriptions/${sub.id}`, { method: 'DELETE', credentials: 'include' });
                 }
             } catch(e) {}
             refresh();
@@ -4435,7 +4451,7 @@
             if (!footer) return;
             const raw = localStorage.getItem('cranium-user');
             if (!raw) {
-                footer.innerHTML = `<div style="padding:4px 8px"><a href="${API_BASE}/auth/google" style="font-size:12px;font-family:'DM Mono',monospace;color:var(--text-tertiary);text-decoration:none;transition:color 0.12s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-tertiary)'">Sign in with Google →</a></div>`;
+                footer.innerHTML = `<div style="padding:4px 8px"><a href="${API_BASE}/auth/google" style="font-size:12px;font-family:'DM Mono',monospace;color:var(--text-tertiary);text-decoration:none;transition:color 0.12s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-tertiary)'">Sign in with Google â†’</a></div>`;
                 return;
             }
             const user = JSON.parse(raw);
@@ -4446,7 +4462,7 @@
                         <div class="user-name">${user.name || 'Reader'}</div>
                         <div class="user-email">${user.email || ''}</div>
                     </div>
-                    <button class="signout-btn" title="Sign out" onclick="signOut()">↩</button>
+                    <button class="signout-btn" title="Sign out" onclick="signOut()">â†©</button>
                 </div>`;
             updateCreatorNav();
         }
@@ -4461,7 +4477,7 @@
         // ── API SYNC ──────────────────────────────────────────────────────────────────
         async function syncFromAPI() {
             try {
-                const userRes = await fetch(`${API_BASE}/api/me`, { credentials: 'include' });
+                const userRes = await fetchWithAuth(`${API_BASE}/api/me`, { credentials: 'include' });
                 if (!userRes.ok) {
                     localStorage.removeItem('cranium-user');
                     return false;
@@ -4475,8 +4491,8 @@
                 }));
 
                 const [subsRes, todosRes] = await Promise.all([
-                    fetch(`${API_BASE}/api/subscriptions`, { credentials: 'include' }),
-                    fetch(`${API_BASE}/api/todos`, { credentials: 'include' }),
+                    fetchWithAuth(`${API_BASE}/api/subscriptions`, { credentials: 'include' }),
+                    fetchWithAuth(`${API_BASE}/api/todos`, { credentials: 'include' }),
                 ]);
                 if (subsRes.ok) {
                     const subs = await subsRes.json();
@@ -4490,7 +4506,7 @@
                     localStorage.setItem('cranium-todos', JSON.stringify(todoItems));
                 }
                 if (user.creator) {
-                    const notesRes = await fetch(`${API_BASE}/api/creator/notes`, { credentials: 'include' });
+                    const notesRes = await fetchWithAuth(`${API_BASE}/api/creator/notes`, { credentials: 'include' });
                     if (notesRes.ok) {
                         const notes = await notesRes.json();
                         notes.forEach(n => {
@@ -4511,10 +4527,10 @@
         (async () => {
             let me;
             try {
-                const res = await fetch(`${API_BASE}/api/me`, { credentials: 'include' });
-                if (!res.ok) { window.location.href = 'auth.html'; return; }
+                const res = await fetchWithAuth(`${API_BASE}/api/me`);
+                if (!res.ok) { window.location.href = '/login'; return; }
                 me = await res.json();
-            } catch { window.location.href = 'auth.html'; return; }
+            } catch { window.location.href = '/login'; return; }
 
             document.title = `${me.name} — Cranium`;
             loadState();
