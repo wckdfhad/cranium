@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "functions": {
+    "api/server.js": {
+      "maxDuration": 30,
+      "memory": 512
+    }
+  },
+  "rewrites": [
+    { "source": "/auth/:path*", "destination": "/api/server" },
+    { "source": "/api/:path*",  "destination": "/api/server" },
+    { "source": "/health",      "destination": "/api/server" }
+  ]
+}
