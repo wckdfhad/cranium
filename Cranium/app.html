@@ -4507,7 +4507,8 @@ const TODO_TAGS = [
                 ]);
                 if (subsRes.ok) {
                     const subs = await subsRes.json();
-                    SUBSCRIPTIONS_IDS = subs.map(s => s.bookId || s.creatorNoteId).filter(Boolean);
+                    const remoteIds = subs.map(s => s.bookId || s.creatorNoteId).filter(Boolean);
+                    remoteIds.forEach(id => { if (!SUBSCRIPTIONS_IDS.includes(id)) SUBSCRIPTIONS_IDS.push(id); });
                     getAllBooks().forEach(b => { b.subscribed = SUBSCRIPTIONS_IDS.includes(b.id); });
                     localStorage.setItem('cranium-subs', JSON.stringify(SUBSCRIPTIONS_IDS));
                 }
