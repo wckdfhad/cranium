@@ -1,4 +1,3 @@
-import fastifyOauth2 from '@fastify/oauth2';
 import { authenticate } from '../middleware/authenticate.js';
 
 const COOKIE_OPTS = (maxAge) => ({
@@ -10,20 +9,6 @@ const COOKIE_OPTS = (maxAge) => ({
 });
 
 export default async function authRoutes(fastify) {
-    // ── Register Google OAuth2 plugin ──────────────────────────────────────────
-    await fastify.register(fastifyOauth2, {
-        name: 'googleOAuth2',
-        scope: ['profile', 'email'],
-        credentials: {
-            client: {
-                id: process.env.GOOGLE_CLIENT_ID,
-                secret: process.env.GOOGLE_CLIENT_SECRET,
-            },
-            auth: fastifyOauth2.GOOGLE_CONFIGURATION,
-        },
-        startRedirectPath: '/auth/google',
-        callbackUri: process.env.GOOGLE_CALLBACK_URL,
-    });
 
     // ── Google callback ────────────────────────────────────────────────────────
     fastify.get('/auth/google/callback', async (request, reply) => {
@@ -64,13 +49,15 @@ export default async function authRoutes(fastify) {
                 data: { refreshToken },
             });
 
+            const base = process.env.FRONTEND_URL || 'http://localhost:5500';
             reply
                 .setCookie('access_token', accessToken, COOKIE_OPTS(60 * 15))
                 .setCookie('refresh_token', refreshToken, COOKIE_OPTS(60 * 60 * 24 * 7))
-                .redirect(`${process.env.FRONTEND_URL || 'http://localhost:5500'}/Cranium/index.html`);
+                .redirect(`${base}/index.html`);
         } catch (err) {
             fastify.log.error(err);
-            reply.redirect(`${process.env.FRONTEND_URL || 'http://localhost:5500'}/Cranium/index.html?auth_error=1`);
+            const base = process.env.FRONTEND_URL || 'http://localhost:5500';
+            reply.redirect(`${base}/auth.html?auth_error=1`);
         }
     });
 

@@ -1,10 +1,10 @@
-﻿{
+{
   "version": "0.0.1",
   "configurations": [
     {
       "name": "cranium",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "Cranium", "-p", "3456", "--no-clipboard"],
+      "runtimeArgs": ["serve", "C:\\Users\\raven\\VScode Projects\\Antigravity", "-p", "3456", "--no-clipboard"],
       "port": 3456
     }
   ]

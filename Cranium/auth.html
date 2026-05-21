@@ -19,19 +19,14 @@
             --text-tertiary: #4A4A4A;
             --border:        #2A2A2A;
             --border-strong: #3A3A3A;
-            --border-focus:  #4A7AFF;
             --accent:        #4A7AFF;
             --accent-dim:    rgba(74,122,255,0.12);
-            --accent-glow:   rgba(74,122,255,0.2);
             --error:         #FB7185;
             --error-bg:      #2E0D12;
-            --success:       #4ADE80;
-            --success-bg:    #0D2E1A;
-            --tag-blue-bg:   #1A2A4A; --tag-blue-tx:  #6B9FFF;
-            --tag-sage-bg:   #0D2E1A; --tag-sage-tx:  #4ADE80;
-            --tag-rose-bg:   #2E0D12; --tag-rose-tx:  #FB7185;
-            --tag-amber-bg:  #2E2000; --tag-amber-tx: #F0B429;
-            --tag-slate-bg:  #1E2228; --tag-slate-tx: #94A3B8;
+            --tag-blue-bg:   #1A2A4A;
+            --tag-rose-bg:   #2E0D12;
+            --tag-sage-bg:   #0D2E1A;
+            --tag-amber-bg:  #2E2000;
         }
 
         html, body {
@@ -140,244 +135,28 @@
             align-items: center;
             justify-content: center;
             padding: 40px 48px;
-            position: relative;
         }
         .auth-form-wrap {
             width: 100%;
-            max-width: 380px;
+            max-width: 360px;
+            text-align: center;
         }
 
-        /* ── VIEW TOGGLE ── */
-        .auth-view { display: none; }
-        .auth-view.active { display: block; }
-
-        /* ── FORM HEADING ── */
+        /* ── HEADING ── */
         .form-title {
             font-family: 'DM Serif Display', serif;
-            font-size: 26px;
+            font-size: 28px;
             color: var(--text-primary);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
         .form-sub {
             font-size: 13px;
             color: var(--text-secondary);
-            margin-bottom: 28px;
-        }
-        .form-sub a {
-            color: var(--accent);
-            cursor: pointer;
-            text-decoration: none;
-        }
-        .form-sub a:hover { text-decoration: underline; }
-
-        /* ── FORM FIELDS ── */
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .field-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        label {
-            font-size: 12px;
-            color: var(--text-secondary);
-            font-family: 'DM Mono', monospace;
-            letter-spacing: 0.04em;
-        }
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            width: 100%;
-            padding: 10px 12px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13.5px;
-            outline: none;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-        input:focus {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px var(--accent-dim);
-        }
-        input::placeholder { color: var(--text-tertiary); }
-        input.error { border-color: var(--error); }
-
-        .field-error {
-            font-size: 11px;
-            color: var(--error);
-            font-family: 'DM Mono', monospace;
-            display: none;
-        }
-        .field-error.visible { display: block; }
-
-        /* Password toggle */
-        .input-wrap {
-            position: relative;
-        }
-        .input-wrap input { padding-right: 40px; }
-        .pw-toggle {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--text-tertiary);
-            font-size: 14px;
-            cursor: pointer;
-            padding: 0;
-            line-height: 1;
-            transition: color 0.12s;
-        }
-        .pw-toggle:hover { color: var(--text-secondary); }
-
-        /* Checkbox row */
-        .check-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12.5px;
-            color: var(--text-secondary);
-            cursor: pointer;
-        }
-        .check-row input[type="checkbox"] {
-            width: 15px; height: 15px;
-            accent-color: var(--accent);
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .check-row a { color: var(--accent); text-decoration: none; }
-        .check-row a:hover { text-decoration: underline; }
-
-        /* ── SUBJECT PICKER (signup) ── */
-        .subject-picker-label {
-            font-size: 12px;
-            color: var(--text-secondary);
-            font-family: 'DM Mono', monospace;
-            letter-spacing: 0.04em;
-            margin-bottom: 8px;
-        }
-        .subject-picker {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 4px;
-        }
-        .subject-opt {
-            padding: 5px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: transparent;
-            font-size: 11px;
-            font-family: 'DM Mono', monospace;
-            letter-spacing: 0.04em;
-            cursor: pointer;
-            transition: all 0.12s;
-            color: var(--text-secondary);
-        }
-        .subject-opt:hover { border-color: var(--border-strong); color: var(--text-primary); }
-        .subject-opt.selected { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-        .subject-hint {
-            font-size: 11px;
-            color: var(--text-tertiary);
-            font-family: 'DM Mono', monospace;
+            margin-bottom: 36px;
+            line-height: 1.6;
         }
 
-        /* ── DIVIDER ── */
-        .or-divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 20px 0;
-            color: var(--text-tertiary);
-            font-size: 11px;
-            font-family: 'DM Mono', monospace;
-        }
-        .or-divider::before, .or-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        /* ── GOOGLE BUTTON ── */
-        .btn-google {
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border-strong);
-            background: transparent;
-            color: var(--text-secondary);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.15s;
-            margin-bottom: 16px;
-        }
-        .btn-google:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--text-tertiary); }
-
-        /* ── SUBMIT BUTTON ── */
-        .btn-submit {
-            width: 100%;
-            padding: 11px;
-            border-radius: 8px;
-            border: none;
-            background: var(--accent);
-            color: #fff;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: opacity 0.15s, transform 0.12s;
-            position: relative;
-        }
-        .btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
-        .btn-submit:active { transform: translateY(0); }
-        .btn-submit.loading { opacity: 0.7; pointer-events: none; }
-        .btn-submit.loading::after {
-            content: '';
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 14px; height: 14px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: #fff;
-            border-radius: 50%;
-            animation: spin 0.7s linear infinite;
-        }
-        @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
-
-        /* ── FORGOT PASSWORD INLINE ── */
-        .forgot-link {
-            font-size: 12px;
-            color: var(--text-tertiary);
-            font-family: 'DM Mono', monospace;
-            cursor: pointer;
-            text-align: right;
-            display: block;
-            margin-top: -6px;
-            transition: color 0.12s;
-        }
-        .forgot-link:hover { color: var(--accent); }
-
-        /* ── ALERT BANNERS ── */
+        /* ── ALERT ── */
         .alert {
             display: none;
             padding: 10px 14px;
@@ -385,48 +164,75 @@
             font-size: 12.5px;
             font-family: 'DM Mono', monospace;
             letter-spacing: 0.02em;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
+            text-align: left;
         }
         .alert.visible { display: block; }
         .alert-error { background: var(--error-bg); color: var(--error); border: 1px solid rgba(251,113,133,0.2); }
-        .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid rgba(74,222,128,0.2); }
 
-        /* ── FORGOT VIEW ── */
-        .back-link {
-            display: inline-flex;
+        /* ── GOOGLE BUTTON ── */
+        .btn-google {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12px;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+            position: relative;
+        }
+        .btn-google:hover:not(:disabled) {
+            background: var(--bg-hover);
+            border-color: #555;
+        }
+        .btn-google:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* spinner inside button */
+        .btn-spinner {
+            display: none;
+            width: 16px; height: 16px;
+            border: 2px solid rgba(235,235,235,0.25);
+            border-top-color: var(--text-primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            flex-shrink: 0;
+        }
+        .btn-google.loading .btn-spinner { display: block; }
+        .btn-google.loading .btn-google-icon { display: none; }
+        .btn-google.loading .btn-google-label { opacity: 0.7; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .terms-note {
+            margin-top: 20px;
+            font-size: 11.5px;
             color: var(--text-tertiary);
             font-family: 'DM Mono', monospace;
-            cursor: pointer;
-            margin-bottom: 28px;
-            transition: color 0.12s;
+            line-height: 1.6;
         }
-        .back-link:hover { color: var(--text-secondary); }
-
-        /* ── STEP INDICATOR (signup) ── */
-        .step-indicator {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 24px;
+        .terms-note a {
+            color: var(--text-secondary);
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
-        .step-dot {
-            height: 3px;
-            border-radius: 2px;
-            flex: 1;
-            background: var(--border-strong);
-            transition: background 0.2s;
-        }
-        .step-dot.active { background: var(--accent); }
 
         /* ── RESPONSIVE ── */
         @media (max-width: 768px) {
             .auth-shell { grid-template-columns: 1fr; }
             .auth-left { display: none; }
-            .auth-right { padding: 40px 24px; justify-content: flex-start; padding-top: 60px; }
+            .auth-right { padding: 60px 24px; justify-content: flex-start; }
             .auth-form-wrap { max-width: 100%; }
-            .field-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -475,356 +281,62 @@
     <div class="auth-right">
         <div class="auth-form-wrap">
 
-            <!-- ── SIGN IN VIEW ── -->
-            <div class="auth-view active" id="view-signin">
-                <div class="form-title">Welcome back</div>
-                <div class="form-sub">
-                    No account? <a onclick="showView('signup')">Create one free →</a>
-                </div>
+            <div class="form-title">Welcome to Cranium</div>
+            <div class="form-sub">Sign in or create your account<br>in one tap — no password needed.</div>
 
-                <div class="alert alert-error" id="signin-error"></div>
+            <div class="alert alert-error" id="auth-error"></div>
 
-                <button class="btn-google" onclick="mockGoogleAuth()">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                    Continue with Google
-                </button>
+            <button class="btn-google" id="google-btn" onclick="startGoogleAuth()">
+                <span class="btn-spinner"></span>
+                <svg class="btn-google-icon" width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span class="btn-google-label">Continue with Google</span>
+            </button>
 
-                <div class="or-divider">or</div>
-
-                <div class="field-group">
-                    <div class="field">
-                        <label for="signin-email">Email</label>
-                        <input type="email" id="signin-email" placeholder="you@example.com" autocomplete="email">
-                        <span class="field-error" id="signin-email-err">Please enter a valid email.</span>
-                    </div>
-                    <div class="field">
-                        <label for="signin-password">Password</label>
-                        <div class="input-wrap">
-                            <input type="password" id="signin-password" placeholder="Your password" autocomplete="current-password">
-                            <button class="pw-toggle" onclick="togglePw('signin-password', this)">👁</button>
-                        </div>
-                        <span class="field-error" id="signin-pw-err">Password is required.</span>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <label class="check-row" style="cursor:pointer">
-                            <input type="checkbox" id="signin-remember"> Remember me
-                        </label>
-                        <span class="forgot-link" onclick="showView('forgot')">Forgot password?</span>
-                    </div>
-                </div>
-
-                <button class="btn-submit" id="signin-btn" onclick="handleSignIn()">Sign in</button>
-            </div>
-
-            <!-- ── SIGN UP VIEW ── -->
-            <div class="auth-view" id="view-signup">
-                <div class="step-indicator">
-                    <div class="step-dot active" id="step-1"></div>
-                    <div class="step-dot" id="step-2"></div>
-                </div>
-                <div class="form-title" id="signup-title">Create your account</div>
-                <div class="form-sub" id="signup-sub">
-                    Already have one? <a onclick="showView('signin')">Sign in →</a>
-                </div>
-
-                <div class="alert alert-error" id="signup-error"></div>
-
-                <!-- Step 1 -->
-                <div id="signup-step-1">
-                    <button class="btn-google" onclick="mockGoogleAuth()">
-                        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                        Sign up with Google
-                    </button>
-                    <div class="or-divider">or</div>
-                    <div class="field-group">
-                        <div class="field-row">
-                            <div class="field">
-                                <label for="signup-fname">First name</label>
-                                <input type="text" id="signup-fname" placeholder="Alex" autocomplete="given-name">
-                                <span class="field-error" id="signup-fname-err">Required.</span>
-                            </div>
-                            <div class="field">
-                                <label for="signup-lname">Last name</label>
-                                <input type="text" id="signup-lname" placeholder="Morgan" autocomplete="family-name">
-                                <span class="field-error" id="signup-lname-err">Required.</span>
-                            </div>
-                        </div>
-                        <div class="field">
-                            <label for="signup-email">Email</label>
-                            <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email">
-                            <span class="field-error" id="signup-email-err">Please enter a valid email.</span>
-                        </div>
-                        <div class="field">
-                            <label for="signup-password">Password</label>
-                            <div class="input-wrap">
-                                <input type="password" id="signup-password" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkPwStrength(this.value)">
-                                <button class="pw-toggle" onclick="togglePw('signup-password', this)">👁</button>
-                            </div>
-                            <div id="pw-strength-bar" style="height:3px;border-radius:2px;background:var(--border);margin-top:6px;overflow:hidden">
-                                <div id="pw-strength-fill" style="height:100%;width:0%;border-radius:2px;transition:width 0.2s,background 0.2s"></div>
-                            </div>
-                            <span class="field-error" id="signup-pw-err">Min. 8 characters required.</span>
-                        </div>
-                        <div class="field">
-                            <label for="signup-confirm">Confirm password</label>
-                            <div class="input-wrap">
-                                <input type="password" id="signup-confirm" placeholder="Repeat password" autocomplete="new-password">
-                                <button class="pw-toggle" onclick="togglePw('signup-confirm', this)">👁</button>
-                            </div>
-                            <span class="field-error" id="signup-confirm-err">Passwords do not match.</span>
-                        </div>
-                    </div>
-                    <button class="btn-submit" onclick="handleSignupStep1()">Continue →</button>
-                </div>
-
-                <!-- Step 2 -->
-                <div id="signup-step-2" style="display:none">
-                    <div class="subject-picker-label">What subjects interest you? <span style="color:var(--text-tertiary)">(pick any)</span></div>
-                    <div class="subject-picker" id="subject-picker">
-                        <button class="subject-opt" data-subject="Philosophy" onclick="toggleSubject(this)">Philosophy</button>
-                        <button class="subject-opt" data-subject="Mathematics" onclick="toggleSubject(this)">Mathematics</button>
-                        <button class="subject-opt" data-subject="Psychology" onclick="toggleSubject(this)">Psychology</button>
-                        <button class="subject-opt" data-subject="Physics" onclick="toggleSubject(this)">Physics</button>
-                        <button class="subject-opt" data-subject="Writing" onclick="toggleSubject(this)">Writing</button>
-                        <button class="subject-opt" data-subject="Strategy" onclick="toggleSubject(this)">Strategy</button>
-                        <button class="subject-opt" data-subject="Economics" onclick="toggleSubject(this)">Economics</button>
-                        <button class="subject-opt" data-subject="Literature" onclick="toggleSubject(this)">Literature</button>
-                        <button class="subject-opt" data-subject="History" onclick="toggleSubject(this)">History</button>
-                        <button class="subject-opt" data-subject="Computer Science" onclick="toggleSubject(this)">Computer Science</button>
-                    </div>
-                    <div class="subject-hint" style="margin-bottom:24px; margin-top:8px;">We'll personalise your home feed based on these.</div>
-
-                    <div class="field-group" style="margin-bottom:20px">
-                        <label class="check-row">
-                            <input type="checkbox" id="signup-terms">
-                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
-                        </label>
-                        <span class="field-error" id="signup-terms-err">You must accept the terms to continue.</span>
-                    </div>
-
-                    <button class="btn-submit" id="signup-btn" onclick="handleSignupStep2()">Create account</button>
-                    <div style="margin-top:12px; text-align:center">
-                        <span style="font-size:12px; color:var(--text-tertiary); cursor:pointer; font-family:'DM Mono',monospace" onclick="goSignupStep(1)">← Back</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ── FORGOT PASSWORD VIEW ── -->
-            <div class="auth-view" id="view-forgot">
-                <span class="back-link" onclick="showView('signin')">← Back to sign in</span>
-                <div class="form-title">Reset password</div>
-                <div class="form-sub">Enter your email and we'll send a reset link.</div>
-
-                <div class="alert alert-error" id="forgot-error"></div>
-                <div class="alert alert-success" id="forgot-success"></div>
-
-                <div class="field-group">
-                    <div class="field">
-                        <label for="forgot-email">Email address</label>
-                        <input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email">
-                        <span class="field-error" id="forgot-email-err">Please enter a valid email.</span>
-                    </div>
-                </div>
-
-                <button class="btn-submit" id="forgot-btn" onclick="handleForgot()">Send reset link</button>
-            </div>
+            <p class="terms-note">
+                By continuing you agree to our
+                <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+            </p>
 
         </div>
     </div>
 </div>
 
 <script>
-    // ── VIEW MANAGEMENT ───────────────────────────────────────────────────────
-    function showView(name) {
-        document.querySelectorAll('.auth-view').forEach(v => v.classList.remove('active'));
-        document.getElementById('view-' + name).classList.add('active');
-        clearAllErrors();
-        document.title = name === 'signup' ? 'Cranium — Sign up'
-                       : name === 'forgot' ? 'Cranium — Reset password'
-                       : 'Cranium — Sign in';
+    const API_BASE = 'http://localhost:3000';
+
+    function startGoogleAuth() {
+        const btn = document.getElementById('google-btn');
+        btn.classList.add('loading');
+        btn.disabled = true;
+        document.querySelector('.btn-google-label').textContent = 'Redirecting…';
+        window.location.href = `${API_BASE}/auth/google`;
     }
 
-    function clearAllErrors() {
-        document.querySelectorAll('.field-error').forEach(e => e.classList.remove('visible'));
-        document.querySelectorAll('.alert').forEach(a => { a.classList.remove('visible'); a.textContent = ''; });
-        document.querySelectorAll('input').forEach(i => i.classList.remove('error'));
-    }
-
-    // ── PASSWORD TOGGLE ───────────────────────────────────────────────────────
-    function togglePw(inputId, btn) {
-        const input = document.getElementById(inputId);
-        if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
-        else { input.type = 'password'; btn.textContent = '👁'; }
-    }
-
-    // ── PASSWORD STRENGTH ─────────────────────────────────────────────────────
-    function checkPwStrength(val) {
-        const fill = document.getElementById('pw-strength-fill');
-        let score = 0;
-        if (val.length >= 8) score++;
-        if (/[A-Z]/.test(val)) score++;
-        if (/[0-9]/.test(val)) score++;
-        if (/[^A-Za-z0-9]/.test(val)) score++;
-        const colors = ['#FB7185', '#F0B429', '#4ADE80', '#4ADE80'];
-        const widths  = ['25%', '50%', '75%', '100%'];
-        fill.style.width = val ? widths[score - 1] || '15%' : '0%';
-        fill.style.background = val ? colors[score - 1] || '#FB7185' : 'transparent';
-    }
-
-    // ── SUBJECT PICKER ────────────────────────────────────────────────────────
-    const selectedSubjects = new Set();
-    function toggleSubject(btn) {
-        const s = btn.dataset.subject;
-        if (selectedSubjects.has(s)) { selectedSubjects.delete(s); btn.classList.remove('selected'); }
-        else { selectedSubjects.add(s); btn.classList.add('selected'); }
-    }
-
-    // ── SIGNUP STEP MANAGEMENT ────────────────────────────────────────────────
-    let signupData = {};
-    function goSignupStep(step) {
-        document.getElementById('signup-step-1').style.display = step === 1 ? 'block' : 'none';
-        document.getElementById('signup-step-2').style.display = step === 2 ? 'block' : 'none';
-        document.getElementById('step-1').classList.toggle('active', step >= 1);
-        document.getElementById('step-2').classList.toggle('active', step >= 2);
-        document.getElementById('signup-title').textContent = step === 1 ? 'Create your account' : 'What do you study?';
-        document.getElementById('signup-sub').innerHTML = step === 1
-            ? 'Already have one? <a onclick="showView(\'signin\')">Sign in →</a>'
-            : 'Help us personalise your library.';
-        clearAllErrors();
-    }
-
-    // ── VALIDATION HELPERS ────────────────────────────────────────────────────
-    function showErr(inputId, errId, msg) {
-        const input = document.getElementById(inputId);
-        const err   = document.getElementById(errId);
-        if (input) input.classList.add('error');
-        if (err)   { err.textContent = msg || err.textContent; err.classList.add('visible'); }
-    }
-    function showAlert(id, msg) {
-        const el = document.getElementById(id);
-        el.textContent = msg;
+    // Show error if OAuth callback returned ?auth_error=1
+    if (new URLSearchParams(location.search).get('auth_error') === '1') {
+        const el = document.getElementById('auth-error');
+        el.textContent = 'Sign-in failed — please try again.';
         el.classList.add('visible');
     }
-    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
-    // ── SIGN IN ───────────────────────────────────────────────────────────────
-    function handleSignIn() {
-        clearAllErrors();
-        const email = document.getElementById('signin-email').value.trim();
-        const pw    = document.getElementById('signin-password').value;
-        let valid = true;
-        if (!isEmail(email)) { showErr('signin-email', 'signin-email-err'); valid = false; }
-        if (!pw)             { showErr('signin-password', 'signin-pw-err'); valid = false; }
-        if (!valid) return;
-
-        const btn = document.getElementById('signin-btn');
-        btn.classList.add('loading');
-        btn.textContent = 'Signing in…';
-
-        // Mock auth — any valid email + non-empty password works
-        setTimeout(() => {
-            const name = email.split('@')[0].replace(/[^a-zA-Z]/g, ' ').trim() || 'Reader';
-            const displayName = name.charAt(0).toUpperCase() + name.slice(1);
-            const remember = document.getElementById('signin-remember').checked;
-            const store = remember ? localStorage : sessionStorage;
-            store.setItem('cranium-user', JSON.stringify({ name: displayName, email, avatar: displayName[0].toUpperCase() }));
-            localStorage.setItem('cranium-user', JSON.stringify({ name: displayName, email, avatar: displayName[0].toUpperCase() }));
-            window.location.href = 'index.html';
-        }, 900);
-    }
-
-    // ── SIGN UP STEP 1 ────────────────────────────────────────────────────────
-    function handleSignupStep1() {
-        clearAllErrors();
-        const fname = document.getElementById('signup-fname').value.trim();
-        const lname = document.getElementById('signup-lname').value.trim();
-        const email = document.getElementById('signup-email').value.trim();
-        const pw    = document.getElementById('signup-password').value;
-        const conf  = document.getElementById('signup-confirm').value;
-        let valid = true;
-
-        if (!fname) { showErr('signup-fname', 'signup-fname-err'); valid = false; }
-        if (!lname) { showErr('signup-lname', 'signup-lname-err'); valid = false; }
-        if (!isEmail(email)) { showErr('signup-email', 'signup-email-err'); valid = false; }
-        if (pw.length < 8)   { showErr('signup-password', 'signup-pw-err'); valid = false; }
-        if (pw !== conf)     { showErr('signup-confirm', 'signup-confirm-err'); valid = false; }
-        if (!valid) return;
-
-        signupData = { name: fname + ' ' + lname, email, avatar: fname[0].toUpperCase() };
-        goSignupStep(2);
-    }
-
-    // ── SIGN UP STEP 2 ────────────────────────────────────────────────────────
-    function handleSignupStep2() {
-        clearAllErrors();
-        const terms = document.getElementById('signup-terms').checked;
-        if (!terms) {
-            const err = document.getElementById('signup-terms-err');
-            err.classList.add('visible');
-            return;
+    // Redirect to app if already logged in
+    (async () => {
+        try {
+            const res = await fetch(`${API_BASE}/api/me`, { credentials: 'include' });
+            if (res.ok) {
+                window.location.href = 'index.html';
+            } else {
+                localStorage.removeItem('cranium-user');
+            }
+        } catch {
+            localStorage.removeItem('cranium-user');
         }
-
-        const btn = document.getElementById('signup-btn');
-        btn.classList.add('loading');
-        btn.textContent = 'Creating account…';
-
-        setTimeout(() => {
-            localStorage.setItem('cranium-user', JSON.stringify({
-                ...signupData,
-                subjects: [...selectedSubjects]
-            }));
-            window.location.href = 'index.html';
-        }, 1000);
-    }
-
-    // ── FORGOT PASSWORD ───────────────────────────────────────────────────────
-    function handleForgot() {
-        clearAllErrors();
-        const email = document.getElementById('forgot-email').value.trim();
-        if (!isEmail(email)) { showErr('forgot-email', 'forgot-email-err'); return; }
-
-        const btn = document.getElementById('forgot-btn');
-        btn.classList.add('loading');
-        btn.textContent = 'Sending…';
-
-        setTimeout(() => {
-            btn.classList.remove('loading');
-            btn.textContent = 'Send reset link';
-            showAlert('forgot-success', `Reset link sent to ${email}. Check your inbox.`);
-            document.getElementById('forgot-email').value = '';
-        }, 1000);
-    }
-
-    // ── MOCK GOOGLE ───────────────────────────────────────────────────────────
-    function mockGoogleAuth() {
-        localStorage.setItem('cranium-user', JSON.stringify({
-            name: 'Google User', email: 'user@gmail.com', avatar: 'G'
-        }));
-        window.location.href = 'index.html';
-    }
-
-    // ── ENTER KEY SUPPORT ─────────────────────────────────────────────────────
-    document.addEventListener('keydown', e => {
-        if (e.key !== 'Enter') return;
-        const active = document.querySelector('.auth-view.active');
-        if (!active) return;
-        if (active.id === 'view-signin')  handleSignIn();
-        if (active.id === 'view-forgot')  handleForgot();
-        if (active.id === 'view-signup') {
-            if (document.getElementById('signup-step-1').style.display !== 'none') handleSignupStep1();
-            else handleSignupStep2();
-        }
-    });
-
-    // ── INIT — redirect if already logged in ──────────────────────────────────
-    if (localStorage.getItem('cranium-user')) {
-        window.location.href = 'index.html';
-    }
-
-    // Show signup if ?mode=signup in URL
-    if (new URLSearchParams(location.search).get('mode') === 'signup') {
-        showView('signup');
-    }
+    })();
 </script>
 </body>
 </html>

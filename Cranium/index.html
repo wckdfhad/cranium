@@ -4455,7 +4455,7 @@
             if (!confirm('Sign out of Cranium?')) return;
             try { await fetch(`${API_BASE}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch(e) {}
             localStorage.removeItem('cranium-user');
-            window.location.href = `${API_BASE}/auth/google`;
+            window.location.href = 'landing.html';
         }
 
         // ── API SYNC ──────────────────────────────────────────────────────────────────
@@ -4507,11 +4507,19 @@
         }
 
         // ── INIT ──────────────────────────────────────────────────────────────────────
-        loadState();
-        renderUserChip();
-        refresh();
-        // Sync fresh data from API in background, then re-render
-        syncFromAPI().then(ok => { if (ok) { renderUserChip(); refresh(); } });
+        document.body.style.visibility = 'hidden';
+        (async () => {
+            try {
+                const res = await fetch(`${API_BASE}/api/me`, { credentials: 'include' });
+                if (!res.ok) { window.location.href = 'auth.html'; return; }
+            } catch { window.location.href = 'auth.html'; return; }
+
+            loadState();
+            renderUserChip();
+            refresh();
+            document.body.style.visibility = '';
+            syncFromAPI().then(ok => { if (ok) { renderUserChip(); refresh(); } });
+        })();
     </script>
 </body>
 

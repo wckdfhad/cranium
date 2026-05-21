@@ -19,12 +19,11 @@ export default async function creatorRoutes(fastify) {
         return { ok: true };
     });
 
-    // ── Approve creator (admin / demo self-approval) ───────────────────────────
+    // ── Approve creator (self-approval for demo — swap for admin check in prod) ──
     fastify.post('/api/creator/approve', { preHandler: authenticate }, async (request, reply) => {
-        const targetId = request.body?.userId || request.user.id;
-        const creatorId = `creator-${targetId.slice(-8)}-${Date.now()}`;
+        const creatorId = `creator-${request.user.id.slice(-8)}-${Date.now()}`;
         const user = await fastify.prisma.user.update({
-            where: { id: targetId },
+            where: { id: request.user.id },
             data: { creator: true, creatorId },
             select: { id: true, creator: true, creatorId: true },
         });
@@ -57,6 +56,9 @@ export default async function creatorRoutes(fastify) {
 
         for await (const part of parts) {
             if (part.type === 'file' && part.fieldname === 'pdf') {
+                if (part.mimetype !== 'application/pdf') {
+                    return reply.code(400).send({ error: 'Only PDF files are allowed' });
+                }
                 // Stream PDF directly to R2
                 const key = `creator-notes/${user.creatorId}/${Date.now()}.pdf`;
                 const chunks = [];
@@ -70,17 +72,21 @@ export default async function creatorRoutes(fastify) {
         }
 
         const { title, subject, price, content } = fields;
-        if (!title || !subject || !price) {
+        if (!title?.trim() || !subject || !price) {
             return reply.code(400).send({ error: 'title, subject, and price are required' });
+        }
+        const parsedPrice = parseFloat(price);
+        if (isNaN(parsedPrice) || parsedPrice < 0) {
+            return reply.code(400).send({ error: 'price must be a positive number' });
         }
 
         const note = await fastify.prisma.creatorNote.create({
             data: {
-                title,
+                title: title.trim(),
                 author: user.name,
                 subject,
                 tagClass: TAG_MAP[subject] || 'tag-blue',
-                price: parseFloat(price),
+                price: parsedPrice,
                 pdfKey,
                 content: content || '',
                 creatorUserId: user.id,

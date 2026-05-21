@@ -7,6 +7,7 @@ import prismaPlugin from '../backend/src/plugins/prisma.js';
 import authPlugin from '../backend/src/plugins/auth.js';
 import corsPlugin from '../backend/src/plugins/cors.js';
 import r2Plugin from '../backend/src/plugins/r2.js';
+import securityPlugin from '../backend/src/plugins/security.js';
 
 import authRoutes from '../backend/src/routes/auth.js';
 import booksRoutes from '../backend/src/routes/books.js';
@@ -19,6 +20,7 @@ import todosRoutes from '../backend/src/routes/todos.js';
 const fastify = Fastify({ logger: process.env.NODE_ENV !== 'production' });
 
 await fastify.register(corsPlugin);
+await fastify.register(securityPlugin);
 await fastify.register(authPlugin);
 await fastify.register(prismaPlugin);
 await fastify.register(r2Plugin);
