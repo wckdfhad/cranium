@@ -34,5 +34,5 @@ export async function authenticate(request, reply) {
             return reply.code(401).send({ error: 'Unauthorized' });
         }
     }
-    request.user = request.user; // already set by jwtVerify
+    // request.user is already set by accessVerify()
 }
