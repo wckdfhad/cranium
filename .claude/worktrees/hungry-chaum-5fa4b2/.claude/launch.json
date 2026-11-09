@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "cranium",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "../../../Cranium", "-p", "3456", "--no-clipboard"],
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "npx serve \"C:\\Users\\raven\\VScode Projects\\Antigravity\\Cranium\" -p 3456 --no-clipboard"],
       "port": 3456
     }
   ]

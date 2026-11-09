@@ -10,30 +10,32 @@ const COOKIE_OPTS = (maxAge) => ({
 
 export default async function authRoutes(fastify) {
 
-    // ── Google callback ────────────────────────────────────────────────────────
-    fastify.get('/auth/google/callback', async (request, reply) => {
+    // ── Supabase token exchange ──────────────────────────────────────────────────
+    fastify.post('/auth/supabase', async (request, reply) => {
         try {
-            const { token } = await fastify.googleOAuth2.getAccessTokenFromAuthorizationCodeFlow(request);
+            const { access_token } = request.body || {};
+            if (!access_token) return reply.code(400).send({ error: 'access_token required' });
 
-            // Fetch user profile from Google
-            const profileRes = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
-                headers: { Authorization: `Bearer ${token.access_token}` },
-            });
-            const profile = await profileRes.json();
+            // Verify Supabase JWT
+            const decoded = await fastify.supabaseVerify(access_token);
+            const supabaseId = decoded.sub;
+            const email = decoded.email;
+            const name = decoded.user_metadata?.full_name || decoded.user_metadata?.name || email?.split('@')[0];
+            const avatarUrl = decoded.user_metadata?.avatar_url || decoded.user_metadata?.picture;
 
-            // Upsert user in DB
+            // Upsert user in DB (link by supabaseId)
             const user = await fastify.prisma.user.upsert({
-                where: { googleId: profile.id },
-                update: { name: profile.name, avatarUrl: profile.picture },
+                where: { supabaseId },
+                update: { name, avatarUrl, email },
                 create: {
-                    googleId: profile.id,
-                    email: profile.email,
-                    name: profile.name,
-                    avatarUrl: profile.picture,
+                    supabaseId,
+                    email,
+                    name,
+                    avatarUrl,
                 },
             });
 
-            // Sign tokens
+            // Sign our own tokens
             const accessToken = await reply.accessSign(
                 { id: user.id, email: user.email, name: user.name, creator: user.creator, creatorId: user.creatorId },
                 { expiresIn: '15m' }
@@ -43,21 +45,20 @@ export default async function authRoutes(fastify) {
                 { expiresIn: '7d' }
             );
 
-            // Persist refresh token (plain — rotate on use)
+            // Persist refresh token
             await fastify.prisma.user.update({
                 where: { id: user.id },
                 data: { refreshToken },
             });
 
-            const base = process.env.FRONTEND_URL || 'http://localhost:5500';
             reply
                 .setCookie('access_token', accessToken, COOKIE_OPTS(60 * 15))
                 .setCookie('refresh_token', refreshToken, COOKIE_OPTS(60 * 60 * 24 * 7))
-                .redirect(`${base}/app.html`);
+                .send({ ok: true });
+
         } catch (err) {
             fastify.log.error(err);
-            const base = process.env.FRONTEND_URL || 'http://localhost:5500';
-            reply.redirect(`${base}/auth.html?auth_error=1`);
+            return reply.code(401).send({ error: 'Invalid Supabase token' });
         }
     });
 

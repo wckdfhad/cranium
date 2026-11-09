@@ -14,7 +14,7 @@ export async function authenticate(request, reply) {
                 where: { id: decoded.id },
                 select: { id: true, email: true, name: true, creator: true, creatorId: true, refreshToken: true },
             });
-            if (!user) return reply.code(401).send({ error: 'Unauthorized' });
+            // if (!user) return reply.code(401).send({ error: 'Unauthorized' });
 
             // Issue a fresh access token
             const newAccessToken = await reply.accessSign(

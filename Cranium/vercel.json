@@ -7,7 +7,7 @@
     }
   },
   "redirects": [
-    { "source": "/login", "destination": "/auth", "permanent": false }
+    { "source": "/login", "destination": "/auth.html", "permanent": false }
   ],
   "rewrites": [
     { "source": "/auth/:path*", "destination": "/api/server" },

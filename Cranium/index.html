@@ -105,6 +105,95 @@
         }
         .btn-primary:hover { opacity: 0.88; }
 
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .mobile-menu-btn:hover { background: var(--bg-hover); }
+        .mobile-menu-btn svg { width: 24px; height: 24px; }
+
+        /* Mobile menu overlay */
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 199;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .mobile-menu-overlay.open { display: block; opacity: 1; }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0; right: 0; bottom: 0;
+            width: 280px;
+            max-width: 85vw;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            z-index: 200;
+            transform: translateX(100%);
+            transition: transform 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .mobile-menu.open { transform: translateX(0); }
+        .mobile-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .mobile-menu-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+        }
+        .mobile-menu-close {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.15s, color 0.15s;
+        }
+        .mobile-menu-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .mobile-menu-close svg { width: 20px; height: 20px; }
+        .mobile-menu-nav {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .mobile-menu-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .mobile-menu-nav a:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .mobile-menu-nav .nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
+        .mobile-menu-actions {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mobile-menu-actions .btn-primary { width: 100%; text-align: center; }
+
         /* ── HERO ── */
         .hero {
             min-height: 100vh;
@@ -552,115 +641,6 @@
             opacity: 0.8;
         }
 
-        /* ── PRICING ── */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 56px;
-            align-items: start;
-        }
-        .pricing-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            transition: border-color 0.2s;
-        }
-        .pricing-card.featured {
-            border-color: var(--accent);
-            background: linear-gradient(135deg, #1A2440 0%, var(--bg-card) 60%);
-            position: relative;
-        }
-        .pricing-card.featured::before {
-            content: 'Most Popular';
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--accent);
-            color: #fff;
-            font-size: 11px;
-            font-family: 'DM Mono', monospace;
-            padding: 3px 12px;
-            border-radius: 999px;
-            letter-spacing: 0.05em;
-            white-space: nowrap;
-        }
-        .pricing-tier {
-            font-family: 'DM Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-tertiary);
-        }
-        .pricing-price {
-            display: flex;
-            align-items: flex-end;
-            gap: 4px;
-        }
-        .pricing-amount {
-            font-family: 'DM Serif Display', serif;
-            font-size: 42px;
-            line-height: 1;
-            color: var(--text-primary);
-        }
-        .pricing-period {
-            font-size: 13px;
-            color: var(--text-tertiary);
-            padding-bottom: 6px;
-            font-family: 'DM Mono', monospace;
-        }
-        .pricing-desc {
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-        .pricing-features {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .pricing-features li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-        .pricing-features li::before {
-            content: '✓';
-            color: var(--tag-sage-tx);
-            font-size: 12px;
-            flex-shrink: 0;
-        }
-        .pricing-features li.dim { color: var(--text-tertiary); }
-        .pricing-features li.dim::before { content: '—'; color: var(--text-tertiary); }
-        .pricing-cta {
-            padding: 10px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.15s;
-            border: 1px solid var(--border-strong);
-            background: transparent;
-            color: var(--text-secondary);
-            font-family: 'DM Sans', sans-serif;
-        }
-        .pricing-cta:hover { color: var(--text-primary); border-color: var(--text-tertiary); }
-        .pricing-cta.featured-cta {
-            background: var(--accent);
-            color: #fff;
-            border-color: var(--accent);
-        }
-        .pricing-cta.featured-cta:hover { opacity: 0.88; }
-
         /* ── TESTIMONIALS ── */
         .testi-grid {
             display: grid;
@@ -824,12 +804,12 @@
             .features-grid { grid-template-columns: 1fr; }
             .how-grid { grid-template-columns: 1fr; }
             .how-step::after { display: none; }
-            .pricing-grid { grid-template-columns: 1fr; }
             .testi-grid { grid-template-columns: 1fr; }
             .footer { grid-template-columns: 1fr 1fr; }
             .stats-bar { gap: 40px; flex-wrap: wrap; }
             .navbar { padding: 0 20px; }
             .nav-links { display: none; }
+            .mobile-menu-btn { display: flex; }
             section { padding: 64px 24px; }
             .hero { padding: 100px 24px 64px; }
         }
@@ -849,14 +829,43 @@
     <ul class="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a href="#pricing">Pricing</a></li>
         <li><a href="auth.html">Browse</a></li>
     </ul>
     <div class="nav-actions">
         <button class="btn-ghost" onclick="location.href='auth.html'">Sign in</button>
         <button class="btn-primary" onclick="location.href='auth.html'">Get started</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
     </div>
 </nav>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-header">
+        <span class="mobile-menu-title">Menu</span>
+        <button class="mobile-menu-close" onclick="closeMobileMenu()" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+    <nav class="mobile-menu-nav">
+        <a href="#features"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Features</a>
+        <a href="#how"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>How it works</a>
+        <a href="auth.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>Browse Library</a>
+    </nav>
+    <div class="mobile-menu-actions">
+        <a href="auth.html" class="btn-ghost" style="text-align:center;text-decoration:none;padding:12px;border-radius:7px;border:1px solid var(--border-strong);color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:14px">Sign in</a>
+        <a href="auth.html" class="btn-primary" style="text-align:center;text-decoration:none">Get started</a>
+    </div>
+</div>
 
 <!-- ── HERO ── -->
 <section class="hero">
@@ -873,13 +882,13 @@
                 always with you.
             </h1>
             <p class="hero-sub">
-                Cranium gives you subscription access to high-quality academic notes across Philosophy, Mathematics, Psychology, and more — secured in a PDF reader built for learning, not leaking.
+                Cranium gives you free access to high-quality academic notes across Philosophy, Mathematics, Psychology, and more — secured in a PDF reader built for learning, not leaking.
             </p>
             <div class="hero-ctas">
                 <button class="btn-hero-primary" onclick="location.href='auth.html'">Start reading free →</button>
                 <button class="btn-hero-ghost" onclick="location.href='#how'">See how it works</button>
             </div>
-            <p class="hero-note">No credit card required · Cancel anytime</p>
+            <p class="hero-note">No credit card required · Free forever</p>
         </div>
         <div class="hero-mockup">
             <div class="mockup-float">
@@ -896,7 +905,6 @@
                     <div class="mockup-sidebar">
                         <div class="mockup-nav-item active"><span class="mockup-nav-dot"></span>Home</div>
                         <div class="mockup-nav-item"><span class="mockup-nav-dot"></span>Discover</div>
-                        <div class="mockup-nav-item"><span class="mockup-nav-dot"></span>Subscriptions</div>
                         <div class="mockup-divider"></div>
                         <div class="mockup-book-item">Structure of Sci…</div>
                         <div class="mockup-book-item">Thinking, Fast…</div>
@@ -964,8 +972,8 @@
         </div>
         <div class="feature-card">
             <div class="feature-icon" style="background:var(--tag-rose-bg)">✦</div>
-            <div class="feature-title">Subscriber-exclusive content</div>
-            <div class="feature-desc">Every note set on Cranium is exclusive to subscribers, which means creators put real work into them — thorough coverage, clean formatting, and regular updates. You pay for quality, and that's exactly what you get.</div>
+            <div class="feature-title">Completely free</div>
+            <div class="feature-desc">Every note set on Cranium is free to read. No Library, no paywalls, no hidden costs. Just high-quality academic content available to everyone.</div>
         </div>
         <div class="feature-card">
             <div class="feature-icon" style="background:var(--tag-sage-bg)">📱</div>
@@ -993,8 +1001,8 @@
             </div>
             <div class="how-step">
                 <div class="how-number">02</div>
-                <div class="how-title">Subscribe to what you need</div>
-                <div class="how-desc">Pay only for the subjects you're studying. Each note set is priced individually — from $0.99/month. Pause or cancel any subscription at any time, no questions asked.</div>
+                <div class="how-title">Open any note</div>
+                <div class="how-desc">Click any title to start reading instantly. No paywalls, no sign-up required to browse. Just pick a subject and dive in.</div>
             </div>
             <div class="how-step">
                 <div class="how-number">03</div>
@@ -1023,65 +1031,6 @@
     </div>
 </div>
 
-<!-- ── PRICING ── -->
-<section id="pricing">
-    <div class="section-eyebrow">Pricing</div>
-    <h2 class="section-title">Pay for what you read</h2>
-    <p class="section-sub">No flat-rate bundles hiding unused content. Subscribe to individual note sets or go all-in with Cranium Scholar.</p>
-    <div class="pricing-grid">
-        <div class="pricing-card">
-            <div class="pricing-tier">Explorer</div>
-            <div class="pricing-price">
-                <div class="pricing-amount">Free</div>
-            </div>
-            <div class="pricing-desc">Browse the full library and access one free note set each month.</div>
-            <ul class="pricing-features">
-                <li>1 free note set / month</li>
-                <li>Full library browsing</li>
-                <li>Mobile access</li>
-                <li class="dim">PDF reader (limited to p.1–3)</li>
-                <li class="dim">Highlights &amp; annotations</li>
-                <li class="dim">Watermark-free reading</li>
-            </ul>
-            <button class="pricing-cta" onclick="location.href='auth.html'">Get started free</button>
-        </div>
-        <div class="pricing-card featured">
-            <div class="pricing-tier">Scholar</div>
-            <div class="pricing-price">
-                <div class="pricing-amount">$9</div>
-                <div class="pricing-period">.99 / mo</div>
-            </div>
-            <div class="pricing-desc">Unlimited access to every note set across all subjects.</div>
-            <ul class="pricing-features">
-                <li>Unlimited note sets</li>
-                <li>All subjects included</li>
-                <li>Full PDF reader</li>
-                <li>Highlights &amp; annotations</li>
-                <li>Priority new releases</li>
-                <li>Mobile &amp; desktop</li>
-            </ul>
-            <button class="pricing-cta featured-cta" onclick="location.href='auth.html'">Start free trial →</button>
-        </div>
-        <div class="pricing-card">
-            <div class="pricing-tier">Pick &amp; Choose</div>
-            <div class="pricing-price">
-                <div class="pricing-amount">$0</div>
-                <div class="pricing-period">.99+ / note</div>
-            </div>
-            <div class="pricing-desc">Subscribe to individual note sets at their own price. Only pay for what you need.</div>
-            <ul class="pricing-features">
-                <li>From $0.99 per note set</li>
-                <li>Full PDF reader</li>
-                <li>Highlights &amp; annotations</li>
-                <li>Cancel per-subscription</li>
-                <li class="dim">New releases</li>
-                <li class="dim">Priority support</li>
-            </ul>
-            <button class="pricing-cta" onclick="location.href='auth.html'">Browse the library</button>
-        </div>
-    </div>
-</section>
-
 <!-- ── TESTIMONIALS ── -->
 <section style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:100%;padding:96px 48px;">
     <div style="max-width:1100px;margin:0 auto;">
@@ -1101,7 +1050,7 @@
             </div>
             <div class="testi-card">
                 <div class="testi-stars">★★★★★</div>
-                <div class="testi-quote">"The fact that I can subscribe to just the Mathematics and Physics sets I need, and cancel everything else, means I actually spend less than I did buying PDF summaries online and getting ripped off half the time."</div>
+                <div class="testi-quote">"The fact that I can read any note set I need without paying means I actually spend less than I did buying PDF summaries online and getting ripped off half the time."</div>
                 <div class="testi-author">
                     <div class="testi-avatar" style="background:var(--tag-sage-bg);color:var(--tag-sage-tx)">S</div>
                     <div>
@@ -1129,10 +1078,9 @@
 <div class="cta-banner">
     <div class="cta-banner-glow"></div>
     <h2 class="cta-headline">Start reading smarter<br>today. For free.</h2>
-    <p class="cta-sub">No credit card. No commitment. Cancel anytime.</p>
+    <p class="cta-sub">No credit card. No commitment. Free forever.</p>
     <div class="cta-actions">
         <button class="btn-hero-primary" onclick="location.href='auth.html'">Open the library →</button>
-        <button class="btn-hero-ghost" onclick="location.href='#pricing'">View pricing</button>
     </div>
 </div>
 
@@ -1146,7 +1094,6 @@
         <div class="footer-col-title">Product</div>
         <ul class="footer-links">
             <li><a href="#features">Features</a></li>
-            <li><a href="#pricing">Pricing</a></li>
             <li><a href="auth.html">Browse library</a></li>
             <li><a href="#how">How it works</a></li>
         </ul>
@@ -1178,6 +1125,27 @@
         <a href="#">Cookie policy</a>
     </div>
 </div>
+
+<script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function openMobileMenu() {
+        mobileMenuOverlay.classList.add('open');
+        mobileMenu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+        mobileMenuOverlay.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    mobileMenuBtn?.addEventListener('click', openMobileMenu);
+    mobileMenuOverlay?.addEventListener('click', closeMobileMenu);
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+</script>
 
 </body>
 </html>

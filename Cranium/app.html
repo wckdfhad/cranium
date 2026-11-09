@@ -641,7 +641,7 @@
             border-radius: 4px;
         }
 
-        /* ── SUMMARY WIDGET (NEW SUBSCRIPTIONS) ── */
+        /* ── SUMMARY WIDGET ── */
         .summary-widget {
             padding: 16px;
             display: flex;
@@ -692,7 +692,7 @@
             color: var(--tag-sage-tx);
         }
 
-        /* ── SUBSCRIPTIONS DETAILS ── */
+        
         .subs-view {
             padding: 36px 48px 64px;
             width: 100%;
@@ -1543,103 +1543,9 @@
     border-radius: 4px 4px 0 0;
     backdrop-filter: blur(2px);
 }
-.book-lock-icon {
-    font-size: 20px;
-    line-height: 1;
-}
-.book-lock-price {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: rgba(255,255,255,0.9);
-    background: rgba(0,0,0,0.4);
-    padding: 2px 8px;
-    border-radius: 10px;
-}
 .book-tile .book-cover {
     position: relative;
 }
-
-/* ── SUBSCRIBE MODAL ── */
-.subscribe-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: tooltipIn 150ms ease;
-}
-.subscribe-modal {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 28px;
-    max-width: 360px;
-    width: 90%;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-}
-.subscribe-modal-cover {
-    width: 60px;
-    height: 90px;
-    border-radius: 3px;
-    overflow: hidden;
-    margin-bottom: 16px;
-}
-.subscribe-modal-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.subscribe-modal-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 18px;
-    margin-bottom: 4px;
-}
-.subscribe-modal-author {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-tertiary);
-    margin-bottom: 16px;
-}
-.subscribe-modal-price {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 4px;
-}
-.subscribe-modal-period {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-secondary);
-    margin-bottom: 20px;
-}
-.subscribe-modal-actions {
-    display: flex;
-    gap: 8px;
-}
-.btn-subscribe {
-    flex: 1;
-    padding: 10px 16px;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 120ms ease;
-}
-.btn-subscribe:hover { opacity: 0.85; }
-.btn-modal-cancel {
-    padding: 10px 16px;
-    background: none;
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    transition: background 120ms ease;
-}
-.btn-modal-cancel:hover { background: var(--bg-hover); }
 
 /* ── COMING SOON VIEW ── */
 .coming-soon-view {
@@ -1812,26 +1718,6 @@
     border-radius: 4px;
     letter-spacing: 0.04em;
 }
-.browse-price {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-secondary);
-    white-space: nowrap;
-}
-.browse-subscribe-btn {
-    padding: 4px 10px;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    font-size: 11px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.12s;
-    white-space: nowrap;
-}
-.browse-subscribe-btn:hover { opacity: 0.82; }
 .browse-empty {
     grid-column: 1 / -1;
     text-align: center;
@@ -1919,6 +1805,26 @@
     transition: width 300ms ease;
     width: 0%;
 }
+
+/* Mobile PDF reader improvements */
+@media (max-width: 640px) {
+    .pdf-toolbar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .pdf-btn {
+        height: 40px;
+        min-width: 40px;
+        font-size: 15px;
+    }
+    .pdf-page-info {
+        font-size: 12px;
+        min-width: 50px;
+    }
+    .pdf-book-title {
+        font-size: 13px;
+    }
+}
 .pdf-canvas-area {
     position: relative;
     flex: 1;
@@ -1986,7 +1892,7 @@
     }
 }
 
-/* ── SUBSCRIPTIONS CHART ── */
+
 .spend-chart {
     margin-top: 28px;
     padding-top: 20px;
@@ -2329,17 +2235,10 @@
                 <div class="nav-item" onclick="showBrowse(this)">
                     <div class="nav-dot"></div> Browse
                 </div>
-                <div class="nav-item" onclick="showSubscriptionsNav(this)">
-                    <div class="nav-dot"></div> Subscriptions
-                </div>
                 <div class="nav-item" onclick="showSettings(this)">
                     <div class="nav-dot"></div> Settings
                 </div>
-                <!-- Creator Hub hidden until launch
-                <div class="nav-item" id="creator-nav-item" style="display:none" onclick="showCreatorHub(this)">
-                    <div class="nav-dot"></div> Creator Hub
-                </div>
-                -->
+                
 
                 <div class="divider"></div>
                 <div class="lib-header" style="padding:0 8px;margin-bottom:8px">
@@ -2384,94 +2283,87 @@
         // ── DATA ──────────────────────────────────────────────────────────────────────
         const BOOKS = [
             {
-                id: 1, title: "The Structure of Scientific Revolutions", author: "T.S. Kuhn", subject: "Philosophy", tagClass: "tag-blue", price: 2.99, subscribed: true, pdfUrl: 'assets/sample.pdf',
+                id: 1, title: "The Structure of Scientific Revolutions", author: "T.S. Kuhn", subject: "Philosophy", tagClass: "tag-blue", pdfUrl: 'assets/sample.pdf',
                 content: `Chapter I: Introduction — A Role for History\n\nIf science is the constellation of facts, theories, and methods collected in current texts, then scientists are the men who, successfully or not, have striven to contribute one or another element to that particular constellation.\n\nHistory, if viewed as a repository for more than anecdote or chronology, could produce a decisive transformation in the image of science by which we are now possessed. That image has previously been drawn, even by scientists themselves, mainly from the study of finished scientific achievements.\n\nThe proliferation of competing articulations, the willingness to try anything, the expression of explicit discontent, the recourse to philosophy and to debate over fundamentals — all these are symptoms of a transition from normal to extraordinary research.`
             },
             {
-                id: 2, title: "Thinking, Fast and Slow", author: "D. Kahneman", subject: "Psychology", tagClass: "tag-sage", price: 3.49, subscribed: true, pdfUrl: 'assets/sample.pdf',
+                id: 2, title: "Thinking, Fast and Slow", author: "D. Kahneman", subject: "Psychology", tagClass: "tag-sage", pdfUrl: 'assets/sample.pdf',
                 content: `Part One: Two Systems\n\nThe two systems of the mind operate with different rules and at different speeds. System 1 operates automatically and quickly, with little or no effort and no sense of voluntary control. System 2 allocates attention to the effortful mental activities that demand it.\n\nWhen we think of ourselves, we identify with System 2, the conscious, reasoning self that has beliefs, makes choices, and decides what to think about and what to do. Although System 2 believes itself to be where the action is, the automatic System 1 is the hero of the book.\n\nOne of the main functions of System 2 is to monitor and control thoughts and actions suggested by System 1, allowing some to be expressed directly in behavior and suppressing or modifying others.`
             },
             {
-                id: 3, title: "Gödel, Escher, Bach", author: "D.R. Hofstadter", subject: "Mathematics", tagClass: "tag-rose", price: 4.99, subscribed: true, pdfUrl: 'assets/sample.pdf',
+                id: 3, title: "Gödel, Escher, Bach", author: "D.R. Hofstadter", subject: "Mathematics", tagClass: "tag-rose", pdfUrl: 'assets/sample.pdf',
                 content: `Introduction: A Musico-Logical Offering\n\nFrederick the Great, King of Prussia, was a man of many parts. He was a general who led his country through several devastating wars; he was also a skilled flutist and a serious devotee of music.\n\nOne of the visitors to his court was Johann Sebastian Bach. On his arrival, Bach was taken on a tour of the King's palace. The King was greatly interested in Bach's opinion of his collection of Silbermann fortepianos.\n\nThe Musical Offering, which this book is named after, is dedicated to the theme of self-reference, recursion, and strange loops — for the book itself is a kind of fugue on these ideas.`
             },
             {
-                id: 4, title: "The Elements of Style", author: "Strunk & White", subject: "Writing", tagClass: "tag-amber", price: 1.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 4, title: "The Elements of Style", author: "Strunk & White", subject: "Writing", tagClass: "tag-amber", pdfUrl: 'assets/sample.pdf',
                 content: `Rule 17: Omit Needless Words\n\nVigorous writing is concise. A sentence should contain no unnecessary words, a paragraph no unnecessary sentences, for the same reason that a drawing should have no unnecessary lines and a machine no unnecessary parts.\n\nThis requires not that the writer make all sentences short, or that he avoid all detail and treat his subjects only in outline, but that every word tell.\n\nMany expressions in common use violate this principle: "the question as to whether" should be simply "whether", "there is no doubt but that" simply "no doubt". These are all cases of wordiness — more words than necessary to convey meaning.`
             },
             {
-                id: 5, title: "A Brief History of Time", author: "S. Hawking", subject: "Physics", tagClass: "tag-slate", price: 3.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 5, title: "A Brief History of Time", author: "S. Hawking", subject: "Physics", tagClass: "tag-slate", pdfUrl: 'assets/sample.pdf',
                 content: `Chapter 1: Our Picture of the Universe\n\nA well-known scientist once gave a public lecture on astronomy. He described how the earth orbits around the sun and how the sun, in turn, orbits around the center of a vast collection of stars called our galaxy.\n\nAt the end of the lecture, a little old lady at the back of the room got up and said: "What you have told us is rubbish. The world is really a flat plate supported on the back of a giant tortoise."\n\nThe scientist gave a superior smile before replying, "What is the tortoise standing on?" — "You're very clever, young man, very clever. But it's turtles all the way down!"`
             },
             {
-                id: 6, title: "Meditations", author: "Marcus Aurelius", subject: "Philosophy", tagClass: "tag-blue", price: 1.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 6, title: "Meditations", author: "Marcus Aurelius", subject: "Philosophy", tagClass: "tag-blue", pdfUrl: 'assets/sample.pdf',
                 content: `Book II: Written Among the Quadi on the Gran\n\nBegin each day by telling yourself: Today I shall be meeting with interference, ingratitude, insolence, disloyalty, ill-will, and selfishness — all of them due to the offenders' ignorance of what is good or evil.\n\nConcentrate every minute like a Roman on doing what's in front of you with precise and genuine seriousness, tenderly, willingly, with justice. And on freeing yourself from all other distractions.\n\nYes, you can — if you do everything as if it were the last thing you were doing in your life, and stop being aimless, stop letting your emotions override what your mind tells you.`
             },
             {
-                id: 7, title: "The Art of War", author: "Sun Tzu", subject: "Strategy", tagClass: "tag-sage", price: 0.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 7, title: "The Art of War", author: "Sun Tzu", subject: "Strategy", tagClass: "tag-sage", pdfUrl: 'assets/sample.pdf',
                 content: `Chapter I: Laying Plans\n\nThe art of war is of vital importance to the state. It is a matter of life and death, a road either to safety or to ruin. Hence it is a subject of inquiry which can on no account be neglected.\n\nThe art of war is governed by five constant factors: The Moral Law; Heaven; Earth; The Commander; Method and discipline.\n\nThe Moral Law causes the people to be in complete accord with their ruler, so that they will follow him regardless of their lives, undismayed by any danger.`
             },
             {
-                id: 8, title: "Principles of Mathematics", author: "B. Russell", subject: "Mathematics", tagClass: "tag-rose", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 8, title: "Principles of Mathematics", author: "B. Russell", subject: "Mathematics", tagClass: "tag-rose", pdfUrl: 'assets/sample.pdf',
                 content: `Preface\n\nThe present work has two main objects. One of these, the proof that all pure mathematics deals exclusively with concepts definable in terms of a very small number of fundamental logical concepts.\n\nThe other object, which occupies Part I, is the explanation of the fundamental concepts which mathematics accepts as indefinable. This is a preliminary to the proof of the above thesis.\n\nFor it is necessary to show that the indefinable concepts of mathematics are all of them among those required by logic, and that all its propositions are deducible from a very small number of fundamental logical principles.`
             },
             {
-                id: 9, title: "Critique of Pure Reason", author: "I. Kant", subject: "Philosophy", tagClass: "tag-blue", price: 3.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 9, title: "Critique of Pure Reason", author: "I. Kant", subject: "Philosophy", tagClass: "tag-blue", pdfUrl: 'assets/sample.pdf',
                 content: `Preface to the First Edition\n\nHuman reason has this peculiar fate: in one species of its knowledge it is burdened by questions which, as prescribed by the very nature of reason itself, it is not able to ignore, but which, as transcending all its powers, it is also not able to answer.\n\nThe perplexity into which it thus falls is not due to any fault of its own. It begins with principles, which it has no option save to employ in the course of experience, and which this experience at the same time abundantly justifies it in using.\n\nRising with their aid to ever higher, ever more remote conditions, it soon becomes aware that in this way its work must always remain incomplete, because new questions never cease to present themselves.`
             },
             {
-                id: 10, title: "Influence: The Psychology of Persuasion", author: "R. Cialdini", subject: "Psychology", tagClass: "tag-sage", price: 2.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 10, title: "Influence: The Psychology of Persuasion", author: "R. Cialdini", subject: "Psychology", tagClass: "tag-sage", pdfUrl: 'assets/sample.pdf',
                 content: `Chapter One: Weapons of Influence\n\nOne day I received a phone call from a friend who had recently opened a jewellery store in Arizona. She was troubled and puzzled by a certain occurrence. It seems that a shipment of turquoise jewellery had not been selling well. Since the tourist season was in full swing, this was unexpected.\n\nShe had tried the standard sales approaches: she repositioned it to make it more prominent, no effect; she even pointed it out to salespeople, still nothing. Finally, the night before leaving on a buying trip, she scribbled a note to her head saleswoman: "Everything in this display case, price ׽."\n\nShe returned to find every piece sold — but her saleswoman had misread the note and doubled the prices. The customers, assuming a higher price meant higher quality, had snapped them up immediately.`
             },
             {
-                id: 11, title: "The Feynman Lectures on Physics", author: "R.P. Feynman", subject: "Physics", tagClass: "tag-slate", price: 3.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 11, title: "The Feynman Lectures on Physics", author: "R.P. Feynman", subject: "Physics", tagClass: "tag-slate", pdfUrl: 'assets/sample.pdf',
                 content: `Chapter 1: Atoms in Motion\n\nIf, in some cataclysm, all of scientific knowledge were to be destroyed, and only one sentence passed on to the next generation of creatures, what statement would contain the most information in the fewest words? I believe it is the atomic hypothesis — that all things are made of atoms, little particles that move around in perpetual motion, attracting each other when they are a little distance apart, but repelling upon being squeezed into one another.\n\nIn that one sentence, you will see, there is an enormous amount of information about the world, if just a little imagination and thinking are applied.\n\nTo illustrate the power of the atomic idea, suppose that we have a drop of water a quarter of an inch on the side. If we magnify it by two thousand times, it is twenty feet across. Magnified a million times, it is two hundred miles. The little smudges turn out to be more smudges — they are atoms.`
             },
             {
-                id: 12, title: "Man's Search for Meaning", author: "V. Frankl", subject: "Psychology", tagClass: "tag-sage", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 12, title: "Man's Search for Meaning", author: "V. Frankl", subject: "Psychology", tagClass: "tag-sage", pdfUrl: 'assets/sample.pdf',
                 content: `Part One: Experiences in a Concentration Camp\n\nWe who lived in concentration camps can remember the men who walked through the huts comforting others, giving away their last piece of bread. They may have been few in number, but they offer sufficient proof that everything can be taken from a man but one thing: the last of human freedoms — to choose one's attitude in any given set of circumstances, to choose one's own way.\n\nWhen we are no longer able to change a situation, we are challenged to change ourselves. Between stimulus and response there is a space. In that space is our power to choose our response. In our response lies our growth and our freedom.\n\nAn abnormal reaction to an abnormal situation is normal behaviour.`
             },
             {
-                id: 13, title: "The Elements, Book I", author: "Euclid", subject: "Mathematics", tagClass: "tag-rose", price: 1.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 13, title: "The Elements, Book I", author: "Euclid", subject: "Mathematics", tagClass: "tag-rose", pdfUrl: 'assets/sample.pdf',
                 content: `Definitions\n\nA point is that which has no part. A line is breadthless length. The extremities of a line are points. A straight line is a line which lies evenly with the points on itself.\n\nPostulates: Let the following be postulated — to draw a straight line from any point to any point; to produce a finite straight line continuously in a straight line; to describe a circle with any centre and radius; that all right angles are equal to one another; that, if a straight line falling on two straight lines makes the interior angles on the same side less than two right angles, the two straight lines, if produced indefinitely, meet on that side on which the angles are less than two right angles.\n\nProposition I: On a given finite straight line to construct an equilateral triangle.`
             },
             {
-                id: 14, title: "On the Origin of Species", author: "C. Darwin", subject: "Science", tagClass: "tag-rose", price: 2.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 14, title: "On the Origin of Species", author: "C. Darwin", subject: "Science", tagClass: "tag-rose", pdfUrl: 'assets/sample.pdf',
                 content: `Introduction\n\nWhen on board H.M.S. Beagle, as naturalist, I was much struck with certain facts in the distribution of the inhabitants of South America, and in the geological relations of the present to the past inhabitants of that continent. These facts seemed to me to throw some light on the origin of species — that mystery of mysteries, as it has been called by one of our greatest philosophers.\n\nOn my return home, it occurred to me, in 1837, that something might perhaps be made out on this question by patiently accumulating and reflecting on all sorts of facts which could possibly have any bearing on it.\n\nAfter five years' work I allowed myself to speculate on the subject, and drew up some short notes; these I enlarged in 1844 into a sketch of the conclusions which then seemed probable.`
             },
             {
-                id: 15, title: "Politics and the English Language", author: "G. Orwell", subject: "Writing", tagClass: "tag-amber", price: 1.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 15, title: "Politics and the English Language", author: "G. Orwell", subject: "Writing", tagClass: "tag-amber", pdfUrl: 'assets/sample.pdf',
                 content: `Most people who bother with the matter at all would admit that the English language is in a bad way, but it is generally assumed that we cannot by conscious action do anything about it. Our civilisation is decadent, and our language — so the argument runs — must inevitably share in the general collapse.\n\nThe point is that the process is reversible. Modern English, especially written English, is full of bad habits which spread by imitation and which can be avoided if one is willing to take the necessary trouble. If one gets rid of these habits one can think more clearly, and to think clearly is a necessary first step toward political regeneration.\n\nNever use a long word where a short one will do. If it is possible to cut a word out, always cut it out. Never use the passive where you can use the active. Never use a foreign phrase, a scientific word, or a jargon word if you can think of an everyday English equivalent.`
             },
             {
-                id: 16, title: "Beyond Good and Evil", author: "F. Nietzsche", subject: "Philosophy", tagClass: "tag-blue", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 16, title: "Beyond Good and Evil", author: "F. Nietzsche", subject: "Philosophy", tagClass: "tag-blue", pdfUrl: 'assets/sample.pdf',
                 content: `Preface\n\nSupposing truth is a woman — what then? Are there not grounds for the suspicion that all philosophers, insofar as they were dogmatists, have been very inexpert about women? That the gruesome seriousness and clumsy obtrusiveness with which they have usually approached truth so far have been unskilled and unseemly methods for winning a woman's heart?\n\nThe fight against Plato, or, to speak more clearly and for "the people," the fight against the Christian-ecclesiastical pressure of millennia — for Christianity is Platonism for "the people" — has created in Europe a magnificent tension of the spirit.\n\nWe, whose task is wakefulness itself, are the heirs of all the strength which the fight against this error has fostered.`
             },
             {
-                id: 17, title: "The Wealth of Nations", author: "A. Smith", subject: "Economics", tagClass: "tag-amber", price: 2.99, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 17, title: "The Wealth of Nations", author: "A. Smith", subject: "Economics", tagClass: "tag-amber", pdfUrl: 'assets/sample.pdf',
                 content: `Book I, Chapter I: Of the Division of Labour\n\nThe greatest improvement in the productive powers of labour, and the greater part of the skill, dexterity, and judgement with which it is anywhere directed or applied, seem to have been the effects of the division of labour.\n\nTo take an example from a very trifling manufacture — the trade of the pin-maker. A workman not educated to this business could scarce, perhaps, with his utmost industry, make one pin in a day, and certainly could not make twenty. But in the way in which this business is now carried on, ten men only are employed, and each performs different operations. Those ten persons, therefore, could make among them upwards of forty-eight thousand pins in a day.\n\nThe division of labour occasions, in every art, a proportionable increase of the productive powers of labour.`
             },
             {
-                id: 18, title: "On War", author: "C. von Clausewitz", subject: "Strategy", tagClass: "tag-sage", price: 2.49, subscribed: false, pdfUrl: 'assets/sample.pdf',
+                id: 18, title: "On War", author: "C. von Clausewitz", subject: "Strategy", tagClass: "tag-sage", pdfUrl: 'assets/sample.pdf',
                 content: `Book I, Chapter I: What Is War?\n\nWar is nothing but a duel on a larger scale. Countless duels go to make up war, but a picture of it as a whole can be formed by imagining a pair of wrestlers. Each tries through physical force to compel the other to do his will; his immediate aim is to throw his opponent in order to make him incapable of further resistance.\n\nWar is therefore an act of force to compel our enemy to do our will. Force, to counter opposing force, equips itself with the inventions of art and science. Attached to force are certain self-imposed, imperceptible limitations hardly worth mentioning, known as international law and custom, but they scarcely weaken it.\n\nKind-hearted people might of course think there was some ingenious way to disarm or defeat an enemy without too much bloodshed. Pleasant as it sounds, it is a fallacy that must be exposed.`
             },
         ];
 
-        /* Creator Hub hidden until launch — MOCK_CREATOR_NOTES and CREATOR_NOTES removed */
-
-        const COVER_COLORS = [
+        
             { c1: "#2D5BE3", c2: "#0D1A3A" }, { c1: "#166534", c2: "#052010" },
             { c1: "#9F1239", c2: "#2E0A14" }, { c1: "#92600A", c2: "#2A1A00" },
             { c1: "#475569", c2: "#0F1620" }, { c1: "#2D5BE3", c2: "#0D1A3A" },
             { c1: "#166534", c2: "#052010" }, { c1: "#9F1239", c2: "#2E0A14" },
         ];
 
-        const TODOS = [
-            { id: 1, text: "Finish Ch. 3 of Gödel, Escher, Bach", done: false, tag: "tag-rose", tagLabel: "Math", date: "Mar 14" },
-            { id: 2, text: "Take notes on Kahneman System 2", done: true, tag: "tag-sage", tagLabel: "Psych", date: "Mar 13" },
-            { id: 3, text: "Review Meditations Book IV", done: false, tag: "tag-blue", tagLabel: "Phil", date: "Mar 15" },
-            { id: 4, text: "Summarise The Elements of Style", done: false, tag: "tag-amber", tagLabel: "Write", date: "Mar 16" },
-        ];
+        const TODOS = [];
 
         const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:3000' : '';
         let currentUser = null;
@@ -2484,7 +2376,7 @@
             // Access token expired — try to refresh silently
             const refreshed = await fetch(`${API_BASE}/auth/refresh`, { method: 'POST', credentials: 'include' });
             if (!refreshed.ok) {
-                window.location.href = '/login';
+                window.location.href = 'auth.html';
                 return res;
             }
 
@@ -2492,7 +2384,7 @@
             return fetch(url, options);
         }
 
-        let SUBSCRIPTIONS_IDS = [1, 2, 3];
+        
         let browseFilter = 'all';
         let browseQuery = '';
 const TODO_TAGS = [
@@ -2504,7 +2396,7 @@ const TODO_TAGS = [
         ];
         let pendingTodoTag = { tag: 'tag-slate', label: 'Read' };
         function getAllBooks() { return BOOKS; }
-        function getSubscriptions() { return getAllBooks().filter(b => SUBSCRIPTIONS_IDS.includes(b.id)); }
+        
 
         // ── STATE ─────────────────────────────────────────────────────────────────────
         const _specialTabHtml = {};
@@ -2572,7 +2464,6 @@ const TODO_TAGS = [
         // ── RENDER HOME ───────────────────────────────────────────────────────────────
         function renderHome() {
             const openIds = openTabs.filter(t => t.bookId).map(t => t.bookId);
-            const totalSub = getSubscriptions().reduce((s, b) => s + b.price, 0);
 
             return `<div class="home-view">
     <div class="home-header">
@@ -2583,15 +2474,15 @@ const TODO_TAGS = [
     <!-- Widgets row -->
     <div class="widgets-row">
 
-      <!-- Subscriptions widget -->
-      <div class="widget summary-widget" onclick="openSubsView()">
-        <div class="summary-label">Active Subscriptions</div>
+      <!-- Total Books widget -->
+      <div class="widget summary-widget" onclick="showBrowse(document.querySelector('.nav-item:nth-child(2)'))">
+        <div class="summary-label">Total Books</div>
         <div class="summary-main">
-          <div class="summary-count">${getSubscriptions().length}</div>
+          <div class="summary-count">${BOOKS.length}</div>
         </div>
         <div class="summary-sub">
           <span class="summary-arrow">↑</span>
-          <span class="summary-text">$${totalSub.toFixed(2)} total / month</span>
+          <span class="summary-text">Browse all available</span>
         </div>
       </div>
 
@@ -2623,7 +2514,7 @@ const TODO_TAGS = [
     <!-- Book grid -->
     <div class="section-header">
       <div class="section-bar"></div>
-      <span class="section-label">Subscribed Books</span>
+      <span class="section-label">All Books</span>
       <span class="section-count">${BOOKS.length}</span>
     </div>
     <div class="book-grid">
@@ -2631,7 +2522,6 @@ const TODO_TAGS = [
         <div class="book-tile ${openIds.includes(b.id) ? 'open' : ''}" onclick="openBook(${b.id})">
           <div class="book-cover">
             <img src="${makeCover(b.id, 200, 160)}" width="100%" height="100%" style="display:block;object-fit:cover"/>
-            ${!b.subscribed ? `<div class="book-lock-overlay"><div class="book-lock-icon">🔒</div><span class="book-lock-price">$${b.price}/mo</span></div>` : ''}
           </div>
           <div class="book-info">
             <div class="book-title">${b.title}</div>
@@ -2659,85 +2549,6 @@ const TODO_TAGS = [
       <button class="todo-menu-btn" onclick="showTodoMenu(event, ${t.id})">⋮</button>
     </div>
   `).join('');
-        }
-
-        // ── RENDER SUBSCRIPTIONS VIEW ─────────────────────────────────────────────────
-        function renderSubsView() {
-            const subs = getSubscriptions();
-            const totalSub = subs.reduce((s, b) => s + b.price, 0);
-
-            // Group spend by tag
-            const spendByTag = {};
-            subs.forEach(b => {
-                spendByTag[b.tagClass] = (spendByTag[b.tagClass] || 0) + b.price;
-            });
-            const tagLabels = { 'tag-blue': 'Philosophy', 'tag-sage': 'Strategy', 'tag-rose': 'Mathematics', 'tag-amber': 'Writing', 'tag-slate': 'Physics' };
-
-            return `<div class="subs-view">
-    <div class="subs-header">
-      <div class="subs-back" onclick="activateTab('home')" title="Back to Home">
-        <div class="subs-back-arrow"></div>
-      </div>
-      <div class="subs-title">Subscriptions</div>
-    </div>
-
-    ${subs.length === 0 ? `
-      <div class="coming-soon-view" style="height:40vh">
-        <div class="cs-icon">○</div>
-        <div class="cs-title">No active subscriptions</div>
-        <div class="cs-sub">Browse the catalog to find notes you love.</div>
-      </div>
-    ` : `
-    <table class="subs-table">
-      <thead>
-        <tr>
-          <th style="width:50%">Book</th>
-          <th>Subject</th>
-          <th style="text-align:right">Monthly</th>
-          <th style="width:80px"></th>
-        </tr>
-      </thead>
-      <tbody>
-        ${subs.map(b => `
-          <tr class="subs-table-row" onclick="openBook(${b.id})" style="cursor:pointer">
-            <td>
-              <div style="font-weight:500;font-size:14px;margin-bottom:4px;color:var(--text-primary)">${b.title}</div>
-              <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-tertiary)">${b.author}</div>
-            </td>
-            <td><span class="tag ${b.tagClass}">${b.subject}</span></td>
-            <td style="text-align:right;font-family:'DM Mono',monospace;font-size:13px">$${b.price.toFixed(2)}</td>
-            <td style="text-align:right" onclick="event.stopPropagation()">
-              <button class="sub-cancel-btn" onclick="cancelSubscription(${b.id})">Cancel</button>
-            </td>
-          </tr>
-        `).join('')}
-        <tr class="subs-total-row">
-          <td colspan="2" class="subs-total-label" style="text-align:right;padding-right:24px">Total recurring</td>
-          <td class="subs-total-val" style="text-align:right">$${totalSub.toFixed(2)}</td>
-          <td></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="spend-chart">
-      <div class="spend-chart-title">Spend by subject</div>
-      ${Object.entries(spendByTag).map(([tag, amount]) => `
-        <div class="spend-bar-row">
-          <span class="tag ${tag}" style="min-width:80px;text-align:center">${tagLabels[tag] || tag}</span>
-          <div class="spend-bar-track">
-            <div class="spend-bar-fill" style="width:${totalSub > 0 ? (amount/totalSub*100).toFixed(1) : 0}%"></div>
-          </div>
-          <span class="spend-bar-val">$${amount.toFixed(2)}</span>
-        </div>
-      `).join('')}
-    </div>
-    `}
-
-    <div class="subs-cta">
-      <span class="subs-cta-text">Discover more note collections</span>
-      <button class="btn-browse-more" onclick="showBrowse(document.querySelector('.nav-item:nth-child(2)'))">Browse Catalog →</button>
-    </div>
-  </div>`;
         }
 
         // ── RENDER READER ─────────────────────────────────────────────────────────────
@@ -2802,12 +2613,11 @@ const TODO_TAGS = [
                 contentEl.innerHTML = _specialTabHtml[activeTab];
             } else if (tab?.bookId) {
                 const book = getAllBooks().find(b => b.id === tab.bookId);
-                if (book && !book.subscribed) {
-                    contentEl.innerHTML = renderHome();
-                    showSubscribeModal(tab.bookId);
-                } else {
+                if (book) {
                     contentEl.innerHTML = renderReader(tab.bookId);
                     setTimeout(() => loadPDF(tab.bookId), 50);
+                } else {
+                    contentEl.innerHTML = renderHome();
                 }
             } else {
                 contentEl.innerHTML = renderHome();
@@ -2826,10 +2636,6 @@ const TODO_TAGS = [
         function openBook(id) {
             const b = getAllBooks().find(b => b.id === id);
             if (!b) return;
-            if (!b.subscribed) {
-                showSubscribeModal(id);
-                return;
-            }
             const tabId = `book-${id}`;
             if (!openTabs.find(t => t.id === tabId)) {
                 openTabs.push({ id: tabId, title: b.title, bookId: id });
@@ -2859,13 +2665,7 @@ const TODO_TAGS = [
 
 
 
-        function openSubsView() {
-            if (!openTabs.find(t => t.id === 'subs')) {
-                openTabs.push({ id: 'subs', title: 'Subscriptions', bookId: null });
-            }
-            activeTab = 'subs';
-            refresh();
-        }
+        
 
         async function toggleTodo(id) {
             todoItems = todoItems.map(t => t.id === id ? { ...t, done: !t.done } : t);
@@ -3373,6 +3173,21 @@ const TODO_TAGS = [
             container.appendChild(canvas);
             pdfCurrentPage = pageNum;
             updatePDFPageInfo();
+
+            // Add swipe navigation for mobile
+            if ('ontouchstart' in window) {
+                let touchStartX = 0;
+                canvas.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                }, { passive: true });
+                canvas.addEventListener('touchend', (e) => {
+                    const dx = e.changedTouches[0].clientX - touchStartX;
+                    if (Math.abs(dx) > 50) {
+                        if (dx > 0) pdfPrevPage();
+                        else pdfNextPage();
+                    }
+                }, { passive: true });
+            }
         }
 
         function updatePDFPageInfo() {
@@ -3508,10 +3323,9 @@ const TODO_TAGS = [
                 return;
             }
             grid.innerHTML = filtered.map(b => `
-                <div class="browse-card" style="position:relative" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
+                <div class="browse-card" style="position:relative" onclick="openBook(${b.id})">
                     <div class="browse-card-cover">
                         <img src="${makeCover(b.id, 300, 110)}" width="300" height="110" alt="">
-                        ${!b.subscribed ? `<div class="browse-lock-overlay">🔒</div>` : ''}
                         ${b.isCreatorNote ? `<div class="creator-note-badge">✦ Creator</div>` : ''}
                     </div>
                     <div class="browse-card-body">
@@ -3520,11 +3334,7 @@ const TODO_TAGS = [
                         <div class="browse-card-author ${b.isCreatorNote ? 'creator-link' : ''}"
                              ${b.isCreatorNote ? `onclick="event.stopPropagation();showCreatorProfile('${b.creatorId}')"` : ''}>${b.author}</div>
                         <div class="browse-card-footer">
-                            ${b.subscribed
-                                ? `<span class="browse-badge-reading">✓ Reading</span>`
-                                : `<span class="browse-price">$${b.price.toFixed(2)}/mo</span>
-                                   <button class="browse-subscribe-btn" onclick="event.stopPropagation();showSubscribeModal(${b.id})">Subscribe</button>`
-                            }
+                            <span class="browse-badge-reading">✓ Read</span>
                         </div>
                     </div>
                 </div>`).join('');
@@ -3537,10 +3347,7 @@ const TODO_TAGS = [
             renderBrowseGrid();
         }
 
-        function showSubscriptionsNav(el) {
-            setNavActive(el);
-            openSubsView();
-        }
+        
 
         function showSettings(el) {
             setNavActive(el);
@@ -3566,7 +3373,6 @@ const TODO_TAGS = [
             const zoom = prefs.defaultZoom ?? 1.4;
             const notifReleases  = prefs.notifReleases  ?? true;
             const notifDigest    = prefs.notifDigest    ?? true;
-            const notifReminders = prefs.notifReminders ?? false;
 
             return `<div class="settings-view" id="settings-view">
     <div class="settings-page-title">Settings</div>
@@ -3647,17 +3453,7 @@ const TODO_TAGS = [
                     <div class="settings-toggle-track"></div>
                 </label>
             </div>
-            <div class="settings-row">
-                <div class="settings-row-left">
-                    <div class="settings-row-label">Subscription reminders</div>
-                    <div class="settings-row-sub">Renewal notices 3 days before billing</div>
-                </div>
-                <label class="settings-toggle">
-                    <input type="checkbox" ${notifReminders ? 'checked' : ''}
-                           onchange="toggleSettingsPref('notifReminders', this.checked)">
-                    <div class="settings-toggle-track"></div>
-                </label>
-            </div>
+
         </div>
     </div>
 
@@ -3776,7 +3572,7 @@ const TODO_TAGS = [
     <div class="cancel-modal" onclick="event.stopPropagation()" style="max-width:380px">
         <div class="cancel-modal-title">Delete account</div>
         <div class="cancel-modal-book">This action cannot be undone.</div>
-        <div class="cancel-modal-warning">All your subscriptions, reading history, and preferences will be permanently erased.</div>
+        <div class="cancel-modal-warning">All your reading history, and preferences will be permanently erased.</div>
         <label class="cancel-modal-label">Type DELETE to confirm</label>
         <input class="cancel-modal-input" id="delete-account-confirm-input"
                type="text" placeholder="DELETE"
@@ -3805,595 +3601,17 @@ const TODO_TAGS = [
             window.location.href = 'index.html';
         }
 
-        /* ── CREATOR HUB — hidden until launch ───────────────────────────────────────
-        function renderCreatorHubSettingsSection(user) {
-            if (user.creator) {
-                return `
-        <div class="settings-section-label">Creator Hub</div>
-        <div class="creator-hub-card" style="opacity:1;pointer-events:auto;cursor:pointer" onclick="showCreatorHubFromSettings()">
-            <div class="creator-hub-icon">✦</div>
-            <div class="creator-hub-body">
-                <div class="creator-hub-badge">Creator</div>
-                <div class="creator-hub-title">Open Creator Hub</div>
-                <div class="creator-hub-copy">Manage your published note sets, track earnings, and publish new content.</div>
-            </div>
-        </div>`;
-            }
-            if (user.creatorApplied) {
-                return `
-        <div class="settings-section-label">Creator Hub</div>
-        <div class="creator-hub-card" style="opacity:1;pointer-events:auto">
-            <div class="creator-hub-icon">✦</div>
-            <div class="creator-hub-body">
-                <div class="creator-hub-badge">Pending review</div>
-                <div class="creator-hub-title">Application submitted</div>
-                <div class="creator-hub-copy">We'll review your application and get back to you within a few days.</div>
-                <div style="margin-top:10px">
-                    <button class="settings-btn" style="color:var(--accent);background:transparent;border:none;padding:0;cursor:pointer;font-size:12px;font-family:'DM Mono',monospace" onclick="simulateCreatorApproval()">Simulate approval (demo) →</button>
-                </div>
-            </div>
-        </div>`;
-            }
-            return `
-        <div class="settings-section-label">Creator Hub</div>
-        <div class="creator-hub-card" style="opacity:1;pointer-events:auto">
-            <div class="creator-hub-icon">✦</div>
-            <div class="creator-hub-body">
-                <div class="creator-hub-badge">Become a creator</div>
-                <div class="creator-hub-title">Publish your notes</div>
-                <div class="creator-hub-copy">Earn from every subscriber. Apply to join the Cranium creator program.</div>
-                <div style="margin-top:12px">
-                    <button class="settings-btn accent" onclick="applyCreator()">Apply →</button>
-                </div>
-            </div>
-        </div>`;
-        }
-
-        function updateCreatorNav() {
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            const el = document.getElementById('creator-nav-item');
-            if (el) el.style.display = user.creator ? '' : 'none';
-        }
-
-        function showCreatorHub(el) {
-            if (el) setNavActive(el);
-            if (!openTabs.find(t => t.id === 'creator')) {
-                openTabs.push({ id: 'creator', title: 'Creator Hub', bookId: null });
-            }
-            activeTab = 'creator';
-            saveState();
-            refresh();
-        }
-
-        function showCreatorHubFromSettings() {
-            showCreatorHub(document.getElementById('creator-nav-item'));
-        }
-
-        function showCreatorProfile(creatorId) {
-            creatorProfileId = creatorId;
-            if (!openTabs.find(t => t.id === 'creator-profile')) {
-                openTabs.push({ id: 'creator-profile', title: 'Creator Profile', bookId: null });
-            }
-            activeTab = 'creator-profile';
-            saveState();
-            refresh();
-        }
-
-        function switchCreatorTab(tab) {
-            creatorTab = tab;
-            const el = document.getElementById('main-content');
-            if (el) el.innerHTML = renderCreatorView();
-        }
-
-        function getCreatorNotes(creatorId) {
-            return CREATOR_NOTES.filter(n => n.creatorId === creatorId);
-        }
-
-        function getMyCreatorNotes() {
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            if (!user.creatorId) return [];
-            return CREATOR_NOTES.filter(n => n.creatorId === user.creatorId);
-        }
-
-        function saveCreatorNotes() {
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            if (!user.creatorId) return;
-            const myNotes = CREATOR_NOTES.filter(n => n.creatorId === user.creatorId);
-            localStorage.setItem('cranium-creator-notes', JSON.stringify(myNotes));
-        }
-
-        function applyCreator() {
-            const SUBJECTS = ['Philosophy', 'Psychology', 'Mathematics', 'History', 'Literature', 'Science', 'Economics', 'Technology'];
-            document.getElementById('creator-apply-modal')?.remove();
-            const backdrop = document.createElement('div');
-            backdrop.className = 'settings-modal-backdrop';
-            backdrop.id = 'creator-apply-modal';
-            backdrop.onclick = () => backdrop.remove();
-            backdrop.innerHTML = `
-    <div class="cancel-modal" onclick="event.stopPropagation()" style="max-width:420px">
-        <div class="cancel-modal-title">Apply to become a creator</div>
-        <div class="cancel-modal-book" style="font-size:13px;color:var(--text-secondary)">Tell us about yourself and the subjects you'll cover.</div>
-        <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
-            <textarea id="creator-apply-bio" placeholder="Brief bio (what you study, teach, or research)…"
-                style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text-primary);font-size:13px;font-family:'DM Sans',sans-serif;resize:vertical;min-height:80px;width:100%;outline:none"></textarea>
-            <div style="font-size:11px;color:var(--text-secondary);font-family:'DM Mono',monospace;letter-spacing:0.04em">Subjects you'll cover</div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px" id="creator-apply-subjects">
-                ${SUBJECTS.map(s => `<button class="creator-subject-pill" onclick="this.classList.toggle('active')">${s}</button>`).join('')}
-            </div>
-        </div>
-        <div class="cancel-modal-actions" style="margin-top:20px">
-            <button onclick="document.getElementById('creator-apply-modal').remove()">Cancel</button>
-            <button class="btn-cancel-confirm" style="background:var(--accent)" onclick="submitCreatorApplication()">Submit application</button>
-        </div>
-    </div>`;
-            document.body.appendChild(backdrop);
-            setTimeout(() => backdrop.querySelector('textarea')?.focus(), 50);
-        }
-
-        async function submitCreatorApplication() {
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            user.creatorApplied = true;
-            localStorage.setItem('cranium-user', JSON.stringify(user));
-            try { await fetchWithAuth(`${API_BASE}/api/creator/apply`, { method: 'POST', credentials: 'include' }); } catch(e) {}
-            document.getElementById('creator-apply-modal')?.remove();
-            document.getElementById('main-content').innerHTML = renderSettingsView();
-        }
-
-        async function simulateCreatorApproval() {
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            try {
-                const res = await fetchWithAuth(`${API_BASE}/api/creator/approve`, { method: 'POST', credentials: 'include' });
-                if (res.ok) {
-                    const data = await res.json();
-                    user.creator = true;
-                    user.creatorId = data.creatorId;
-                } else {
-                    user.creator = true;
-                    user.creatorId = 'creator-me-' + Date.now();
-                }
-            } catch(e) {
-                user.creator = true;
-                user.creatorId = 'creator-me-' + Date.now();
-            }
-            localStorage.setItem('cranium-user', JSON.stringify(user));
-            updateCreatorNav();
-            document.getElementById('main-content').innerHTML = renderSettingsView();
-            showCreatorToast('✦ Creator access granted! Check Creator Hub in the sidebar.');
-        }
-
-        function showCreatorToast(msg) {
-            document.querySelector('.creator-toast')?.remove();
-            const t = document.createElement('div');
-            t.className = 'creator-toast';
-            t.textContent = msg;
-            document.body.appendChild(t);
-            setTimeout(() => t.remove(), 3500);
-        }
-
-        function unpublishNote(noteId) {
-            const note = CREATOR_NOTES.find(n => n.id === noteId);
-            if (!note) return;
-            const removeDate = formatUnpublishRemoveDate(new Date().toISOString().slice(0, 10));
-            document.getElementById('unpublish-modal')?.remove();
-            const backdrop = document.createElement('div');
-            backdrop.className = 'settings-modal-backdrop';
-            backdrop.id = 'unpublish-modal';
-            backdrop.onclick = () => backdrop.remove();
-            backdrop.innerHTML = `
-    <div class="cancel-modal" onclick="event.stopPropagation()" style="max-width:380px">
-        <div class="cancel-modal-title">Give unpublish notice</div>
-        <div class="cancel-modal-book">"${note.title}"</div>
-        <div class="cancel-modal-warning">Subscribers will be notified and lose access on ${removeDate} (14 days from today).</div>
-        <div class="cancel-modal-actions">
-            <button onclick="document.getElementById('unpublish-modal').remove()">Keep published</button>
-            <button class="btn-cancel-confirm" onclick="confirmUnpublishNote(${noteId})">Give notice</button>
-        </div>
-    </div>`;
-            document.body.appendChild(backdrop);
-        }
-
-        function confirmUnpublishNote(noteId) {
-            const note = CREATOR_NOTES.find(n => n.id === noteId);
-            if (!note) return;
-            note.unpublishNoticeAt = new Date().toISOString().slice(0, 10);
-            saveCreatorNotes();
-            document.getElementById('unpublish-modal')?.remove();
-            switchCreatorTab('mynotes');
-        }
-
-        function formatUnpublishRemoveDate(dateStr) {
-            const d = new Date(dateStr);
-            d.setDate(d.getDate() + 14);
-            return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        }
-
-        // ── INDEXEDDB PDF STORAGE ─────────────────────────────────────────────────
-        function openCreatorDB() {
-            return new Promise((resolve, reject) => {
-                const req = indexedDB.open('cranium-pdfs', 1);
-                req.onupgradeneeded = e => e.target.result.createObjectStore('pdfs');
-                req.onsuccess = e => resolve(e.target.result);
-                req.onerror = e => reject(e.target.error);
-            });
-        }
-
-        async function savePDFToIDB(noteId, arrayBuffer) {
-            const db = await openCreatorDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction('pdfs', 'readwrite');
-                tx.objectStore('pdfs').put(arrayBuffer, `note-${noteId}`);
-                tx.oncomplete = () => resolve();
-                tx.onerror = e => reject(e.target.error);
-            });
-        }
-
-        async function getPDFFromIDB(noteId) {
-            const db = await openCreatorDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction('pdfs', 'readonly');
-                const req = tx.objectStore('pdfs').get(`note-${noteId}`);
-                req.onsuccess = e => resolve(e.target.result || null);
-                req.onerror = e => reject(e.target.error);
-            });
-        }
-
-        async function deletePDFFromIDB(noteId) {
-            try {
-                const db = await openCreatorDB();
-                const tx = db.transaction('pdfs', 'readwrite');
-                tx.objectStore('pdfs').delete(`note-${noteId}`);
-            } catch(e) {}
-        }
-
-        async function clearAllPDFsFromIDB() {
-            try {
-                const db = await openCreatorDB();
-                const tx = db.transaction('pdfs', 'readwrite');
-                tx.objectStore('pdfs').clear();
-            } catch(e) {}
-        }
-
-        function submitCreatorNote() {
-            const title = document.getElementById('new-note-title')?.value.trim();
-            const price = parseFloat(document.getElementById('new-note-price')?.value) || 0;
-            const desc = document.getElementById('new-note-desc')?.value.trim();
-            if (!title) { showCreatorToast('Please enter a title.'); return; }
-            if (!newNoteSubject) { showCreatorToast('Please select a subject.'); return; }
-            if (price < 0.99 || price > 9.99) { showCreatorToast('Price must be between ₹0.99 and ₹9.99.'); return; }
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            const tagMap = { 'Philosophy':'tag-blue','Psychology':'tag-sage','Mathematics':'tag-rose','History':'tag-amber','Literature':'tag-blue','Science':'tag-sage','Economics':'tag-amber','Technology':'tag-rose' };
-
-            const fileInput = document.getElementById('new-note-pdf');
-            const file = fileInput?.files?.[0];
-            const noteId = nextCreatorNoteId++;
-
-            const doPublish = (hasPdf) => {
-                const note = {
-                    id: noteId,
-                    title, author: user.name || 'You', subject: newNoteSubject,
-                    tagClass: tagMap[newNoteSubject] || 'tag-blue',
-                    price, subscribed: false,
-                    pdfUrl: hasPdf ? `idb:note-${noteId}` : null,
-                    content: desc || 'No description provided.',
-                    isCreatorNote: true,
-                    creatorId: user.creatorId,
-                    publishedAt: new Date().toISOString().slice(0, 10),
-                    unpublishNoticeAt: null
-                };
-                CREATOR_NOTES.push(note);
-                saveCreatorNotes();
-                newNoteSubject = '';
-                creatorTab = 'mynotes';
-                document.getElementById('main-content').innerHTML = renderCreatorView();
-                showCreatorToast('✦ Note set published!');
-            };
-
-            if (file) {
-                file.arrayBuffer().then(buf => {
-                    savePDFToIDB(noteId, buf)
-                        .then(() => doPublish(true))
-                        .catch(() => doPublish(false));
-                }).catch(() => doPublish(false));
-            } else {
-                doPublish(false);
-            }
-        }
-
-        function updatePublishPreview() {
-            const title = document.getElementById('new-note-title')?.value || 'Your title';
-            const price = parseFloat(document.getElementById('new-note-price')?.value) || 0;
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            const tagMap = { 'Philosophy':'tag-blue','Psychology':'tag-sage','Mathematics':'tag-rose','History':'tag-amber','Literature':'tag-blue','Science':'tag-sage','Economics':'tag-amber','Technology':'tag-rose' };
-            const tagClass = tagMap[newNoteSubject] || 'tag-blue';
-            const previewEl = document.getElementById('publish-preview-card');
-            if (!previewEl) return;
-            previewEl.innerHTML = `
-                <span class="browse-card-subject ${tagClass}">${newNoteSubject || 'Subject'}</span>
-                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin:6px 0 2px">${title}</div>
-                <div style="font-size:11px;color:var(--text-secondary);font-family:'DM Mono',monospace">${user.name || 'You'}</div>
-                <div style="margin-top:8px;font-size:11px;color:var(--text-tertiary);font-family:'DM Mono',monospace">$${price.toFixed(2)}/mo</div>`;
-        }
-
-        function selectNewNoteSubject(el, subject) {
-            newNoteSubject = subject;
-            document.querySelectorAll('.creator-subject-pill').forEach(p => p.classList.remove('active'));
-            el.classList.add('active');
-            updatePublishPreview();
-        }
-
-        function renderCreatorView() {
-            const raw = localStorage.getItem('cranium-user');
-            const user = raw ? JSON.parse(raw) : {};
-            const myNotes = getMyCreatorNotes();
-            const SUBJECTS = ['Philosophy', 'Psychology', 'Mathematics', 'History', 'Literature', 'Science', 'Economics', 'Technology'];
-
-            const tabs = [
-                { id: 'overview', label: 'Overview' },
-                { id: 'mynotes', label: 'My Notes' },
-                { id: 'publish', label: 'Publish' },
-            ].map(t => `<button class="creator-tab-btn ${creatorTab === t.id ? 'active' : ''}" onclick="switchCreatorTab('${t.id}')">${t.label}</button>`).join('');
-
-            let body = '';
-
-            if (creatorTab === 'overview') {
-                const mockEarnings = [
-                    { title: 'Intro to Stoic Ethics', subs: 47, monthly: 89.10, isMe: false },
-                    { title: 'Bayesian Thinking', subs: 21, monthly: 53.40, isMe: false },
-                    ...myNotes.map(n => ({ title: n.title, subs: 12, monthly: +(n.price * 12).toFixed(2), isMe: true }))
-                ];
-                const allNotes = [...MOCK_CREATOR_NOTES, ...myNotes];
-                const totalMonthly = myNotes.reduce((s, n) => s + n.price * 12, 0);
-                const totalSubs = myNotes.length * 12;
-                const maxMonthly = Math.max(...mockEarnings.map(e => e.monthly), 1);
-
-                const bars = mockEarnings.map(e => `
-                    <div class="creator-earnings-row">
-                        <div class="creator-earnings-title">${e.title}</div>
-                        <div class="creator-earnings-bar-track"><div class="creator-earnings-bar-fill" style="width:${Math.round(e.monthly/maxMonthly*100)}%"></div></div>
-                        <div class="creator-earnings-val">$${e.monthly.toFixed(2)}</div>
-                        <div class="creator-earnings-subs">${e.subs} subs</div>
-                    </div>`).join('');
-
-                body = `
-                    <div class="creator-stats-row">
-                        <div class="creator-stat-card">
-                            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">Monthly earnings</div>
-                            <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary)">$${totalMonthly.toFixed(2)}</div>
-                        </div>
-                        <div class="creator-stat-card">
-                            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">Total subscribers</div>
-                            <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary)">${totalSubs}</div>
-                        </div>
-                        <div class="creator-stat-card">
-                            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">Notes live</div>
-                            <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary)">${myNotes.length}</div>
-                        </div>
-                    </div>
-                    <div class="creator-earnings-section">
-                        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:14px">Earnings by note (platform-wide)</div>
-                        ${bars}
-                    </div>`;
-            } else if (creatorTab === 'mynotes') {
-                if (myNotes.length === 0) {
-                    body = `<div style="text-align:center;padding:48px 0;color:var(--text-tertiary);font-family:'DM Mono',monospace;font-size:13px">No notes published yet.<br><br><button class="settings-btn accent" onclick="switchCreatorTab('publish')">Publish your first note →</button></div>`;
-                } else {
-                    body = `<div class="creator-notes-list">` + myNotes.map(n => {
-                        const noticeHtml = n.unpublishNoticeAt
-                            ? `<div class="creator-notice-chip">⚠ Removal on ${formatUnpublishRemoveDate(n.unpublishNoticeAt)}</div>`
-                            : '';
-                        const actionBtn = n.unpublishNoticeAt
-                            ? `<button class="settings-btn" disabled style="opacity:0.5">Notice given</button>`
-                            : `<button class="settings-btn" style="color:#e05c5c;border-color:#e05c5c" onclick="unpublishNote(${n.id})">Unpublish →</button>`;
-                        return `
-                        <div class="creator-note-card">
-                            <div class="creator-note-card-info">
-                                <div class="creator-note-card-title">${n.title}</div>
-                                <div class="creator-note-card-meta">${n.subject} · $${n.price.toFixed(2)}/mo · Published ${n.publishedAt}</div>
-                                <div class="creator-note-card-stats">12 subscribers · $${(n.price * 12).toFixed(2)}/mo</div>
-                                ${noticeHtml}
-                            </div>
-                            ${actionBtn}
-                        </div>`;
-                    }).join('') + `</div>`;
-                }
-            } else if (creatorTab === 'publish') {
-                body = `
-                    <div class="creator-form">
-                        <div class="creator-form-row">
-                            <label class="creator-form-label">Title</label>
-                            <input class="creator-form-input" id="new-note-title" type="text" placeholder="e.g. Introduction to Stoic Ethics" oninput="updatePublishPreview()">
-                        </div>
-                        <div class="creator-form-row">
-                            <label class="creator-form-label">Subject</label>
-                            <div class="creator-form-subject-pills">
-                                ${SUBJECTS.map(s => `<button class="creator-subject-pill ${newNoteSubject===s?'active':''}" onclick="selectNewNoteSubject(this,'${s}')">${s}</button>`).join('')}
-                            </div>
-                        </div>
-                        <div class="creator-form-row">
-                            <label class="creator-form-label">Monthly price ($)</label>
-                            <input class="creator-form-input" id="new-note-price" type="number" min="0.99" max="9.99" step="0.50" placeholder="1.99" style="max-width:120px" oninput="updatePublishPreview()">
-                        </div>
-                        <div class="creator-form-row">
-                            <label class="creator-form-label">Description</label>
-                            <textarea class="creator-form-input creator-form-textarea" id="new-note-desc" placeholder="What will subscribers learn?"></textarea>
-                        </div>
-                        <div class="creator-form-row">
-                            <label class="creator-form-label">PDF file (mock)</label>
-                            <input id="new-note-pdf" class="creator-form-input" type="file" accept=".pdf" style="padding:6px 14px;font-size:12px">
-                        </div>
-                        <div class="creator-form-preview">
-                            <div class="creator-form-preview-label">Live preview</div>
-                            <div id="publish-preview-card" style="padding:8px 0">
-                                <span style="font-size:11px;color:var(--text-tertiary);font-family:'DM Mono',monospace">Fill in the form to see a preview</span>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="settings-btn accent" onclick="submitCreatorNote()">Publish note set →</button>
-                        </div>
-                    </div>`;
-            }
-
-            return `<div class="creator-view">
-                <div class="creator-page-title" style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-primary);margin-bottom:6px">Creator Hub</div>
-                <div style="font-size:12px;color:var(--text-tertiary);font-family:'DM Mono',monospace;margin-bottom:24px">${user.name || 'Creator'} · ${user.creatorId || ''}</div>
-                <div class="creator-tabs">${tabs}</div>
-                ${body}
-            </div>`;
-        }
-
-        function renderCreatorProfile(creatorId) {
-            const notes = getCreatorNotes(creatorId);
-            if (!notes.length) return `<div class="creator-profile-view"><button class="settings-btn" onclick="activateTab('browse')">← Back to Browse</button><div style="padding:48px 0;text-align:center;color:var(--text-tertiary);font-family:'DM Mono',monospace">Creator not found.</div></div>`;
-
-            const bios = {
-                'creator-aisha': 'PhD candidate in Ancient Philosophy at King\'s College London. Specialises in Hellenistic ethics and the Stoic tradition. Has taught introductory philosophy seminars for three years.',
-                'creator-ravi': 'Statistician and ML researcher. Passionate about making probabilistic thinking accessible to everyone — from students to policymakers.'
-            };
-            const bio = bios[creatorId] || 'A Cranium creator sharing curated, in-depth note sets.';
-            const author = notes[0].author;
-            const initial = author.charAt(0).toUpperCase();
-            const joined = notes.reduce((min, n) => n.publishedAt < min ? n.publishedAt : min, notes[0].publishedAt);
-            const subjects = [...new Set(notes.map(n => n.subject))];
-            const tagMap = { 'Philosophy':'tag-blue','Psychology':'tag-sage','Mathematics':'tag-rose','History':'tag-amber','Literature':'tag-blue','Science':'tag-sage','Economics':'tag-amber','Technology':'tag-rose' };
-
-            const grid = notes.map(b => `
-                <div class="browse-card" style="position:relative" onclick="${b.subscribed ? `openBook(${b.id})` : `showSubscribeModal(${b.id})`}">
-                    <div class="browse-card-cover">
-                        <img src="${makeCover(b.id, 300, 110)}" width="300" height="110" alt="">
-                        ${!b.subscribed ? `<div class="browse-lock-overlay">🔒</div>` : ''}
-                        <div class="creator-note-badge">✦ Creator</div>
-                    </div>
-                    <div class="browse-card-body">
-                        <span class="browse-card-subject ${b.tagClass}">${b.subject}</span>
-                        <div class="browse-card-title">${b.title}</div>
-                        <div class="browse-card-footer">
-                            ${b.subscribed
-                                ? `<span class="browse-badge-reading">✓ Reading</span>`
-                                : `<span class="browse-price">$${b.price.toFixed(2)}/mo</span>
-                                   <button class="browse-subscribe-btn" onclick="event.stopPropagation();showSubscribeModal(${b.id})">Subscribe</button>`
-                            }
-                        </div>
-                    </div>
-                </div>`).join('');
-
-            return `<div class="creator-profile-view">
-                <button class="settings-btn" style="margin-bottom:24px" onclick="activateTab('browse')">← Back to Browse</button>
-                <div class="creator-profile-header">
-                    <div class="creator-profile-avatar">${initial}</div>
-                    <div>
-                        <div class="creator-profile-name">${author}</div>
-                        <div class="creator-profile-joined">Creator since ${new Date(joined).toLocaleDateString('en-US', {month:'long', year:'numeric'})}</div>
-                        <div class="creator-profile-bio">${bio}</div>
-                        <div class="creator-profile-subjects">${subjects.map(s => `<span class="browse-card-subject ${tagMap[s]||'tag-blue'}">${s}</span>`).join('')}</div>
-                    </div>
-                </div>
-                <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:16px">Published notes</div>
-                <div class="browse-grid">${grid}</div>
-            </div>`;
-        }
-        ── END CREATOR HUB ── */
+        
 
         // ── LOCK / SUBSCRIBE MODAL ────────────────────────────────────────────────────
-        function showSubscribeModal(bookId) {
-            const b = getAllBooks().find(b => b.id === bookId);
-            if (!b) return;
-            const existing = document.getElementById('subscribe-modal-backdrop');
-            if (existing) existing.remove();
-            const backdrop = document.createElement('div');
-            backdrop.className = 'subscribe-modal-backdrop';
-            backdrop.id = 'subscribe-modal-backdrop';
-            backdrop.innerHTML = `
-    <div class="subscribe-modal" onclick="event.stopPropagation()">
-      <div class="subscribe-modal-cover">
-        <img src="${makeCover(b.id, 60, 90)}" width="60" height="90"/>
-      </div>
-      <div class="subscribe-modal-title">${b.title}</div>
-      <div class="subscribe-modal-author">${b.author}</div>
-      <div class="subscribe-modal-price">$${b.price.toFixed(2)}</div>
-      <div class="subscribe-modal-period">per month · cancel anytime</div>
-      <div class="subscribe-modal-actions">
-        <button class="btn-modal-cancel" onclick="document.getElementById('subscribe-modal-backdrop').remove()">Not now</button>
-        <button class="btn-subscribe" onclick="mockSubscribe(${bookId})">Subscribe</button>
-      </div>
-    </div>`;
-            backdrop.onclick = () => backdrop.remove();
-            document.body.appendChild(backdrop);
-        }
+        
 
-        async function mockSubscribe(bookId) {
-            const book = getAllBooks().find(b => b.id === bookId);
-            if (book) {
-                book.subscribed = true;
-                if (!SUBSCRIPTIONS_IDS.includes(bookId)) SUBSCRIPTIONS_IDS.push(bookId);
-            }
-            document.getElementById('subscribe-modal-backdrop')?.remove();
-            saveState();
-            const isNote = book?.isCreatorNote;
-            try { await fetchWithAuth(`${API_BASE}/api/subscriptions`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isNote ? { creatorNoteId: bookId } : { bookId }) }); } catch(e) {}
-            if (document.getElementById('browse-grid')) renderBrowseGrid();
-            openBook(bookId);
-        }
+        
 
-        // ── SUBSCRIPTIONS MANAGEMENT ──────────────────────────────────────────────────
-        function cancelSubscription(bookId) {
-            const book = getAllBooks().find(b => b.id === bookId);
-            if (!book) return;
-            document.getElementById('cancel-sub-modal')?.remove();
-            const backdrop = document.createElement('div');
-            backdrop.className = 'cancel-modal-backdrop';
-            backdrop.id = 'cancel-sub-modal';
-            backdrop.onclick = () => backdrop.remove();
-            backdrop.innerHTML = `
-                <div class="cancel-modal" onclick="event.stopPropagation()">
-                    <div class="cancel-modal-title">Cancel Subscription</div>
-                    <div class="cancel-modal-book">"${book.title}"</div>
-                    <div class="cancel-modal-warning">You'll lose access at the end of this billing period.</div>
-                    <label class="cancel-modal-label">Enter your password to confirm</label>
-                    <input class="cancel-modal-input" id="cancel-sub-password" type="password" placeholder="Password…"
-                           onkeydown="if(event.key==='Enter') confirmCancelSub(${bookId})">
-                    <div class="cancel-modal-error" id="cancel-sub-error" style="display:none">Incorrect password. Try "cranium123".</div>
-                    <div class="cancel-modal-actions">
-                        <button onclick="document.getElementById('cancel-sub-modal').remove()">Keep Subscription</button>
-                        <button class="btn-cancel-confirm" onclick="confirmCancelSub(${bookId})">Cancel Subscription</button>
-                    </div>
-                </div>`;
-            document.body.appendChild(backdrop);
-            setTimeout(() => backdrop.querySelector('.cancel-modal-input')?.focus(), 50);
-        }
+        
+        
 
-        async function confirmCancelSub(bookId) {
-            const pw = document.getElementById('cancel-sub-password')?.value || '';
-            if (pw !== 'cranium123') {
-                const err = document.getElementById('cancel-sub-error');
-                if (err) err.style.display = 'block';
-                return;
-            }
-            document.getElementById('cancel-sub-modal')?.remove();
-            const book = getAllBooks().find(b => b.id === bookId);
-            if (!book) return;
-            book.subscribed = false;
-            SUBSCRIPTIONS_IDS = SUBSCRIPTIONS_IDS.filter(id => id !== bookId);
-            const tabId = `book-${bookId}`;
-            openTabs = openTabs.filter(t => t.id !== tabId);
-            if (activeTab === tabId) activeTab = 'subs';
-            saveState();
-            try {
-                const subs = await fetchWithAuth(`${API_BASE}/api/subscriptions`, { credentials: 'include' });
-                if (subs.ok) {
-                    const list = await subs.json();
-                    const sub = list.find(s => s.bookId === bookId || s.creatorNoteId === bookId);
-                    if (sub) await fetchWithAuth(`${API_BASE}/api/subscriptions/${sub.id}`, { method: 'DELETE', credentials: 'include' });
-                }
-            } catch(e) {}
-            refresh();
-        }
+        
 
         // ── PROTECTION LAYER ─────────────────────────────────────────────────────────
         document.addEventListener('contextmenu', e => {
@@ -4426,7 +3644,6 @@ const TODO_TAGS = [
         // ── PERSISTENCE ───────────────────────────────────────────────────────────────
         function saveState() {
             try {
-                localStorage.setItem('cranium-subs', JSON.stringify(SUBSCRIPTIONS_IDS));
                 localStorage.setItem('cranium-todos', JSON.stringify(todoItems));
                 localStorage.setItem('cranium-tabs', JSON.stringify({ openTabs, activeTab }));
             } catch(e) {}
@@ -4434,11 +3651,6 @@ const TODO_TAGS = [
 
         function loadState() {
             try {
-                const subs = localStorage.getItem('cranium-subs');
-                if (subs) {
-                    SUBSCRIPTIONS_IDS = JSON.parse(subs);
-                    BOOKS.forEach(b => { b.subscribed = SUBSCRIPTIONS_IDS.includes(b.id); });
-                }
                 const todos = localStorage.getItem('cranium-todos');
                 if (todos) todoItems = JSON.parse(todos);
                 const tabs = localStorage.getItem('cranium-tabs');
@@ -4446,10 +3658,9 @@ const TODO_TAGS = [
                     const { openTabs: ot, activeTab: at } = JSON.parse(tabs);
                     openTabs = ot.filter(t =>
                         t.id === 'home' ||
-                        t.id === 'subs' ||
                         t.id === 'browse' ||
                         t.id === 'settings' ||
-                        (t.bookId && getAllBooks().find(b => b.id === t.bookId && b.subscribed))
+                        (t.bookId && getAllBooks().find(b => b.id === t.bookId))
                     );
                     if (!openTabs.find(t => t.id === 'home')) openTabs.unshift({ id: 'home', title: 'Home', bookId: null });
                     activeTab = openTabs.find(t => t.id === at) ? at : 'home';
@@ -4501,17 +3712,7 @@ const TODO_TAGS = [
                     creator: user.creator, creatorApplied: user.creatorApplied, creatorId: user.creatorId,
                 }));
 
-                const [subsRes, todosRes] = await Promise.all([
-                    fetchWithAuth(`${API_BASE}/api/subscriptions`, { credentials: 'include' }),
-                    fetchWithAuth(`${API_BASE}/api/todos`, { credentials: 'include' }),
-                ]);
-                if (subsRes.ok) {
-                    const subs = await subsRes.json();
-                    const remoteIds = subs.map(s => s.bookId || s.creatorNoteId).filter(Boolean);
-                    remoteIds.forEach(id => { if (!SUBSCRIPTIONS_IDS.includes(id)) SUBSCRIPTIONS_IDS.push(id); });
-                    getAllBooks().forEach(b => { b.subscribed = SUBSCRIPTIONS_IDS.includes(b.id); });
-                    localStorage.setItem('cranium-subs', JSON.stringify(SUBSCRIPTIONS_IDS));
-                }
+                const todosRes = await fetchWithAuth(`${API_BASE}/api/todos`, { credentials: 'include' });
                 if (todosRes.ok) {
                     const todos = await todosRes.json();
                     todoItems = todos.map(t => ({ id: t.id, text: t.text, done: t.checked, bookId: t.bookId }));
@@ -4529,9 +3730,9 @@ const TODO_TAGS = [
             let me;
             try {
                 const res = await fetchWithAuth(`${API_BASE}/api/me`);
-                if (!res.ok) { window.location.href = '/login'; return; }
+                if (!res.ok) { window.location.href = 'auth.html'; return; }
                 me = await res.json();
-            } catch { window.location.href = '/login'; return; }
+            } catch { window.location.href = 'auth.html'; return; }
 
             document.title = `${me.name} — Cranium`;
             loadState();

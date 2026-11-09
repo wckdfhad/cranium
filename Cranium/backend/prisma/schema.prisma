@@ -13,7 +13,8 @@ model User {
   email          String   @unique
   name           String
   avatarUrl      String?
-  googleId       String   @unique
+  googleId       String?  @unique
+  supabaseId     String?  @unique
   creator        Boolean  @default(false)
   creatorApplied Boolean  @default(false)
   creatorId      String?  @unique
