@@ -10,6 +10,11 @@
     { "source": "/login", "destination": "/auth.html", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/index.html", "destination": "/index.html" },
+    { "source": "/app.html", "destination": "/app.html" },
+    { "source": "/auth.html", "destination": "/auth.html" },
+    { "source": "/auth/callback.html", "destination": "/auth/callback.html" },
     { "source": "/auth/:path*", "destination": "/api/server" },
     { "source": "/api/:path*",  "destination": "/api/server" },
     { "source": "/health",      "destination": "/api/server" }
