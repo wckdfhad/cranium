@@ -1,6 +1,8 @@
 {
   "version": 2,
   "cleanUrls": true,
+  "buildCommand": "echo 'static site'",
+  "outputDirectory": ".",
   "functions": {
     "api/server.js": {
       "maxDuration": 30
